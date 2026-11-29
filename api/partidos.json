@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T07:40:27Z",
+ "actualizado": "2026-11-29T13:56:15Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 14,
@@ -583,7 +583,7 @@
    "id": "2506299",
    "j": 14,
    "fecha": "2026-11-29T13:00:00Z",
-   "estado": "TIMED",
+   "estado": "PAUSED",
    "local": {
     "n": "Valencia",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/dm8l6o1655594864.png",
@@ -594,8 +594,8 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png",
     "tla": "OSA"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 0,
+   "gv": 0,
    "cuotas": {
     "1": 2.6,
     "X": 3.4,
