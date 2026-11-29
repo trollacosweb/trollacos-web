@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-29T13:56:15Z",
+ "actualizado": "2026-11-29T19:01:45Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 14,
@@ -68,9 +68,9 @@
    "gl": 0,
    "gv": 0,
    "cuotas": {
-    "1": 2.3,
-    "X": 3.55,
-    "2": 3.0
+    "1": 2.15,
+    "X": 3.6,
+    "2": 3.15
    }
   },
   {
@@ -91,9 +91,9 @@
    "gl": 1,
    "gv": 1,
    "cuotas": {
-    "1": 2.7,
+    "1": 2.75,
     "X": 3.45,
-    "2": 2.55
+    "2": 2.5
    }
   },
   {
@@ -229,9 +229,9 @@
    "gl": 1,
    "gv": 2,
    "cuotas": {
-    "1": 2.75,
+    "1": 2.8,
     "X": 3.45,
-    "2": 2.5
+    "2": 2.45
    }
   },
   {
@@ -275,9 +275,9 @@
    "gl": 3,
    "gv": 1,
    "cuotas": {
-    "1": 2.05,
-    "X": 3.7,
-    "2": 3.4
+    "1": 1.95,
+    "X": 3.75,
+    "2": 3.6
    }
   },
   {
@@ -368,7 +368,7 @@
    "gv": 2,
    "cuotas": {
     "1": 1.3,
-    "X": 5.0,
+    "X": 5.05,
     "2": 9.0
    }
   },
@@ -415,7 +415,7 @@
    "cuotas": {
     "1": 1.6,
     "X": 4.15,
-    "2": 5.35
+    "2": 5.25
    }
   },
   {
@@ -583,7 +583,7 @@
    "id": "2506299",
    "j": 14,
    "fecha": "2026-11-29T13:00:00Z",
-   "estado": "PAUSED",
+   "estado": "FINISHED",
    "local": {
     "n": "Valencia",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/dm8l6o1655594864.png",
@@ -594,19 +594,19 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png",
     "tla": "OSA"
    },
-   "gl": 0,
-   "gv": 0,
+   "gl": 1,
+   "gv": 1,
    "cuotas": {
     "1": 2.6,
     "X": 3.4,
-    "2": 2.65
+    "2": 2.7
    }
   },
   {
    "id": "2506306",
    "j": 14,
    "fecha": "2026-11-29T15:15:00Z",
-   "estado": "TIMED",
+   "estado": "FINISHED",
    "local": {
     "n": "Deportivo de A Coruña",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/62bvwv1783013156.png",
@@ -617,19 +617,19 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png",
     "tla": "BAR"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 1,
+   "gv": 5,
    "cuotas": {
-    "1": 6.95,
-    "X": 4.45,
-    "2": 1.45
+    "1": 7.75,
+    "X": 4.6,
+    "2": 1.4
    }
   },
   {
    "id": "2506301",
    "j": 14,
    "fecha": "2026-11-29T17:30:00Z",
-   "estado": "TIMED",
+   "estado": "IN_PLAY",
    "local": {
     "n": "Celta Vigo",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/xfjtku1690436219.png",
@@ -640,8 +640,8 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/vrypqy1473503073.png",
     "tla": "VIL"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 1,
+   "gv": 2,
    "cuotas": {
     "1": 2.5,
     "X": 3.45,
@@ -735,9 +735,9 @@
    "gl": null,
    "gv": null,
    "cuotas": {
-    "1": 2.0,
-    "X": 3.75,
-    "2": 3.6
+    "1": 1.9,
+    "X": 3.8,
+    "2": 3.8
    }
   },
   {
@@ -804,8 +804,8 @@
    "gl": null,
    "gv": null,
    "cuotas": {
-    "1": 1.3,
-    "X": 5.25,
+    "1": 1.25,
+    "X": 5.3,
     "2": 9.0
    }
   },
@@ -829,7 +829,7 @@
    "cuotas": {
     "1": 1.9,
     "X": 3.8,
-    "2": 3.85
+    "2": 3.8
    }
   },
   {
