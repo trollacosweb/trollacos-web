@@ -1,5 +1,24 @@
 [
  {
+  "slug": "gta-6-actualizacion-1-003-000-segundo-parche-cuelgues-misiones",
+  "fecha": "2026-12-01",
+  "emoji": "🔧",
+  "titulo": "GTA VI recibe su segundo gran parche: la 1.003.000 arregla un montón de cuelgues, misiones atascadas y hasta al protagonista «siempre sudado»",
+  "entradilla": "Rockstar suelta la lista de arreglos más larga desde el estreno: misiones que no avanzaban, la policía que te buscaba sin testigos, coches que caían por el suelo y una ristra de cuelgues. Toca actualizar.",
+  "cuerpo": [
+   "El <strong>30 de noviembre</strong> empezó a llegar la <strong>actualización 1.003.000</strong> de GTA VI para <strong>PS5 y Xbox Series X|S</strong>. Es el segundo parche gordo desde el lanzamiento (el anterior, la 1.002.002, salió el 23 de noviembre) y Rockstar ha publicado sus notas en su web de soporte. Esta vez la lista es <strong>larguísima</strong>.",
+   "<strong>Misiones y progreso.</strong> Lo más importante: arregla <strong>muchos fallos que impedían avanzar</strong> en todos los capítulos, misiones secundarias que se quedaban atascadas y misiones de la historia que no llegaban a aparecer. También corrige pantallas en negro de las que no se salía, avisos de que <strong>no se podía guardar automáticamente</strong>, el <strong>tiempo y la hora</strong> que dejaban de cambiar (o cambiaban demasiado deprisa) y los <strong>saltos acrobáticos</strong> que no contaban, así que ya se puede conseguir la recompensa por hacerlos todos.",
+   "<strong>Cuelgues y sonido.</strong> Rockstar dice que ha arreglado «un número importante» de fallos que hacían que el juego <strong>se colgara</strong>, además de sonidos que faltaban o iban desincronizados. En <strong>Xbox Series</strong> se corrige la tasa de imágenes incorrecta al volver del modo reposo.",
+   "<strong>Policía, gente y coches.</strong> Se acabó que te pusieran <strong>nivel de búsqueda sin testigos</strong> o que subiera y bajara cuando no tocaba. Los peatones ya no se quedan quietos para siempre ni aparecen de golpe delante de ti, los bares y discotecas vacíos vuelven a tener gente, y los coches dejan de <strong>aparecer de la nada, atravesarse o caer por el suelo</strong>. También hay arreglos para el compañero (que se quedaba atascado o no se ponía a cubierto), las tiendas que no reabrían tras un atraco, la ropa que desaparecía del armario, el contenido de la <strong>Ultimate Edition</strong> que no salía en las tiendas del juego y un buen puñado de fallos gráficos: sombras, reflejos, texturas borrosas y objetos que aparecían de golpe.",
+   "<strong>Y el más gracioso:</strong> en las notas aparece, tal cual, que se arregla un fallo por el que el personaje se quedaba <strong>«sudado para siempre»</strong>. Leonida es húmeda, pero tampoco tanto.",
+   "<strong>Lo que pesa.</strong> Unos <strong>1,18 GB en PS5</strong> y unos <strong>2,34 GB en Xbox Series</strong>. En PS5 llega por tandas durante unas seis horas, así que si no te ha salido todavía, paciencia. Lo que <strong>no</strong> trae es un modo a 60 fps: el juego sigue a 30 fps en consola. Si tenías una partida atascada, instala el parche y vuelve a cargarla."
+  ],
+  "opina": "Lo mejor de las notas no son los cuelgues: es que Jason iba por Leonida como si acabara de salir de una clase de spinning en agosto. Rockstar ha tardado 13 años en hacer el juego y 11 días en inventar el desodorante. Y la poli que te buscaba sin testigos… eso ya no era un bug, era mi vecina del quinto.",
+  "fuente": "Notas de la actualización 1.003.000 de Rockstar Games en su web de soporte, recogidas por Kotaku, PC Games Hardware y WinFuture (30 de noviembre de 2026); tamaños según Push Square e Insider Gaming",
+  "guia": "/gta-6/#jugar",
+  "guia_txt": "Qué necesitas para jugarlo"
+ },
+ {
   "slug": "gta-6-ventas-espana-record-1-millon-primera-semana",
   "fecha": "2026-11-29",
   "emoji": "🇪🇸",
