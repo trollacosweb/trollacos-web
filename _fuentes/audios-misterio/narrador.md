@@ -5,7 +5,7 @@ Aprobada por Guillermo el 2 dic 2026.
 
 ## La voz
 - Hombre de 55-60 años, grave, algo rasposa: alguien que ha pasado muchas noches en vela con estos casos.
-- **Español de España**: distinción z/c marcada (Linares, cielo, zona). Nada de acento latino ni neutro.
+- **Acento: el que tiene la voz elegida (Juan)**, difícil de ubicar, entre italiano y latinoamericano. A Guillermo le gusta y forma parte del personaje (2 dic): no forzarlo a castellano. Su bio lo cuenta: «De donde estén los misterios».
 - Voz **inventada** para el personaje: no imita a ningún locutor, actor ni presentador real.
 
 ## El tono

@@ -206,6 +206,9 @@ bio = f'''<!doctype html>
    <li><b>Ufología y fenómenos anómalos</b>Los registros sobre fenómenos aéreos no identificados, de Manises a Bariloche y Roswell, y los límites de la exploración espacial.</li>
    <li><b>Enigmas paranormales</b>Sucesos insólitos y manifestaciones que escapan a la explicación científica tradicional, del Palacio de Linares a las caras de Bélmez.</li>
   </ul>
+  <h2>Una voz que nadie sabe ubicar</h2>
+  <p>Quien le ha oído hablar no se pone de acuerdo. Unos juran que tiene un deje <strong>italiano</strong>; otros, que es <strong>latinoamericano</strong>; los más finos dicen que es una mezcla de las dos cosas con algo más que no sabrían nombrar. Cuando se le pregunta de dónde es, el doctor sonríe y contesta siempre lo mismo: <em>«De donde estén los misterios»</em>. Ha pasado tantos años de archivo en archivo y de expediente en expediente que su acento parece haberse quedado con un poco de cada sitio.</p>
+  <p>Muy pronto podrás escuchar esa voz: el doctor está grabando los <strong>Archivos Secretos en audio</strong>, para oírlos a oscuras y con los cascos puestos. Bajo tu propia responsabilidad.</p>
   <h2>Divulgación</h2>
   <p>Combina el trabajo de archivo con el de campo. Sus expedientes buscan acercar al lector a una comprensión más profunda y crítica de los grandes misterios, desafiando dogmas y manteniendo viva la curiosidad por lo que habita en las sombras del conocimiento. Dicen que <strong>llega del otro lado</strong> para contarnos las historias más interesantes y los casos todavía sin resolver de la historia de la humanidad.</p>
   </div>
