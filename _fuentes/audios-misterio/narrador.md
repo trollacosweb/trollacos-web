@@ -47,5 +47,10 @@ Aprobada por Guillermo el 2 dic 2026.
 
 ## Ajustes técnicos (Higgsfield, modelo seed_audio)
 - speech_rate: -15 (más lento) · pitch_rate: -2 (más grave) · formato mp3, 44100 Hz.
-- Voz elegida: **PENDIENTE** (se apunta aquí el voice_id cuando Guillermo elija entre las pruebas).
+- **Voz elegida (2 dic 2026, Guillermo: «la 1 de largo»): preset «Juan» de Higgsfield**
+  - model: `seed_audio` · voice_type: `preset` · voice_id: `6b528d43-c056-4a2f-9d82-1591a7ba13b0`
+  - speech_rate: -15 · pitch_rate: -2 · format: mp3 · sample_rate: 44100
+  - Prueba aprobada: job `98bb8d9b-cd31-4531-b0de-62ce887675b6` (párrafo inicial de Linares).
+  - Descartada: voz creada desde el retrato de Aris (job `dbe21698-…`).
+- Coste aproximado: ~2,3 créditos por 20 s → un expediente de 6-7 min ≈ 25-30 créditos. Generar por bloques (cada sección del guion, máx. ~1.200 caracteres por petición) y unir con ffmpeg.
 - Música y efectos: propios, hechos por código (nada con derechos).
