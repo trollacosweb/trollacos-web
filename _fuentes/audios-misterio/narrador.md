@@ -5,7 +5,7 @@ Aprobada por Guillermo el 2 dic 2026.
 
 ## La voz
 - Hombre de 55-60 años, grave, algo rasposa: alguien que ha pasado muchas noches en vela con estos casos.
-- **Acento: el que tiene la voz elegida (Juan)**, difícil de ubicar, entre italiano y latinoamericano. A Guillermo le gusta y forma parte del personaje (2 dic): no forzarlo a castellano. Su bio lo cuenta: «De donde estén los misterios».
+- **Acento: el que tiene la voz elegida (Juan)**, difícil de ubicar, entre italiano y latinoamericano. A Guillermo le gusta y forma parte del personaje (2 dic): no forzarlo a castellano. Encaja con su historia (2 dic, Guillermo): italiano, ha recorrido medio mundo buscando misterios y vive escondido en algún lugar de Latinoamérica (¿un pueblito de México?, ¿Perú?); solo se comunica por email cada 15 días.
 - Voz **inventada** para el personaje: no imita a ningún locutor, actor ni presentador real.
 
 ## El tono
