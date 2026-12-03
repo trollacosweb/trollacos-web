@@ -35,18 +35,18 @@ Aprobada por Guillermo el 2 dic 2026.
 | Aris V. Torres | «Aris uve Torres» |
 
 ## Entrada y salida (iguales en todos)
-**Sintonía:** `sintonia/sintonia-archivos-secretos.mp3` (22 s, propia, hecha con `sintonia.py`): viento, «ding» de correo que llega (el doctor escribe cada 15 días), dron grave, tema de caja de música en re menor, latido y golpe final.
+**Sintonía:** `sintonia/sintonia-archivos-secretos.mp3` (24 s, propia, hecha con `sintonia.py`, v2 del 3 dic: más grave y sin golpes, a petición de Guillermo). Viento grave + «ding» de correo suave (el doctor escribe cada 15 días) + dron muy grave en re + órgano oscuro + **el motivo silbado (theremin)**: re-la-sib-la · re-fa-mi, dos veces; la segunda acaba en do# y se queda sin resolver. Ese motivo es la marca de la serie: usarlo también en la salida y en los recortes para redes.
 
 **Entrada** (el doctor habla encima de la sintonía; voz baja, sin prisa):
 - [0 s · viento + «ding» de correo]
-- [3 s] «Hay historias que nadie quiere contar… y lugares donde la noche dura más que en otros sitios.»
-- [9 s · entra la caja de música] «Me llamo Aris uve Torres. Llevo media vida persiguiendo lo que no tiene explicación… Y cada quince días, desde un lugar que no puedo deciros… os mando un archivo.»
-- [17 s · latido] «Apagad la luz.»
-- [19,6 s · golpe] «Esto… es un Archivo Secreto.»
+- [1,5 s] «Hay historias que nadie quiere contar… y lugares donde la noche dura más que en otros sitios.»
+- [tras el primer motivo, ~10 s] «Me llamo Aris uve Torres. Llevo media vida persiguiendo lo que no tiene explicación… Y cada quince días, desde un lugar que no puedo deciros… os mando un archivo.»
+- [~18 s, cuando el motivo se queda colgado] «Apagad la luz.»
+- [~20 s, sobre el dron] «Esto… es un Archivo Secreto.»
 - Después: título del expediente (p. ej. «Expediente número uno. El Palacio de Linares.»).
 
 **Salida:**
-«El expediente sigue abierto. Si sabes algo… cuéntamelo en trollacos punto com. Dentro de quince días… recibiréis otro archivo. Si sigo aquí.» → vuelve el tema de caja de música y fundido.
+«El expediente sigue abierto. Si sabes algo… cuéntamelo en trollacos punto com. Dentro de quince días… recibiréis otro archivo. Si sigo aquí.» → vuelve el motivo silbado y fundido.
 
 ## Cómo se escribe un guion
 1. No se lee la web tal cual: se reescribe para el oído (frases cortas, gancho al principio, nada de listas).
