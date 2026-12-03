@@ -195,7 +195,7 @@ bio = f'''<!doctype html>
   <div class="sello">FICHA DEL INVESTIGADOR</div>
   <h1>Dr. Aris V. Torres</h1>
   <p class="subt">Investigación y fronteras del misterio</p>
-  <figure class="ilus"><img src="/misterio/img/aris-despacho.webp" alt="El Dr. Aris V. Torres en su despacho" width="1200" height="544"></figure>
+  <figure class="ilus"><img src="/misterio/img/aris-despacho.webp" alt="El Dr. Aris V. Torres en su despacho de Madrid" width="1200" height="544"><figcaption style="font-size:15px;color:var(--muted);margin-top:6px;text-align:center">📷 La última foto conocida del doctor, en su despacho de Madrid, cuando aún daba clases. Poco después se marchó a Latinoamérica… y le perdimos la pista.</figcaption></figure>
   <div class="sec">
   <p>El <strong>Dr. Aris V. Torres</strong> encabeza la sección de investigación de Trollacos y firma todos los casos de los <a href="/misterio/">Archivos Secretos</a>. Aporta rigor y una mirada abierta al análisis de los grandes enigmas que han desconcertado a la humanidad, convencido de que tanto los vestigios del pasado como los fenómenos más extraños de la realidad guardan respuestas que la historia convencional aún no ha descifrado del todo.</p>
   <h2>Rigor ante todo</h2>
@@ -207,7 +207,7 @@ bio = f'''<!doctype html>
    <li><b>Enigmas paranormales</b>Sucesos insólitos y manifestaciones que escapan a la explicación científica tradicional, del Palacio de Linares a las caras de Bélmez.</li>
   </ul>
   <h2>¿Dónde está el doctor?</h2>
-  <p>Nació en <strong>Italia</strong>, y eso es casi lo único seguro. Ha recorrido medio mundo detrás de los misterios: de las ruinas del Mediterráneo a los desiertos donde dicen que bajan las luces del cielo. Hoy vive <strong>apartado en algún lugar de Latinoamérica</strong>. Unos aseguran que en un pueblito perdido de <strong>México</strong>; otros, que en las montañas de <strong>Perú</strong>. Nadie lo ha confirmado.</p>
+  <p>Nació en <strong>Italia</strong>, y eso es casi lo único seguro. Ha recorrido medio mundo detrás de los misterios: de las ruinas del Mediterráneo a los desiertos donde dicen que bajan las luces del cielo. Durante un tiempo se instaló en <strong>Madrid</strong>, donde daba clases y tenía su despacho; de esa época es la última foto que se conoce de él. Un día dejó de aparecer por las aulas, y lo siguiente que se supo es que estaba al otro lado del charco. Hoy vive <strong>apartado en algún lugar de Latinoamérica</strong>. Unos aseguran que en un pueblito perdido de <strong>México</strong>; otros, que en las montañas de <strong>Perú</strong>. Nadie lo ha confirmado.</p>
   <p>Lo único que sabemos es que <strong>se comunica por correo electrónico cada quince días</strong>. Manda sus expedientes, a veces una línea de saludo, y vuelve a desaparecer. No da más detalles. Prefiere seguir escondido.</p>
   <p>Muy pronto podrás escuchar su voz: el doctor está grabando los <strong>Archivos Secretos en audio</strong>, para oírlos a oscuras y con los cascos puestos. Bajo tu propia responsabilidad.</p>
   <h2>Divulgación</h2>
