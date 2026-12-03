@@ -1,5 +1,22 @@
 [
  {
+  "slug": "gta-6-take-two-dmca-github-7800-ports-pc",
+  "fecha": "2026-12-03",
+  "emoji": "🧹",
+  "titulo": "Take-Two pasa la escoba: borra unos 7.800 «GTA VI para PC» no oficiales de GitHub de una tacada",
+  "entradilla": "Once avisos de copyright el 1 de diciembre y adiós a miles de proyectos que intentaban pasar a ordenador las versiones filtradas de consola. Y en el aviso se cuela una frase curiosa: «antes del lanzamiento comercial».",
+  "cuerpo": [
+   "Después del cierre de <strong>Project Leonida</strong> la semana pasada, Take-Two ha ido a por todo lo demás. El <strong>1 de diciembre</strong> envió a GitHub <strong>11 avisos de retirada por copyright</strong> (los famosos DMCA, por la ley estadounidense) contra los proyectos que intentaban hacer funcionar GTA VI en PC. Resultado: unos <strong>7.800 repositorios</strong> fuera, contando los originales y todas sus copias.",
+   "<strong>Quiénes han caído.</strong> Diez de los avisos van contra ports de PC, entre ellos <strong>VIctory</strong> (y su variante para tarjetas Nvidia), <strong>ScarlettPort</strong>, <strong>Vice-Tay</strong> y <strong>Vilocity</strong>. Ya el <strong>26 de noviembre</strong> había caído otra tanda de <strong>3.007 repositorios</strong> alrededor del de Leonida, en el que Take-Two recordaba que las condiciones de Rockstar prohíben descompilar sus juegos.",
+   "<strong>Lo que dice Take-Two.</strong> Que desde el <strong>20 de noviembre</strong> circulan sin permiso las versiones de <strong>Xbox y PS5</strong> del juego, y que estos proyectos las descompilan, traducen y recompilan para sacar una versión de PC «antes del lanzamiento comercial» de Take-Two. Esa frase ha hecho correr ríos de tinta, porque es lo más parecido a un «habrá PC» que ha salido de la compañía. Pero ojo: <strong>no es un anuncio</strong>. Ni Rockstar ni Take-Two han dado fecha ni han confirmado oficialmente la versión de ordenador.",
+   "<strong>Lo que tienes que saber:</strong> pese a la limpieza, todavía quedan proyectos vivos en internet. Da igual: todos salen de copias filtradas, son ilegales y son la forma más rápida de meterle un virus al ordenador. GTA VI se juega, de momento, en <strong>PS5 y Xbox Series X|S</strong>. Para PC, toca esperar a que Rockstar diga algo."
+  ],
+  "opina": "7.800 repositorios borrados en un día. Ni yo limpio así la habitación, y eso que mi madre me amenaza con algo peor que un DMCA. Lo del «lanzamiento comercial» me lo apunto, pero hasta que Rockstar no lo diga con todas las letras, el PC sigue en la sala de espera.",
+  "fuente": "Avisos DMCA de Take-Two publicados por GitHub (1 de diciembre de 2026), recogidos por GamesRadar+, XDA Developers, Notebookcheck y TweakTown",
+  "guia": "/gta-6/#versiones",
+  "guia_txt": "Idiomas, PS5 Pro y PC"
+ },
+ {
   "slug": "gta-6-revista-time-mejor-juego-2026",
   "fecha": "2026-12-02",
   "emoji": "🏆",
