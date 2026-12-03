@@ -64,3 +64,9 @@ Aprobada por Guillermo el 2 dic 2026.
   - Descartada: voz creada desde el retrato de Aris (job `dbe21698-…`).
 - Coste aproximado: ~2,3 créditos por 20 s → un expediente de 6-7 min ≈ 25-30 créditos. Generar por bloques (cada sección del guion, máx. ~1.200 caracteres por petición) y unir con ffmpeg.
 - Música y efectos: propios, hechos por código (nada con derechos).
+
+## Lecciones del primer audio (Linares, 3 dic)
+- **Trozos de máximo ~450 caracteres.** Con trozos de ~900 la voz se traba y se come frases (pasó en Linares y hubo que repetir).
+- Repasar cada trozo con faster-whisper antes de montar: si falta una frase o sale galimatías, se repite solo ese trozo.
+- Montaje en el sandbox de Higgsfield (ffmpeg): sintonía entera con la entrada encima (voz desde 1,2 s), pausas de 1,2-1,4 s entre trozos, el motivo de la sintonía como separador antes de la parte de las psicofonías, cama de dron grave muy bajita y salida sobre la segunda mitad de la sintonía; loudnorm a -16 LUFS.
+- Coste real de Linares: ~38 créditos (incluye repetir el trozo largo). Resultado: 7 min 50 s.
