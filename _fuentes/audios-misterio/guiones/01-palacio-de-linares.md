@@ -1,10 +1,7 @@
 # Archivo Secreto n.º 1 · El Palacio de Linares — «La niña que nunca se fue»
 Guion para leer en voz alta. Unas 820 palabras ≈ 6 min y medio. Narrador: ver ../narrador.md
 
-[ENTRADA · voz baja, sin prisa]
-Soy el doctor Aris uve Torres. Esto… es un Archivo Secreto.
-
-[MÚSICA · 4 segundos]
+[ENTRADA FIJA · sintonía + texto de narrador.md]
 
 Expediente número uno. El Palacio de Linares. Madrid.
 
@@ -60,8 +57,7 @@ Por si acaso.
 [MÚSICA]
 
 [SALIDA]
-El expediente sigue abierto. Si sabes algo… cuéntamelo en trollacos punto com.
-Soy el doctor Aris uve Torres. Y esto… era un Archivo Secreto.
+[SALIDA FIJA · texto de narrador.md]
 
 [MÚSICA · fundido]
 
