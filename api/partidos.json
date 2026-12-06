@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T07:37:15Z",
+ "actualizado": "2026-12-06T14:09:14Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 15,
@@ -583,7 +583,7 @@
    "id": "2506316",
    "j": 15,
    "fecha": "2026-12-06T13:00:00Z",
-   "estado": "TIMED",
+   "estado": "IN_PLAY",
    "local": {
     "n": "Osasuna",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png",
@@ -594,8 +594,8 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/e4vaw51655594332.png",
     "tla": "ELC"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 2,
+   "gv": 0,
    "cuotas": {
     "1": 1.9,
     "X": 3.8,
