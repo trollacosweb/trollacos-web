@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:R;src:url(righteous.woff2)}@font-face{font-family:V;src:url(vt323.woff2)}
+html,body{margin:0;background:#05010f;overflow:hidden}
+#c{width:540px;height:960px;position:relative;overflow:hidden;background:#05010f;font-family:V}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform,opacity}
+#ar{background-image:url(aris.jpg);background-position:46% 30%}
+#li{background-image:url(linares.webp)}
+#sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,1,15,.85) 0%,rgba(5,1,15,.1) 22%,rgba(5,1,15,.1) 48%,rgba(5,1,15,.92) 72%,#05010f 100%);box-shadow:inset 0 0 160px 40px rgba(0,0,0,.75)}
+#grano{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen}
+#top{position:absolute;top:34px;width:100%;text-align:center}
+#top b{display:block;font-family:R;font-weight:400;font-size:44px;color:#7cffb2;letter-spacing:2px;text-shadow:0 0 18px rgba(124,255,178,.6),0 3px 0 #000}
+#top span{display:inline-block;margin-top:6px;font-size:24px;color:#ff4d4d;border:2px solid #ff4d4d;padding:0 10px;transform:rotate(-2deg);letter-spacing:2px}
+#sub{position:absolute;left:28px;right:28px;top:600px;text-align:center;color:#fff;font-family:R;font-size:34px;line-height:1.18;text-shadow:0 3px 0 #000,0 0 14px rgba(0,0,0,.9)}
+#sub em{font-style:normal;color:#7cffb2}
+canvas{position:absolute;left:40px;bottom:120px}
+#fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(5,1,15,.88);opacity:0;color:#fff}
+#fin h2{margin:0 30px;font-family:R;font-weight:400;font-size:40px;line-height:1.15;color:#7cffb2;text-shadow:0 0 18px rgba(124,255,178,.5)}
+#fin p{margin:22px 30px 0;font-size:34px;line-height:1.1}
+#fin small{margin-top:26px;font-size:26px;color:#ff2bd6}#fin small i{color:#1ff2ff;font-style:normal}
+</style>
+<div id="c"><div class="bg" id="li"></div><div class="bg" id="ar"></div><canvas id="grano" width="270" height="480"></canvas><div id="sombra"></div>
+<div id="top"><b>ARCHIVOS SECRETOS</b><span id="exp">· AUDIO ·</span></div>
+<div id="sub"></div><canvas id="onda" width="460" height="90"></canvas>
+<div id="fin"><h2>¿Quién es la niña<br>de la ventana?</h2><p>🎧 Escucha el expediente completo<br>en el enlace de la bio</p><small>TROLLACOS<i>.COM</i>/MISTERIO</small></div></div>
+<script src="ondas.js"></script><script>
+const S=[[1.1,4.4,'Hay historias que nadie quiere contar…'],[5.4,11.7,'…y lugares donde la noche dura más que en otros sitios.'],
+[12.8,14.6,'Me llamo <em>Aris V. Torres</em>.'],[15.1,18.2,'Llevo media vida persiguiendo lo que no tiene explicación…'],
+[19.3,23.8,'Y cada quince días, desde un lugar que no puedo deciros… os mando un archivo.'],[24.9,26.6,'Apagad la luz.'],
+[28.2,31.3,'Esto… es un <em>Archivo Secreto</em>.'],[32.3,37.2,'Expediente número uno.<br><em>El Palacio de Linares.</em> Madrid.'],
+[38.5,41.4,'Seguro que has pasado por delante cientos de veces.'],[41.8,46.7,'Plaza de Cibeles. Miles de coches al día. Turistas haciéndose fotos.'],
+[47.5,50.8,'El Ayuntamiento justo enfrente… Nada que temer.'],[50.9,56.6,'Pero cuando cae la noche… y se apagan las luces del palacio…'],
+[57.1,62.4,'…hay quien jura que en una de las ventanas altas aparece <em>una silueta</em>.'],[62.9,63.9,'Pequeña.'],
+[64.4,68.2,'Demasiado pequeña… <em>para ser de un adulto.</em>']];
+const O=ONDAS;
+const sub=document.getElementById('sub'),ar=document.getElementById('ar'),li=document.getElementById('li'),fin=document.getElementById('fin'),ex=document.getElementById('exp');
+const on=document.getElementById('onda').getContext('2d'),gr=document.getElementById('grano').getContext('2d');
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function pinta(t){
+  // fondo: el doctor hasta el 31 s, luego el palacio
+  const a=cl((t-30.6)/1.4,0,1);ar.style.opacity=1-a;
+  ar.style.transform=`scale(${1.05+t*0.004})`;li.style.transform=`scale(${1.12+(t-31)*0.003}) translateY(${-(t-31)*0.6}px)`;
+  ex.textContent=t<31.5?'· DR. ARIS V. TORRES ·':'EXPEDIENTE 01';
+  // subtítulo
+  let s=S.find(x=>t>=x[0]-0.1&&t<=x[1]+0.35);
+  if(s){if(sub.dataset.k!=s[0]){sub.innerHTML=s[2];sub.dataset.k=s[0];}sub.style.opacity=cl(Math.min((t-s[0]+0.1)/0.25,(s[1]+0.35-t)/0.25),0,1);}
+  else sub.style.opacity=0;
+  // ondas
+  on.clearRect(0,0,460,90);const f=O[Math.min(O.length-1,Math.round(t*30))]||[];
+  for(let i=0;i<24;i++){const v=Math.pow(f[i]||0,3.2);const h=4+v*80;on.fillStyle=`rgba(124,255,178,${0.35+v*0.6})`;on.fillRect(i*19+2,45-h/2,12,h);}
+  // grano
+  const im=gr.createImageData(270,480);let seed=Math.floor(t*30)*9973;
+  for(let i=0;i<im.data.length;i+=4){seed=(seed*1103515245+12345)&0x7fffffff;const v=seed%255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}
+  gr.putImageData(im,0,0);
+  fin.style.opacity=cl((t-68.3)/0.8,0,1);
+}
+</script>
