@@ -5,7 +5,7 @@ Aprobada por Guillermo el 2 dic 2026.
 
 ## La voz
 - Hombre de 55-60 años, grave, algo rasposa: alguien que ha pasado muchas noches en vela con estos casos.
-- **Acento: el que tiene la voz elegida (Juan)**, difícil de ubicar, entre italiano y latinoamericano. A Guillermo le gusta y forma parte del personaje (2 dic): no forzarlo a castellano. Encaja con su historia (2 dic, Guillermo): italiano, ha recorrido medio mundo buscando misterios y vive escondido en algún lugar de Latinoamérica (¿un pueblito de México?, ¿Perú?); solo se comunica por email cada 15 días.
+- **Acento: el que tiene la voz elegida (Juan)**, difícil de ubicar, entre italiano y latinoamericano. A Guillermo le gusta y forma parte del personaje (2 dic): no forzarlo a castellano. Encaja con su historia (2 dic, Guillermo): italiano, ha recorrido medio mundo buscando misterios y vive escondido en algún lugar de Latinoamérica (¿un pueblito de México?, ¿Perú?); solo se comunica por email una vez por semana.
 - Voz **inventada** para el personaje: no imita a ningún locutor, actor ni presentador real.
 
 ## El tono
@@ -40,13 +40,13 @@ Aprobada por Guillermo el 2 dic 2026.
 **Entrada** (el doctor habla encima de la sintonía; voz baja, sin prisa):
 - [0 s · viento + «ding» de correo]
 - [1,5 s] «Hay historias que nadie quiere contar… y lugares donde la noche dura más que en otros sitios.»
-- [tras el primer motivo, ~10 s] «Me llamo Aris uve Torres. Llevo media vida persiguiendo lo que no tiene explicación… Y cada quince días, desde un lugar que no puedo deciros… os mando un archivo.»
+- [tras el primer motivo, ~10 s] «Me llamo Aris uve Torres. Llevo media vida persiguiendo lo que no tiene explicación… Y cada semana, desde un lugar que no puedo deciros… os mando un archivo.»
 - [~18 s, cuando el motivo se queda colgado] «Apagad la luz.»
 - [~20 s, sobre el dron] «Esto… es un Archivo Secreto.»
 - Después: título del expediente (p. ej. «Expediente número uno. El Palacio de Linares.»).
 
 **Salida:**
-«El expediente sigue abierto. Si sabes algo… cuéntamelo en trollacos punto com. Dentro de quince días… recibiréis otro archivo. Si sigo aquí.» → vuelve el motivo silbado y fundido.
+«El expediente sigue abierto. Si sabes algo… cuéntamelo en trollacos punto com. La semana que viene… recibiréis otro archivo. Si sigo aquí.» → vuelve el motivo silbado y fundido.
 
 ## Cómo se escribe un guion
 1. No se lee la web tal cual: se reescribe para el oído (frases cortas, gancho al principio, nada de listas).
