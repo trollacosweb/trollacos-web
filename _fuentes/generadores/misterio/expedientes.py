@@ -6,6 +6,17 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import casos as C
 from casos_largos import L
 RAIZ = '/home/claude/trollacos-web'
+
+# Audios de los Archivos Secretos (narra el Dr. Aris). id -> (n.º, mp3, portada, duración)
+AUDIOS = {
+    'palacio-de-linares': ('01', '/audio/misterio/01-palacio-de-linares.mp3', '/misterio/img/audio-01-linares.jpg', '7 min 50 s'),
+}
+def audio_html(cid):
+    if cid not in AUDIOS: return ''
+    n, mp3, img, d = AUDIOS[cid]
+    return (f'<div class="audio-a"><img src="{img}" alt="Archivo Secreto {n} en audio" width="140" height="140" loading="lazy">'
+            f'<div><small>&gt; 🎧 ESCUCHA EL EXPEDIENTE_</small><b>Narrado por el Dr. Aris V. Torres</b>'
+            f'<audio controls preload="none" src="{mp3}"></audio><span>{d} · Mejor con cascos y la luz apagada.</span></div></div>')
 base = open(f'{RAIZ}/misterio/index.html', encoding='utf-8').read()
 style = base[base.find('<style>'):base.find('</style>') + 8]
 foot = base[base.find('<footer>'):base.find('</footer>') + 9]
@@ -16,6 +27,7 @@ extra = '''
 .exp{max-width:820px;margin:0 auto;padding:0 16px}
 .exp .caso{margin-top:24px}
 .exp h1{font-family:'Righteous',sans-serif;font-weight:400;font-size:clamp(32px,6vw,52px);line-height:1.08;color:#eafff3;text-shadow:0 0 18px rgba(124,255,178,.5);margin:12px 0 6px}
+.audio-a{display:flex;gap:14px;align-items:center;margin:16px 0;padding:12px;border:2px solid var(--verde);border-radius:12px;background:rgba(124,255,178,.06);box-shadow:0 0 18px rgba(124,255,178,.15)}.audio-a img{width:110px;height:110px;border-radius:8px;flex:none;object-fit:cover}.audio-a div{flex:1;min-width:0}.audio-a small{display:block;font-family:'VT323',monospace;font-size:20px;color:var(--verde)}.audio-a b{display:block;margin:2px 0 6px}.audio-a audio{width:100%}.audio-a span{display:block;font-size:14px;color:var(--muted);margin-top:4px}@media(max-width:480px){.audio-a img{width:80px;height:80px}}
 .exp h2{font-family:'Righteous',sans-serif;font-weight:400;font-size:clamp(23px,4vw,30px);color:var(--verde);margin:34px 0 10px;text-shadow:0 0 10px rgba(124,255,178,.4)}
 .exp .relato p,.exp .sec p{font-size:19px;line-height:1.65}
 .exp .sec p{margin:0 0 16px}.exp .sec strong{color:#fff}
@@ -122,7 +134,8 @@ for i, (c, reg, ureg) in enumerate(todos):
   <div class="sello">EXPEDIENTE {i + 1:02d}/{len(todos)}</div>
   <h1>{c['titulo']}</h1>
   <p class="subt">{c['sub']}</p>
-  <div class="firma-a"><img src="/img/aris.jpg" alt="Dr. Aris V. Torres" width="58" height="58"><div><b>Por el Dr. Aris V. Torres</b><span>Investigador de los misterios · <a href="/misterio/aris-v-torres/">¿Quién es?</a> · ⏱️ {mins} min</span></div></div>
+  <div class="firma-a"><img src="/img/aris.jpg?v=2" alt="Dr. Aris V. Torres" width="58" height="58"><div><b>Por el Dr. Aris V. Torres</b><span>Investigador de los misterios · <a href="/misterio/aris-v-torres/">¿Quién es?</a> · ⏱️ {mins} min</span></div></div>
+  {audio_html(c['id'])}
   <figure class="ilus"><img src="{ilus(c['img'])}" alt="Ilustración de {html.escape(limpio(c['titulo']))}" width="600" height="340"></figure>
   <ul class="ficha">
     <li><b>📍 Dónde</b>{c['lugar']}</li>
@@ -142,7 +155,7 @@ for i, (c, reg, ureg) in enumerate(todos):
   <h2>📍 Cómo visitarlo</h2>
   <div class="visita">{x['visitar']}</div>
   <p class="comp"><a href="https://wa.me/?text={share}" target="_blank" rel="noopener">Compartir por WhatsApp</a><a href="https://t.me/share/url?url={url}" target="_blank" rel="noopener">Telegram</a></p>
-  <div class="autor-a"><img src="/img/aris.jpg" alt="Dr. Aris V. Torres" width="100" height="100"><div><small>&gt; ESTE EXPEDIENTE LO HA INVESTIGADO_</small><b>Dr. Aris V. Torres</b><p>Investigador de los misterios de los Archivos Secretos. Llega del otro lado para contarnos los casos que la historia todavía no ha resuelto.</p><a href="/misterio/aris-v-torres/">Conoce al doctor ›</a></div></div>
+  <div class="autor-a"><img src="/img/aris.jpg?v=2" alt="Dr. Aris V. Torres" width="100" height="100"><div><small>&gt; ESTE EXPEDIENTE LO HA INVESTIGADO_</small><b>Dr. Aris V. Torres</b><p>Investigador de los misterios de los Archivos Secretos. Llega del otro lado para contarnos los casos que la historia todavía no ha resuelto.</p><a href="/misterio/aris-v-torres/">Conoce al doctor ›</a></div></div>
   <a class="tucaso" href="/misterio/tu-caso/"><span>📨</span><div><small>&gt; ¿TE HA PASADO ALGO RARO?_</small><b>Cuéntanos tu caso</b><p>Casas que crujen, luces en el cielo, cosas que nadie supo explicar. El Dr. Aris lee todos y publica los mejores.</p></div></a>
   <p class="fuentes">Fuentes consultadas: {x['fuentes']}. Texto e ilustración de Trollacos. Contamos la leyenda como leyenda y, al final, lo que dicen los escépticos.</p>
 </article>
@@ -207,6 +220,7 @@ bio = f'''<!doctype html>
    <li><b>Enigmas paranormales</b>Sucesos insólitos y manifestaciones que escapan a la explicación científica tradicional, del Palacio de Linares a las caras de Bélmez.</li>
   </ul>
   <h2>¿Dónde está el doctor?</h2>
+  <figure class="ilus"><img src="/misterio/img/aris-escondite.webp" alt="El Dr. Aris V. Torres en su escondite, con un micrófono y la selva al otro lado de la ventana" width="1376" height="768" loading="lazy"><figcaption style="font-size:15px;color:var(--muted);margin-top:6px;text-align:center">📷 La única imagen que ha llegado desde su escondite, junto a su primer correo. Nadie sabe dónde se tomó.</figcaption></figure>
   <p>Nació en <strong>Italia</strong>, y eso es casi lo único seguro. Ha recorrido medio mundo detrás de los misterios: de las ruinas del Mediterráneo a los desiertos donde dicen que bajan las luces del cielo. Durante un tiempo se instaló en <strong>Madrid</strong>, donde daba clases y tenía su despacho; de esa época es la última foto que se conoce de él. Un día dejó de aparecer por las aulas, y lo siguiente que se supo es que estaba al otro lado del charco. Hoy vive <strong>apartado en algún lugar de Latinoamérica</strong>. Unos aseguran que en un pueblito perdido de <strong>México</strong>; otros, que en las montañas de <strong>Perú</strong>. Nadie lo ha confirmado.</p>
   <p>Lo único que sabemos es que <strong>se comunica por correo electrónico cada quince días</strong>. Manda sus expedientes, a veces una línea de saludo, y vuelve a desaparecer. No da más detalles. Prefiere seguir escondido.</p>
   <p>Muy pronto podrás escuchar su voz: el doctor está grabando los <strong>Archivos Secretos en audio</strong>, para oírlos a oscuras y con los cascos puestos. Bajo tu propia responsabilidad.</p>
