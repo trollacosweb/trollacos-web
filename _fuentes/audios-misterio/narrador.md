@@ -70,3 +70,8 @@ Aprobada por Guillermo el 2 dic 2026.
 - Repasar cada trozo con faster-whisper antes de montar: si falta una frase o sale galimatías, se repite solo ese trozo.
 - Montaje en el sandbox de Higgsfield (ffmpeg): sintonía entera con la entrada encima (voz desde 1,2 s), pausas de 1,2-1,4 s entre trozos, el motivo de la sintonía como separador antes de la parte de las psicofonías, cama de dron grave muy bajita y salida sobre la segunda mitad de la sintonía; loudnorm a -16 LUFS.
 - Coste real de Linares: ~38 créditos (incluye repetir el trozo largo). Resultado: 7 min 50 s.
+
+## Formato en redes (7 dic, Guillermo) — cuenta propia del doctor
+- **Un vídeo de presentación** del doctor (hecho: `presentacion/`, 3 min, en primera persona).
+- **Un vídeo por cada historia con el AUDIO COMPLETO** (no recortes): plantilla `video-caso/video.html` (escenas con zoom lento, rótulos de capítulo, subtítulos del guion, onda verde, grano) + al final la frase del doctor «Si quieres más datos de esta historia… entra en el enlace de mis amigos de Trollacos. Lo tienes en mi perfil» (job bf9e9db8, reutilizable en todos) y pantalla final con el enlace de la bio, «un archivo nuevo cada semana» y «escríbeme por privado».
+- Render en el sandbox de Higgsfield (XL, 8 procesos de `rr.js`; ~14.000 fotogramas por 8 min) y compresión con hqdn3d + crf 25 para que no pese 100 MB.
