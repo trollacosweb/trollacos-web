@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T09:30:34Z",
+ "actualizado": "2026-12-07T15:25:15Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 15,
@@ -695,32 +695,55 @@
    }
   },
   {
-   "id": "2506319",
+   "id": "2506328",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-11T20:00:00Z",
    "estado": "TIMED",
    "local": {
-    "n": "Atlético Madrid",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/0ulh3q1719984315.png",
-    "tla": "ATL"
+    "n": "Elche",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/e4vaw51655594332.png",
+    "tla": "ELC"
    },
    "visit": {
-    "n": "Valencia",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/dm8l6o1655594864.png",
-    "tla": "VAL"
+    "n": "Sevilla",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/vpsqqx1473502977.png",
+    "tla": "SEV"
    },
    "gl": null,
    "gv": null,
    "cuotas": {
-    "1": 1.4,
-    "X": 4.55,
-    "2": 7.65
+    "1": 3.8,
+    "X": 3.8,
+    "2": 1.9
+   }
+  },
+  {
+   "id": "2506322",
+   "j": 16,
+   "fecha": "2026-12-12T13:00:00Z",
+   "estado": "TIMED",
+   "local": {
+    "n": "Levante",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/xwtxsx1473503739.png",
+    "tla": "LEV"
+   },
+   "visit": {
+    "n": "Deportivo Alavés",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/mfn99h1734673842.png",
+    "tla": "DEP"
+   },
+   "gl": null,
+   "gv": null,
+   "cuotas": {
+    "1": 3.1,
+    "X": 3.6,
+    "2": 2.2
    }
   },
   {
    "id": "2506320",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-12T15:15:00Z",
    "estado": "TIMED",
    "local": {
     "n": "Villarreal",
@@ -743,7 +766,7 @@
   {
    "id": "2506321",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-12T17:30:00Z",
    "estado": "TIMED",
    "local": {
     "n": "Málaga",
@@ -764,78 +787,9 @@
    }
   },
   {
-   "id": "2506322",
-   "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
-   "estado": "TIMED",
-   "local": {
-    "n": "Levante",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/xwtxsx1473503739.png",
-    "tla": "LEV"
-   },
-   "visit": {
-    "n": "Deportivo Alavés",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/mfn99h1734673842.png",
-    "tla": "DEP"
-   },
-   "gl": null,
-   "gv": null,
-   "cuotas": {
-    "1": 3.1,
-    "X": 3.6,
-    "2": 2.2
-   }
-  },
-  {
-   "id": "2506323",
-   "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
-   "estado": "TIMED",
-   "local": {
-    "n": "Espanyol",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/867nzz1681703222.png",
-    "tla": "ESP"
-   },
-   "visit": {
-    "n": "Celta Vigo",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/xfjtku1690436219.png",
-    "tla": "CEL"
-   },
-   "gl": null,
-   "gv": null,
-   "cuotas": {
-    "1": 2.0,
-    "X": 3.75,
-    "2": 3.6
-   }
-  },
-  {
-   "id": "2506324",
-   "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
-   "estado": "TIMED",
-   "local": {
-    "n": "Real Madrid",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png",
-    "tla": "REA"
-   },
-   "visit": {
-    "n": "Osasuna",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png",
-    "tla": "OSA"
-   },
-   "gl": null,
-   "gv": null,
-   "cuotas": {
-    "1": 1.5,
-    "X": 4.35,
-    "2": 6.4
-   }
-  },
-  {
    "id": "2506325",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-12T20:00:00Z",
    "estado": "TIMED",
    "local": {
     "n": "Real Betis",
@@ -856,9 +810,32 @@
    }
   },
   {
+   "id": "2506319",
+   "j": 16,
+   "fecha": "2026-12-13T13:00:00Z",
+   "estado": "TIMED",
+   "local": {
+    "n": "Atlético Madrid",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/0ulh3q1719984315.png",
+    "tla": "ATL"
+   },
+   "visit": {
+    "n": "Valencia",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/dm8l6o1655594864.png",
+    "tla": "VAL"
+   },
+   "gl": null,
+   "gv": null,
+   "cuotas": {
+    "1": 1.4,
+    "X": 4.55,
+    "2": 7.65
+   }
+  },
+  {
    "id": "2506326",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-13T15:15:00Z",
    "estado": "TIMED",
    "local": {
     "n": "Deportivo de A Coruña",
@@ -881,7 +858,7 @@
   {
    "id": "2506327",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-13T17:30:00Z",
    "estado": "TIMED",
    "local": {
     "n": "Real Sociedad",
@@ -902,26 +879,49 @@
    }
   },
   {
-   "id": "2506328",
+   "id": "2506324",
    "j": 16,
-   "fecha": "2026-12-13T16:00:00Z",
+   "fecha": "2026-12-13T20:00:00Z",
    "estado": "TIMED",
    "local": {
-    "n": "Elche",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/e4vaw51655594332.png",
-    "tla": "ELC"
+    "n": "Real Madrid",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png",
+    "tla": "REA"
    },
    "visit": {
-    "n": "Sevilla",
-    "c": "https://r2.thesportsdb.com/images/media/team/badge/vpsqqx1473502977.png",
-    "tla": "SEV"
+    "n": "Osasuna",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/rvspvt1473502960.png",
+    "tla": "OSA"
    },
    "gl": null,
    "gv": null,
    "cuotas": {
-    "1": 3.8,
-    "X": 3.8,
-    "2": 1.9
+    "1": 1.5,
+    "X": 4.35,
+    "2": 6.4
+   }
+  },
+  {
+   "id": "2506323",
+   "j": 16,
+   "fecha": "2026-12-14T20:00:00Z",
+   "estado": "TIMED",
+   "local": {
+    "n": "Espanyol",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/867nzz1681703222.png",
+    "tla": "ESP"
+   },
+   "visit": {
+    "n": "Celta Vigo",
+    "c": "https://r2.thesportsdb.com/images/media/team/badge/xfjtku1690436219.png",
+    "tla": "CEL"
+   },
+   "gl": null,
+   "gv": null,
+   "cuotas": {
+    "1": 2.0,
+    "X": 3.75,
+    "2": 3.6
    }
   }
  ],
