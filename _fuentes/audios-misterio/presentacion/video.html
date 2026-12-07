@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:R;src:url(righteous.woff2)}@font-face{font-family:V;src:url(vt323.woff2)}
+html,body{margin:0;background:#05010f;overflow:hidden}
+#c{width:540px;height:960px;position:relative;overflow:hidden;background:#05010f}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0}
+#sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,1,15,.8) 0%,rgba(5,1,15,0) 20%,rgba(5,1,15,0) 50%,rgba(5,1,15,.9) 74%,#05010f 100%);box-shadow:inset 0 0 160px 40px rgba(0,0,0,.7)}
+#grano{position:absolute;inset:0;width:100%;height:100%;opacity:.08;mix-blend-mode:screen}
+#top{position:absolute;top:30px;width:100%;text-align:center}
+#top b{display:block;font-family:R;font-weight:400;font-size:40px;color:#7cffb2;letter-spacing:2px;text-shadow:0 0 18px rgba(124,255,178,.6),0 3px 0 #000}
+#top span{display:inline-block;margin-top:6px;font-family:V;font-size:24px;color:#ff4d4d;border:2px solid #ff4d4d;padding:0 10px;transform:rotate(-2deg);letter-spacing:2px}
+#etq{position:absolute;left:24px;top:150px;font-family:V;font-size:26px;color:#ffd23f;background:rgba(5,1,15,.7);padding:2px 10px;border-left:3px solid #ffd23f;opacity:0}
+#sub{position:absolute;left:26px;right:26px;top:610px;text-align:center;color:#fff;font-family:R;font-size:32px;line-height:1.18;text-shadow:0 3px 0 #000,0 0 14px rgba(0,0,0,.9)}
+#onda{position:absolute;left:40px;bottom:110px}
+#fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(5,1,15,.86);opacity:0;color:#fff;font-family:V}
+#fin h2{margin:0;font-family:R;font-weight:400;font-size:46px;color:#7cffb2;text-shadow:0 0 18px rgba(124,255,178,.5)}
+#fin .n{font-size:30px;margin-top:6px}
+#fin p{margin:28px 30px 0;font-size:34px;line-height:1.15}
+#fin p b{color:#ffd23f;font-weight:400}
+</style>
+<div id="c"><div id="bgs"></div><canvas id="grano" width="270" height="480"></canvas><div id="sombra"></div>
+<div id="top"><b>ARCHIVOS SECRETOS</b><span>¿QUIÉN ES EL DR. ARIS?</span></div><div id="etq"></div>
+<div id="sub"></div><canvas id="onda" width="460" height="80"></canvas>
+<div id="fin"><h2>Dr. Aris V. Torres</h2><div class="n">ARCHIVOS SECRETOS</div><p>📂 Un archivo nuevo <b>cada semana</b><br><br>✉️ ¿Tienes un caso?<br><b>Escríbeme por privado</b></p></div></div>
+<script src="data.js"></script>
+<script>
+const bgs=document.getElementById('bgs');
+const EL=DATA.escenas.map(e=>{const d=document.createElement('div');d.className='bg';d.style.backgroundImage=`url(${e.img})`;if(e.pos)d.style.backgroundPosition=e.pos;bgs.appendChild(d);return d});
+const sub=document.getElementById('sub'),etq=document.getElementById('etq'),fin=document.getElementById('fin');
+const on=document.getElementById('onda').getContext('2d'),gr=document.getElementById('grano').getContext('2d');
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function pinta(t){
+  DATA.escenas.forEach((e,i)=>{const a=cl(Math.min((t-e.t0)/1.0+1,(e.t1-t)/1.0+1),0,1);const el=EL[i];el.style.opacity=a;
+    const p=cl((t-e.t0)/(e.t1-e.t0),0,1);const z=e.zoom||[1.02,1.12];el.style.transform=`scale(${z[0]+(z[1]-z[0])*p})`;});
+  const e=DATA.escenas.find(e=>t>=e.t0&&t<e.t1);
+  if(e&&e.etq){etq.textContent=e.etq;etq.style.opacity=cl(Math.min((t-e.t0-0.3)/0.4,(e.t1-t-0.3)/0.4),0,1);}else etq.style.opacity=0;
+  const s=DATA.subs.find(x=>t>=x[0]-0.1&&t<=x[1]+0.3);
+  if(s){if(sub.dataset.k!=s[0]){sub.innerHTML=s[2];sub.dataset.k=s[0];}sub.style.opacity=cl(Math.min((t-s[0]+0.1)/0.25,(s[1]+0.3-t)/0.25),0,1);}else sub.style.opacity=0;
+  on.clearRect(0,0,460,80);const f=DATA.ondas[Math.min(DATA.ondas.length-1,Math.round(t*30))]||[];
+  for(let i=0;i<24;i++){const v=Math.pow(f[i]||0,3.2);const h=4+v*70;on.fillStyle=`rgba(124,255,178,${0.35+v*0.6})`;on.fillRect(i*19+2,40-h/2,12,h);}
+  const im=gr.createImageData(270,480);let seed=Math.floor(t*30)*9973;
+  for(let i=0;i<im.data.length;i+=4){seed=(seed*1103515245+12345)&0x7fffffff;const v=seed%255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}
+  gr.putImageData(im,0,0);
+  fin.style.opacity=cl((t-DATA.fin)/0.8,0,1);
+}
+</script>
