@@ -23,23 +23,23 @@ canvas{position:absolute;left:40px;bottom:120px}
 <div id="sub"></div><canvas id="onda" width="460" height="90"></canvas>
 <div id="fin"><h2>¿Quién es la niña<br>de la ventana?</h2><p>🎧 Escucha el expediente completo<br>en el enlace de la bio</p><small>TROLLACOS<i>.COM</i>/MISTERIO</small></div></div>
 <script src="ondas.js"></script><script>
-const S=[[1.1,4.4,'Hay historias que nadie quiere contar…'],[5.4,11.7,'…y lugares donde la noche dura más que en otros sitios.'],
-[12.8,14.6,'Me llamo <em>Aris V. Torres</em>.'],[15.1,18.2,'Llevo media vida persiguiendo lo que no tiene explicación…'],
-[19.3,23.8,'Y cada quince días, desde un lugar que no puedo deciros… os mando un archivo.'],[24.9,26.6,'Apagad la luz.'],
-[28.2,31.3,'Esto… es un <em>Archivo Secreto</em>.'],[32.3,37.2,'Expediente número uno.<br><em>El Palacio de Linares.</em> Madrid.'],
-[38.5,41.4,'Seguro que has pasado por delante cientos de veces.'],[41.8,46.7,'Plaza de Cibeles. Miles de coches al día. Turistas haciéndose fotos.'],
-[47.5,50.8,'El Ayuntamiento justo enfrente… Nada que temer.'],[50.9,56.6,'Pero cuando cae la noche… y se apagan las luces del palacio…'],
-[57.1,62.4,'…hay quien jura que en una de las ventanas altas aparece <em>una silueta</em>.'],[62.9,63.9,'Pequeña.'],
-[64.4,68.2,'Demasiado pequeña… <em>para ser de un adulto.</em>']];
+const S=[[1.2,4.4,'Hay historias que nadie quiere contar…'],[5.6,11.7,'…y lugares donde la noche dura más que en otros sitios.'],
+[13.2,14.8,'Me llamo <em>Aris V. Torres</em>.'],[16.0,19.6,'Llevo media vida persiguiendo lo que no tiene explicación…'],
+[20.7,27.3,'Y cada semana, desde un lugar que no puedo deciros… os mando un archivo.'],[28.2,29.7,'Apagad la luz.'],
+[30.5,33.5,'Esto… es un <em>Archivo Secreto</em>.'],[34.3,39.2,'Expediente número uno.<br><em>El Palacio de Linares.</em> Madrid.'],
+[40.5,43.4,'Seguro que has pasado por delante cientos de veces.'],[43.8,48.7,'Plaza de Cibeles. Miles de coches al día. Turistas haciéndose fotos.'],
+[49.5,52.8,'El Ayuntamiento justo enfrente… Nada que temer.'],[52.9,58.6,'Pero cuando cae la noche… y se apagan las luces del palacio…'],
+[59.1,64.4,'…hay quien jura que en una de las ventanas altas aparece <em>una silueta</em>.'],[64.9,65.9,'Pequeña.'],
+[66.4,70.2,'Demasiado pequeña… <em>para ser de un adulto.</em>']];
 const O=ONDAS;
 const sub=document.getElementById('sub'),ar=document.getElementById('ar'),li=document.getElementById('li'),fin=document.getElementById('fin'),ex=document.getElementById('exp');
 const on=document.getElementById('onda').getContext('2d'),gr=document.getElementById('grano').getContext('2d');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 function pinta(t){
   // fondo: el doctor hasta el 31 s, luego el palacio
-  const a=cl((t-30.6)/1.4,0,1);ar.style.opacity=1-a;
-  ar.style.transform=`scale(${1.05+t*0.004})`;li.style.transform=`scale(${1.12+(t-31)*0.003}) translateY(${-(t-31)*0.6}px)`;
-  ex.textContent=t<31.5?'· DR. ARIS V. TORRES ·':'EXPEDIENTE 01';
+  const a=cl((t-33.0)/1.4,0,1);ar.style.opacity=1-a;
+  ar.style.transform=`scale(${1.05+t*0.004})`;li.style.transform=`scale(${1.12+(t-33)*0.003}) translateY(${-(t-33)*0.6}px)`;
+  ex.textContent=t<33.5?'· DR. ARIS V. TORRES ·':'EXPEDIENTE 01';
   // subtítulo
   let s=S.find(x=>t>=x[0]-0.1&&t<=x[1]+0.35);
   if(s){if(sub.dataset.k!=s[0]){sub.innerHTML=s[2];sub.dataset.k=s[0];}sub.style.opacity=cl(Math.min((t-s[0]+0.1)/0.25,(s[1]+0.35-t)/0.25),0,1);}
@@ -51,6 +51,6 @@ function pinta(t){
   const im=gr.createImageData(270,480);let seed=Math.floor(t*30)*9973;
   for(let i=0;i<im.data.length;i+=4){seed=(seed*1103515245+12345)&0x7fffffff;const v=seed%255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}
   gr.putImageData(im,0,0);
-  fin.style.opacity=cl((t-68.3)/0.8,0,1);
+  fin.style.opacity=cl((t-70.3)/0.8,0,1);
 }
 </script>
