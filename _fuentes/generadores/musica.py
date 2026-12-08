@@ -162,6 +162,7 @@ page = f'''<!doctype html>
   <div class="zonas">
 {radio_html}
   </div>
+  <p><strong>Y una más, con disco propio:</strong> <strong>CircoLoco Records Radio</strong>, la emisora de house y techno underground del sello que montaron Rockstar y las fiestas CircoLoco. Todo lo que suena en ella saldrá en el álbum <strong>«Vice City Dreamin'»</strong> en <strong>marzo de 2027</strong> (Larry Latenight, Skream, Prospa, ANOTR, Jimi Jules, PAWSA, Jamback…); el adelanto, <strong>«Addicted»</strong> de Larry Latenight, ya está en streaming. <a href="/gta-6/noticias/gta-6-vice-city-dreamin-album-circoloco-records-radio-marzo-2027/">Leer la noticia ›</a></p>
 
   <h2 id="faq">Preguntas rápidas</h2>
 {faq_html}
