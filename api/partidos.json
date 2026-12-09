@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T07:37:10Z",
+ "actualizado": "2026-12-09T02:15:42Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 16,
@@ -700,443 +700,11 @@
   "jornada": "C6",
   "partidos": [
    {
-    "id": "2594602",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T17:45:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Bodø/Glimt",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/uqpwwx1449165943.png",
-     "tla": "BOD"
-    },
-    "visit": {
-     "n": "LASK",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/oox26l1683556395.png",
-     "tla": "LAS"
-    },
-    "gl": 1,
-    "gv": 0,
-    "cuotas": {
-     "1": 2.1,
-     "X": 3.65,
-     "2": 3.3
-    }
-   },
-   {
-    "id": "2594655",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T17:45:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Galatasaray",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/io7jk21767941298.png",
-     "tla": "GAL"
-    },
-    "visit": {
-     "n": "Aston Villa",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/uwzw561787679026.png",
-     "tla": "AST"
-    },
-    "gl": 1,
-    "gv": 0,
-    "cuotas": {
-     "1": 2.3,
-     "X": 3.55,
-     "2": 3.0
-    }
-   },
-   {
-    "id": "2594544",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Arsenal",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png",
-     "tla": "ARS"
-    },
-    "visit": {
-     "n": "Borussia Dortmund",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/tqo8ge1716960353.png",
-     "tla": "BOR"
-    },
-    "gl": 1,
-    "gv": 1,
-    "cuotas": {
-     "1": 2.1,
-     "X": 3.65,
-     "2": 3.3
-    }
-   },
-   {
-    "id": "2594549",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Manchester City",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png",
-     "tla": "MAN"
-    },
-    "visit": {
-     "n": "Napoli",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/l8qyxv1742982541.png",
-     "tla": "NAP"
-    },
-    "gl": 2,
-    "gv": 2,
-    "cuotas": {
-     "1": 1.55,
-     "X": 4.25,
-     "2": 5.85
-    }
-   },
-   {
-    "id": "2594580",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "RB Leipzig",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/zjgapo1594244951.png",
-     "tla": "RBL"
-    },
-    "visit": {
-     "n": "Lens",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/3pxoum1598797195.png",
-     "tla": "LEN"
-    },
-    "gl": 3,
-    "gv": 1,
-    "cuotas": {
-     "1": 1.8,
-     "X": 3.85,
-     "2": 4.1
-    }
-   },
-   {
-    "id": "2594588",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Feyenoord",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/uturtx1473534803.png",
-     "tla": "FEY"
-    },
-    "visit": {
-     "n": "Porto",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/xu47rb1628855600.png",
-     "tla": "POR"
-    },
-    "gl": 0,
-    "gv": 1,
-    "cuotas": {
-     "1": 2.95,
-     "X": 3.55,
-     "2": 2.3
-    }
-   },
-   {
-    "id": "2594628",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Real Madrid",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png",
-     "tla": "REA"
-    },
-    "visit": {
-     "n": "PSV Eindhoven",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/xfsz6i1721297428.png",
-     "tla": "PSV"
-    },
-    "gl": 5,
-    "gv": 1,
-    "cuotas": {
-     "1": 1.3,
-     "X": 5.1,
-     "2": 9.0
-    }
-   },
-   {
-    "id": "2594661",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Slovan Bratislava",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/uzkg701781199823.png",
-     "tla": "SLO"
-    },
-    "visit": {
-     "n": "Real Betis",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/2oqulv1663245386.png",
-     "tla": "REA"
-    },
-    "gl": 0,
-    "gv": 2,
-    "cuotas": {
-     "1": 8.55,
-     "X": 4.7,
-     "2": 1.4
-    }
-   },
-   {
-    "id": "2594670",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-24T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Como",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/02x81t1627405841.png",
-     "tla": "COM"
-    },
-    "visit": {
-     "n": "AEK Athens",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/4nogst1602773624.png",
-     "tla": "AEK"
-    },
-    "gl": 1,
-    "gv": 0,
-    "cuotas": {
-     "1": 1.35,
-     "X": 4.75,
-     "2": 8.8
-    }
-   },
-   {
-    "id": "2594642",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T17:45:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Slavia Prague",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/l7kl4n1759252139.png",
-     "tla": "SLA"
-    },
-    "visit": {
-     "n": "Villarreal",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/vrypqy1473503073.png",
-     "tla": "VIL"
-    },
-    "gl": 0,
-    "gv": 1,
-    "cuotas": {
-     "1": 3.6,
-     "X": 3.75,
-     "2": 2.0
-    }
-   },
-   {
-    "id": "2594677",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T17:45:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Sabah Baku",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/5cw7q91723051971.png",
-     "tla": "SAB"
-    },
-    "visit": {
-     "n": "Barcelona",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png",
-     "tla": "BAR"
-    },
-    "gl": 1,
-    "gv": 4,
-    "cuotas": {
-     "1": 5.7,
-     "X": 4.25,
-     "2": 1.55
-    }
-   },
-   {
-    "id": "2594555",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Lille",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/2giize1534005340.png",
-     "tla": "LIL"
-    },
-    "visit": {
-     "n": "Bayern Munich",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/01ogkh1716960412.png",
-     "tla": "BAY"
-    },
-    "gl": 2,
-    "gv": 1,
-    "cuotas": {
-     "1": 3.25,
-     "X": 3.65,
-     "2": 2.15
-    }
-   },
-   {
-    "id": "2594559",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Paris Saint-Germain",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/rwqrrq1473504808.png",
-     "tla": "PAR"
-    },
-    "visit": {
-     "n": "Roma",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/jwro2s1760820674.png",
-     "tla": "ROM"
-    },
-    "gl": 2,
-    "gv": 2,
-    "cuotas": {
-     "1": 1.4,
-     "X": 4.55,
-     "2": 7.65
-    }
-   },
-   {
-    "id": "2594595",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Sporting CP",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/5hiuk71783137875.png",
-     "tla": "SPO"
-    },
-    "visit": {
-     "n": "Manchester United",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png",
-     "tla": "MAN"
-    },
-    "gl": 2,
-    "gv": 2,
-    "cuotas": {
-     "1": 1.8,
-     "X": 3.85,
-     "2": 4.1
-    }
-   },
-   {
-    "id": "2594612",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Inter Milan",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/ryhu6d1617113103.png",
-     "tla": "INT"
-    },
-    "visit": {
-     "n": "Stuttgart",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/yppyux1473454085.png",
-     "tla": "STU"
-    },
-    "gl": 2,
-    "gv": 0,
-    "cuotas": {
-     "1": 1.95,
-     "X": 3.75,
-     "2": 3.65
-    }
-   },
-   {
-    "id": "2594622",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Atlético Madrid",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/0ulh3q1719984315.png",
-     "tla": "ATL"
-    },
-    "visit": {
-     "n": "Viking",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/9mzq961590148192.png",
-     "tla": "VIK"
-    },
-    "gl": 2,
-    "gv": 0,
-    "cuotas": {
-     "1": 1.8,
-     "X": 3.85,
-     "2": 4.1
-    }
-   },
-   {
-    "id": "2594638",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Shakhtar Donetsk",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/sqrxsr1421791799.png",
-     "tla": "SHA"
-    },
-    "visit": {
-     "n": "Fenerbahçe",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/twxxvs1448199691.png",
-     "tla": "FEN"
-    },
-    "gl": 0,
-    "gv": 1,
-    "cuotas": {
-     "1": 3.25,
-     "X": 3.65,
-     "2": 2.15
-    }
-   },
-   {
-    "id": "2594643",
-    "j": "C5",
-    "comp": "champions",
-    "fecha": "2026-11-25T20:00:00Z",
-    "estado": "FINISHED",
-    "local": {
-     "n": "Club Brugge",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/mz8y0q1771129880.png",
-     "tla": "CLU"
-    },
-    "visit": {
-     "n": "Liverpool",
-     "c": "https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png",
-     "tla": "LIV"
-    },
-    "gl": 0,
-    "gv": 3,
-    "cuotas": {
-     "1": 2.95,
-     "X": 3.55,
-     "2": 2.3
-    }
-   },
-   {
     "id": "2594626",
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T17:45:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Villarreal",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/vrypqy1473503073.png",
@@ -1147,12 +715,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/5cw7q91723051971.png",
      "tla": "SAB"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 4,
+    "gv": 2,
     "cuotas": {
-     "1": 1.8,
-     "X": 3.85,
-     "2": 4.1
+     "1": 1.6,
+     "X": 4.15,
+     "2": 5.35
     }
    },
    {
@@ -1160,7 +728,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T17:45:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Viking",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/9mzq961590148192.png",
@@ -1171,12 +739,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/uturtx1473534803.png",
      "tla": "FEY"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 3,
+    "gv": 2,
     "cuotas": {
-     "1": 2.1,
-     "X": 3.65,
-     "2": 3.3
+     "1": 1.75,
+     "X": 3.95,
+     "2": 4.35
     }
    },
    {
@@ -1184,7 +752,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Manchester United",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png",
@@ -1195,12 +763,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/zjgapo1594244951.png",
      "tla": "RBL"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 1,
+    "gv": 1,
     "cuotas": {
      "1": 2.1,
      "X": 3.65,
-     "2": 3.3
+     "2": 3.25
     }
    },
    {
@@ -1208,7 +776,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Aston Villa",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/uwzw561787679026.png",
@@ -1219,12 +787,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/rwqrrq1473504808.png",
      "tla": "PAR"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 1,
+    "gv": 1,
     "cuotas": {
-     "1": 3.25,
-     "X": 3.65,
-     "2": 2.15
+     "1": 3.1,
+     "X": 3.6,
+     "2": 2.2
     }
    },
    {
@@ -1232,7 +800,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Bayern Munich",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/01ogkh1716960412.png",
@@ -1243,12 +811,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/l7kl4n1759252139.png",
      "tla": "SLA"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 3,
+    "gv": 5,
     "cuotas": {
-     "1": 1.5,
-     "X": 4.4,
-     "2": 6.65
+     "1": 1.75,
+     "X": 3.95,
+     "2": 4.35
     }
    },
    {
@@ -1256,7 +824,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Napoli",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/l8qyxv1742982541.png",
@@ -1267,12 +835,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/mz8y0q1771129880.png",
      "tla": "CLU"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 2,
+    "gv": 1,
     "cuotas": {
-     "1": 3.6,
-     "X": 3.75,
-     "2": 2.0
+     "1": 2.7,
+     "X": 3.4,
+     "2": 2.6
     }
    },
    {
@@ -1280,7 +848,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Roma",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/jwro2s1760820674.png",
@@ -1291,12 +859,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/5hiuk71783137875.png",
      "tla": "SPO"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 0,
+    "gv": 0,
     "cuotas": {
-     "1": 3.6,
-     "X": 3.75,
-     "2": 2.0
+     "1": 3.4,
+     "X": 3.65,
+     "2": 2.05
     }
    },
    {
@@ -1304,7 +872,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "Barcelona",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png",
@@ -1315,12 +883,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png",
      "tla": "MAN"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 2,
+    "gv": 1,
     "cuotas": {
-     "1": 1.95,
-     "X": 3.75,
-     "2": 3.65
+     "1": 1.65,
+     "X": 4.05,
+     "2": 4.8
     }
    },
    {
@@ -1328,7 +896,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-08T20:00:00Z",
-    "estado": "TIMED",
+    "estado": "FINISHED",
     "local": {
      "n": "AEK Athens",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/4nogst1602773624.png",
@@ -1339,12 +907,12 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/io7jk21767941298.png",
      "tla": "GAL"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 3,
+    "gv": 3,
     "cuotas": {
-     "1": 4.0,
-     "X": 3.85,
-     "2": 1.85
+     "1": 3.7,
+     "X": 3.75,
+     "2": 1.95
     }
    },
    {
@@ -1607,8 +1175,8 @@
     "gv": null,
     "cuotas": {
      "1": 1.55,
-     "X": 4.25,
-     "2": 5.85
+     "X": 4.3,
+     "2": 6.0
     }
    },
    {
@@ -1630,9 +1198,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.5,
-     "X": 3.45,
-     "2": 2.75
+     "1": 2.65,
+     "X": 3.4,
+     "2": 2.65
     }
    },
    {
@@ -1678,9 +1246,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.7,
-     "X": 3.45,
-     "2": 2.55
+     "1": 2.4,
+     "X": 3.5,
+     "2": 2.9
     }
    },
    {
@@ -1702,9 +1270,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 1.6,
-     "X": 4.1,
-     "2": 5.15
+     "1": 1.85,
+     "X": 3.85,
+     "2": 4.05
     }
    },
    {
@@ -1775,8 +1343,8 @@
     "gv": null,
     "cuotas": {
      "1": 2.7,
-     "X": 3.45,
-     "2": 2.55
+     "X": 3.4,
+     "2": 2.6
     }
    },
    {
@@ -1798,9 +1366,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 1.95,
-     "X": 3.75,
-     "2": 3.65
+     "1": 2.2,
+     "X": 3.6,
+     "2": 3.15
     }
    },
    {
@@ -1822,9 +1390,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.5,
-     "X": 3.45,
-     "2": 2.75
+     "1": 3.1,
+     "X": 3.6,
+     "2": 2.2
     }
    },
    {
@@ -1846,9 +1414,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.5,
-     "X": 3.45,
-     "2": 2.75
+     "1": 2.3,
+     "X": 3.55,
+     "2": 3.0
     }
    },
    {
@@ -1870,9 +1438,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 4.45,
-     "X": 3.95,
-     "2": 1.75
+     "1": 3.75,
+     "X": 3.8,
+     "2": 1.9
     }
    },
    {
@@ -1894,9 +1462,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 1.95,
+     "1": 2.0,
      "X": 3.75,
-     "2": 3.65
+     "2": 3.55
     }
    },
    {
@@ -1918,9 +1486,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.7,
-     "X": 3.45,
-     "2": 2.55
+     "1": 3.1,
+     "X": 3.6,
+     "2": 2.2
     }
    },
    {
@@ -1966,9 +1534,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.3,
-     "X": 3.55,
-     "2": 3.0
+     "1": 2.0,
+     "X": 3.75,
+     "2": 3.55
     }
    },
    {
@@ -1990,9 +1558,9 @@
     "gl": null,
     "gv": null,
     "cuotas": {
-     "1": 2.5,
-     "X": 3.45,
-     "2": 2.75
+     "1": 2.25,
+     "X": 3.55,
+     "2": 3.0
     }
    }
   ]
