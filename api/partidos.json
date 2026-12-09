@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T11:28:38Z",
+ "actualizado": "2026-12-09T18:40:41Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 16,
@@ -920,7 +920,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-09T17:45:00Z",
-    "estado": "TIMED",
+    "estado": "PAUSED",
     "local": {
      "n": "Real Betis",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/2oqulv1663245386.png",
@@ -931,8 +931,8 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/02x81t1627405841.png",
      "tla": "COM"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 0,
+    "gv": 0,
     "cuotas": {
      "1": 2.3,
      "X": 3.55,
@@ -944,7 +944,7 @@
     "j": "C6",
     "comp": "champions",
     "fecha": "2026-12-09T17:45:00Z",
-    "estado": "TIMED",
+    "estado": "PAUSED",
     "local": {
      "n": "Slovan Bratislava",
      "c": "https://r2.thesportsdb.com/images/media/team/badge/uzkg701781199823.png",
@@ -955,8 +955,8 @@
      "c": "https://r2.thesportsdb.com/images/media/team/badge/sqrxsr1421791799.png",
      "tla": "SHA"
     },
-    "gl": null,
-    "gv": null,
+    "gl": 0,
+    "gv": 1,
     "cuotas": {
      "1": 3.25,
      "X": 3.65,
