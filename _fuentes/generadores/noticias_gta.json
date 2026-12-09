@@ -1,5 +1,22 @@
 [
  {
+  "slug": "gta-6-actualizacion-1-003-001-parche-misiones-autoguardado",
+  "fecha": "2026-12-09",
+  "emoji": "🔧",
+  "titulo": "GTA VI se actualiza otra vez: la 1.003.001 desatasca tres misiones de la historia y arregla el autoguardado",
+  "entradilla": "Tercer parche desde el estreno, más pequeño que el anterior pero con lo que más se pedía: tres misiones que no dejaban avanzar, el guardado automático que fallaba y personajes que se volvían invisibles.",
+  "cuerpo": [
+   "El <strong>8 de diciembre</strong> empezó a llegar la <strong>actualización 1.003.001</strong> de GTA VI para <strong>PS5 y Xbox Series X|S</strong> (en la web de soporte de Rockstar figura como «title update 930.087.001»). Es el tercer parche desde el lanzamiento y llega una semana después de la 1.003.000. Esta vez la lista es corta, pero va al grano.",
+   "<strong>Tres misiones desatascadas.</strong> Lo principal son <strong>tres misiones de la historia</strong> que daban problemas: una salía <strong>repetida en la lista</strong> de misiones y hacía que el juego se colgara al terminarla; en otra <strong>no se podían hacer las fotos</strong> de los objetos del objetivo ni darle la vuelta a una pizarra; y en un golpe, si morías, <strong>los explosivos desaparecían de la furgoneta</strong> al volver a intentarlo. Si tenías alguna de ellas atascada, ya puedes seguir.",
+   "<strong>El resto de arreglos.</strong> Mejora el <strong>guardado automático</strong>, que no siempre funcionaba como debía; corrige personajes que aparecían <strong>«fusionados» o directamente invisibles</strong>, un fallo con el efecto de <strong>calima</strong> del calor, que te quedaras <strong>encerrado en el taller de Joey</strong>, que atravesaras el mapa al usar el <strong>móvil</strong> del juego, el <strong>nivel de búsqueda</strong> que no se aplicaba bien, enlaces equivocados en la <strong>tienda</strong> y objetos que aparecían de golpe a lo lejos. También arregla textos en varios idiomas.",
+   "<strong>Lo que pesa.</strong> Algo más de <strong>600 MB en PS5</strong> (llega por tandas) y unos <strong>1,8 GB en Xbox Series</strong>. Lo que <strong>no</strong> trae: ni contenido nuevo ni modo a 60 fps. El juego sigue a 30 fps en consola."
+  ],
+  "opina": "Lo de los personajes invisibles me tiene mosqueado. Llevo dos semanas diciendo que en Leonida había un tío invisible que me robaba el coche y todos me decían que era la falta de sueño. Pues ya está: era un bug, no estoy loco. Lo del taller de Joey, en cambio, lo entiendo: yo también me quedaría a vivir donde tunean coches.",
+  "fuente": "Notas de la actualización 930.087.001 de Rockstar Games en su web de soporte, recogidas por Game Rant, Beebom y Pro-Gamer (8 de diciembre de 2026)",
+  "guia": "/gta-6/#jugar",
+  "guia_txt": "Qué necesitas para jugarlo"
+ },
+ {
   "slug": "gta-6-vice-city-dreamin-album-circoloco-records-radio-marzo-2027",
   "fecha": "2026-12-08",
   "emoji": "💿",
