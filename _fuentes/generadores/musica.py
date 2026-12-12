@@ -50,7 +50,7 @@ radio_html = '\n'.join(
     f'    <div class="zona"><span class="n">{e}</span><div><h3>{n}</h3><small>{gen.upper()}</small><p>Presentan: {h}</p></div></div>'
     for e, n, gen, h in radios)
 faq = [("¿Cuál es la canción principal de GTA 6?",
-        "«Flower in a Hurricane», de Justice con Tame Impala, SZA y King Gizzard & The Lizard Wizard. Justice también firma la banda sonora original del juego: 50 temas que salen el 11 de diciembre, con el single «Pusher» (con Gesaffelstein) ya disponible. «Flower in a Hurricane» entró en el número 1 de la lista mundial diaria de Spotify tras salir el álbum."),
+        "«Flower in a Hurricane», de Justice con Tame Impala, SZA y King Gizzard & The Lizard Wizard. Justice también firma la banda sonora original del juego, «Grand Theft Auto VI: Original Score»: más de tres horas de música, en streaming desde el 11 de diciembre de 2026, con «Pusher» (con Gesaffelstein) y colaboraciones de The Weeknd, Djo y Michael McDonald. «Flower in a Hurricane» entró en el número 1 de la lista mundial diaria de Spotify tras salir el álbum."),
        ("¿Cuántas canciones tiene GTA VI: The Album?",
         "34 canciones originales, de Rockstar Games y Atlantic Records. Está en streaming desde el 20 de noviembre de 2026, un día después del juego, y también en CD y vinilo."),
        ("¿Qué canción suena en el primer tráiler de GTA 6?", "«Love Is a Long Road», de Tom Petty."),
@@ -128,16 +128,16 @@ page = f'''<!doctype html>
     <a class="yt-btn" href="{yt('Justice', 'Flower in a Hurricane')}" target="_blank" rel="noopener">▶ Escuchar en Spotify</a>
   </div>
 
-  <h2 id="score">La banda sonora de Justice <small style="font-size:.5em;color:var(--muted)">(nuevo, 29 oct)</small></h2>
+  <h2 id="score">La banda sonora de Justice <small style="font-size:.5em;color:var(--muted)">(ya disponible, 11 dic)</small></h2>
   <div class="destacado" style="border-color:var(--cyan)">
     <span style="font-family:'VT323',monospace;font-size:19px;color:var(--cyan)">NUEVO SINGLE · YA DISPONIBLE</span>
     <h3>Pusher</h3>
     <p style="margin:6px 0 12px">De <strong>Justice con Gesaffelstein</strong>. Siete minutos de electrónica oscura, con bajo pulsante y sintes a todo trapo: suena a persecución por Vice City a las tres de la mañana.</p>
     <a class="yt-btn" href="{yt('Justice Gesaffelstein', 'Pusher')}" target="_blank" rel="noopener">▶ Escuchar en Spotify</a>
   </div>
-  <p>Rockstar ha confirmado la <strong>banda sonora original</strong> del juego, compuesta por Justice: <strong>50 temas</strong> que llegan a las plataformas de streaming el <strong>11 de diciembre</strong>, tres semanas después del juego. «Pusher» y «Flower in a Hurricane» son los dos primeros que se conocen.</p>
-  <p>La víspera, el <strong>10 de diciembre</strong>, la música del juego tendrá su propia actuación en directo en <strong>The Game Awards 2026</strong>: «The Music of Grand Theft Auto VI», de una sola noche (en España, a las 01:30 del viernes 11). Los artistas todavía no se han anunciado.</p>
-  <p>Es un disco distinto de <em>GTA VI: The Album</em> (el de las 34 canciones de artistas, que ya está en streaming): este es la <strong>música que suena durante el juego</strong>, la de las misiones y las persecuciones. Ya se puede reservar en <strong>vinilo y CD</strong>.</p>
+  <p><strong>Ya está aquí:</strong> desde el <strong>11 de diciembre</strong> se puede escuchar en todas las plataformas de streaming <strong>«Grand Theft Auto VI: Original Score»</strong>, la banda sonora original compuesta por Justice: <strong>más de tres horas</strong> de música, casi toda instrumental. Las colaboraciones con voz: <strong>The Weeknd</strong> en «My Only Vice», <strong>Djo</strong> en «The Night's Coming», <strong>Michael McDonald</strong> en «Starting From Zero» y «Flower in a Hurricane», con Tame Impala, SZA y King Gizzard &amp; The Lizard Wizard.</p>
+  <p>La víspera, el <strong>10 de diciembre</strong>, la música del juego abrió <strong>The Game Awards 2026</strong> con la actuación «The Music of Grand Theft Auto VI»: The Weeknd cantó «My Only Vice» y Michael McDonald, «Starting From Zero». Y el juego se llevó el premio a la <strong>mejor banda sonora y música</strong>.</p>
+  <p>Es un disco distinto de <em>GTA VI: The Album</em> (el de las 34 canciones de artistas, que ya está en streaming): este es la <strong>música que suena durante el juego</strong>, la de las misiones y las persecuciones. También sale en <strong>CD y vinilo</strong>, con una edición limitada en vinilo triple transparente que llega en enero.</p>
   <p><a class="amz" href="https://www.amazon.es/s?k=Justice+Grand+Theft+Auto+VI+Original+Score+vinilo&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">💿 Buscar la banda sonora de Justice en Amazon</a></p>
 
   <h2 id="album">GTA VI: The Album</h2>
