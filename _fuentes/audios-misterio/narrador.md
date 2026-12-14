@@ -75,3 +75,11 @@ Aprobada por Guillermo el 2 dic 2026.
 - **Un vídeo de presentación** del doctor (hecho: `presentacion/`, 3 min, en primera persona).
 - **Un vídeo por cada historia con el AUDIO COMPLETO** (no recortes): plantilla `video-caso/video.html` (escenas con zoom lento, rótulos de capítulo, subtítulos del guion, onda verde, grano) + al final la frase del doctor «Si quieres más datos de esta historia… entra en el enlace de mis amigos de Trollacos. Lo tienes en mi perfil» (job bf9e9db8, reutilizable en todos) y pantalla final con el enlace de la bio, «un archivo nuevo cada semana» y «escríbeme por privado».
 - Render en el sandbox de Higgsfield (XL, 8 procesos de `rr.js`; ~14.000 fotogramas por 8 min) y compresión con hqdn3d + crf 25 para que no pese 100 MB.
+
+## Vídeos por partes (15 dic)
+Cada expediente completo se parte además en 4-5 vídeos de 1-2 min para Instagram/TikTok, cortando en el momento de más tensión:
+- Cada parte (salvo la 1) empieza repitiendo la última frase gancho de la anterior (p. ej. «Era su hermana»).
+- Píldora amarilla «PARTE N/5» abajo (bajo las ondas); la última «PARTE 5/5 · FINAL», que conserva el final con la llamada al perfil.
+- Al final de las partes 1-4, cartela de 3,5 s sobre el último fotograma difuminado: «CONTINUARÁ… / PARTE N+1 / en mi perfil / Sígueme para no perdértela», con un zumbido grave.
+- Linares: cortes en 0-71,2 · 62,7-171 · 168,4-236,5 · 242,6-348,3 · 348,3-fin (s del vídeo completo).
+- Publicar una parte al día.
