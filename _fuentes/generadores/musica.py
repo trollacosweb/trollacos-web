@@ -52,7 +52,7 @@ radio_html = '\n'.join(
 faq = [("¿Cuál es la canción principal de GTA 6?",
         "«Flower in a Hurricane», de Justice con Tame Impala, SZA y King Gizzard & The Lizard Wizard. Justice también firma la banda sonora original del juego, «Grand Theft Auto VI: Original Score»: más de tres horas de música, en streaming desde el 11 de diciembre de 2026, con «Pusher» (con Gesaffelstein) y colaboraciones de The Weeknd, Djo y Michael McDonald. «Flower in a Hurricane» entró en el número 1 de la lista mundial diaria de Spotify tras salir el álbum."),
        ("¿Cuántas canciones tiene GTA VI: The Album?",
-        "34 canciones originales, de Rockstar Games y Atlantic Records. Está en streaming desde el 20 de noviembre de 2026, un día después del juego, y también en CD y vinilo."),
+        "34 canciones originales, de Rockstar Games y Atlantic Records. Está en streaming desde el 20 de noviembre de 2026, un día después del juego, y también en CD y vinilo. Es la primera banda sonora de videojuego que llega al número 1 de la Billboard 200 de Estados Unidos (dos semanas seguidas, en diciembre de 2026)."),
        ("¿Qué canción suena en el primer tráiler de GTA 6?", "«Love Is a Long Road», de Tom Petty."),
        ("¿Qué canción suena en el segundo tráiler de GTA 6?", "«Hot Together», de The Pointer Sisters."),
        ("¿Qué emisoras de radio tendrá GTA 6?",
@@ -143,6 +143,7 @@ page = f'''<!doctype html>
   <h2 id="album">GTA VI: The Album</h2>
   <p>Es el disco oficial del juego: <strong>34 canciones originales</strong> hechas para GTA VI. Está en todas las plataformas de streaming desde el <strong>20 de noviembre</strong>, un día después del juego, y también en CD y vinilo. Lo publican <strong>Rockstar Games y Atlantic Records</strong>.</p>
   <p class="nuevo-dato"><strong>🏆 Estreno de récord (23 nov):</strong> según las cifras que recogen medios como VGTimes, PlayFront y Jeuxvideo.com, sumó unos <strong>29,85 millones de reproducciones en Spotify</strong> el primer día, el mejor estreno de una banda sonora en la plataforma (ni Spotify ni Rockstar lo han confirmado oficialmente), y «Flower in a Hurricane» entró en el <strong>número 1 mundial</strong> de la lista diaria. <a href="/gta-6/noticias/gta-6-the-album-streaming-record-spotify-festival-miami/">Leer la noticia ›</a></p>
+  <p class="nuevo-dato"><strong>💿 N.º 1 en la Billboard 200 (14 dic):</strong> es la <strong>primera banda sonora de un videojuego</strong> que llega al número 1 de la lista de álbumes de Estados Unidos. Debutó en la lista del 5 de diciembre con <strong>165.000 unidades</strong> (unas 85.000 copias vendidas, 57.000 en vinilo, y unos 80 millones de reproducciones), según Billboard con datos de Luminate, y repitió en el número 1 el 12 de diciembre con unas 109.000. <a href="/gta-6/noticias/gta-6-the-album-numero-1-billboard-200-dos-semanas/">Leer la noticia ›</a></p>
   <p>Estas son las canciones que ya teníamos fichadas en la lista:</p>
 {tabla(album)}
   <p><a class="amz" href="https://www.amazon.es/s?k=Grand+Theft+Auto+VI+The+Album+vinilo&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">💿 Buscar el vinilo y el CD en Amazon</a></p>
