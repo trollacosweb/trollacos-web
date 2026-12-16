@@ -1,5 +1,22 @@
 [
  {
+  "slug": "gta-6-pc-instaladores-falsos-github-malware-huntress",
+  "fecha": "2026-12-16",
+  "emoji": "🦠",
+  "titulo": "Ojo con los «GTA VI para PC» de GitHub: una empresa de seguridad destapa tres campañas que te roban las contraseñas",
+  "entradilla": "No existe GTA VI oficial para ordenador, pero hay quien lo «regala». Huntress ha analizado tres casos de instaladores y emuladores falsos que en realidad son programas para vaciarte navegador, cuentas de juegos y monederos de criptomonedas.",
+  "cuerpo": [
+   "Lo veníamos avisando: los <strong>«GTA VI para PC»</strong> que circulan no son el juego. Ahora lo confirma con pelos y señales <strong>Huntress</strong>, una empresa de ciberseguridad, que ha publicado el análisis de <strong>tres campañas distintas</strong> que usaban <strong>instaladores, ports y emuladores falsos</strong> de GTA VI alojados en <strong>GitHub</strong> para colar programas maliciosos en ordenadores con Windows.",
+   "<strong>Qué te roban.</strong> Dos de los tres casos acababan en <strong>ladrones de datos</strong> (lo que en el sector llaman <em>infostealers</em>, uno de ellos llamado <strong>REVSTEALER</strong>): se llevan <strong>contraseñas y cookies del navegador</strong>, sesiones de <strong>Steam</strong>, <strong>Roblox</strong> y apps de mensajería, datos de <strong>monederos de criptomonedas</strong>, archivos de gestores de contraseñas, credenciales de VPN y documentos. El tercero <strong>desactivaba parte de la protección de Windows</strong> y se quedaba instalado para lo que viniera después.",
+   "<strong>Cómo te enganchan.</strong> Repositorios con <strong>muchas estrellas infladas</strong>, capturas bonitas y textos que prometen el juego funcionando en PC; algunos se hacían pasar por versiones de un emulador de PS5 de código abierto que existe de verdad. Huntress no encontró código ni servidores en común entre los tres casos, así que cree que son <strong>grupos distintos</strong> que han elegido GTA VI como cebo por lo mucho que se busca. GitHub ya ha borrado los repositorios analizados, pero siguen apareciendo otros casi idénticos, y también hay cebos en webs piratas, buscadores y YouTube.",
+   "<strong>Las señales de alarma.</strong> Desconfía de cualquier descarga que venga en un <strong>archivo comprimido con contraseña</strong> (y la contraseña en las instrucciones), que te pida <strong>permisos de administrador</strong>, que te diga que <strong>desactives el antivirus</strong> o le añadas excepciones, o que te mande <strong>pegar comandos</strong> en PowerShell o en «Ejecutar». Y recuerda lo básico: Rockstar solo ha sacado GTA VI en <strong>PS5 y Xbox Series X|S</strong> y no ha anunciado versión de PC."
+  ],
+  "opina": "Te prometen Leonida a 60 FPS en tu portátil del 2015 y lo único que va fluido es tu contraseña de Steam camino de Dios sabe dónde. Si te piden apagar el antivirus para «jugar», el atracado eres tú.",
+  "fuente": "Análisis de Huntress (diciembre de 2026), recogido por SecurityBrief y TechRadar",
+  "guia": "/gta-6/#versiones",
+  "guia_txt": "Idiomas, PS5 Pro y PC (y por qué no debes tocar los «ports»)"
+ },
+ {
   "slug": "gta-6-xbox-suspensiones-logro-palabrota-microsoft-rectifica",
   "fecha": "2026-12-15",
   "emoji": "🎮",
