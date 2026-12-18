@@ -9,25 +9,24 @@ const T1=document.getElementById('t1'),T2=document.getElementById('t2');
 const ROSA='#ff2bd6',CIAN='#1ff2ff',AMA='#ffd23f';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-cl(t,0,1),3),lin=(t,a,b)=>cl((t-a)/(b-a),0,1);
 function rnd(s){s=Math.sin(s*12.9898)*43758.5453;return s-Math.floor(s)}
-const SUELO=1380, DUR=42;
-// [inicio, fin, texto] ; *palabra* = amarillo
-const L=[
- [1.6,5.6,'Si hoy ha sido un día duro, no te preocupes.'],
- [5.6,9.0,'Esos días son *los buenos.*'],
- [9.0,14.2,'Son los que nos hacen avanzar, los que nos hacen mejorar, *los que de verdad construyen.*'],
- [14.2,17.4,'Así que *no pares.* Da igual.'],
- [17.4,21.4,'No importa que no crean en ti. *No pasa nada.*'],
- [21.4,25.0,'No importa que te digan «lo estás haciendo mal»…'],
- [25.0,29.2,'…o «tío, ¿qué haces? Deja de hacer el tonto». *No pasa nada.*'],
- [29.2,34.0,'Lo importante es estar ahí, *al pie del cañón,* y no dejar de luchar.'],
- [34.0,37.4,'Y que nadie te quite *el mando.*'],
- [37.4,40.4,'Venga, hasta pronto. *Buenas noches.*']];
+const SUELO=1380;
+const TXT=['Si hoy ha sido un día duro, no te preocupes.',
+ 'Esos días son *los buenos.*',
+ 'Son los que nos hacen avanzar, los que nos hacen mejorar, *los que de verdad construyen.*',
+ 'Así que *no pares.* Da igual.',
+ 'No importa que no crean en ti. *No pasa nada.*',
+ 'No importa que te digan «lo estás haciendo mal», o «tío, ¿qué haces? Deja de hacer el tonto».',
+ '*No pasa nada.*',
+ 'Lo importante es estar ahí, *al pie del cañón,* y no dejar de luchar.',
+ 'Y que nadie te quite *el mando.*',
+ 'Venga, hasta pronto. *Buenas noches.*'];
+const VEL=0.055; // segundos por letra al escribir
+const L=[];{let t=2.2;for(const s of TXT){const n=s.replace(/\*/g,'').length;L.push([t,t+n*VEL,s]);t+=n*VEL+2.4+n*0.03}}
+const FIN_TXT=L[L.length-1][1]+3.5, DUR=FIN_TXT+4.5;
+window.TIEMPOS={L:L.map(l=>l[0]),DUR};
 function fondo(t){
   let g=x.createLinearGradient(0,0,0,SUELO);g.addColorStop(0,'#05011a');g.addColorStop(1,'#2e0a48');x.fillStyle=g;x.fillRect(0,0,1080,SUELO);
   for(let i=0;i<90;i++){x.fillStyle=`rgba(255,255,255,${.25+.55*rnd(i+.5)*(.6+.4*Math.sin(t*2+i))})`;const s=rnd(i+3)>.85?6:3;x.fillRect(rnd(i)*1080,rnd(i+9)*1100,s,s)}
-  // luna
-  x.save();x.shadowColor=CIAN;x.shadowBlur=40;x.fillStyle='#e9f6ff';x.beginPath();x.arc(860,190,70,0,7);x.fill();x.restore();
-  x.fillStyle='#05011a';x.beginPath();x.arc(890,170,64,0,7);x.fill();
   // sol que se pone durante el vídeo
   const sy=1150+lin(t,0,DUR)*260,sr=300;let sg=x.createLinearGradient(0,sy-sr,0,sy);sg.addColorStop(0,AMA);sg.addColorStop(1,ROSA);
   x.save();x.beginPath();x.rect(0,0,1080,SUELO);x.clip();x.beginPath();x.arc(540,sy,sr,Math.PI,0);x.clip();x.fillStyle=sg;x.fillRect(0,sy-sr,1080,sr);
@@ -41,43 +40,49 @@ function fondo(t){
   x.globalAlpha=1;x.fillStyle=CIAN;x.fillRect(0,SUELO-3,1080,4);
 }
 function trozos(s){const r=[];let am=false;for(const p of s.split('*')){if(p)p.split(/(\s+)/).forEach(w=>{if(w)r.push([w,am])});am=!am}return r}
-function bocadillo(t){
-  const l=L.find(a=>t>=a[0]&&t<a[1]);if(!l)return;
-  const [a,b,s]=l,dt=t-a,ap=ease(dt/.35),sal=1-lin(t,b-.3,b);
-  const tot=s.replace(/\*/g,'').length,n=Math.floor(tot*lin(dt,0.05,Math.min((b-a)*.55,0.045*tot)));
-  // maquetar
-  const fs=s.length>70?70:s.length>45?80:90;x.font=`${fs}px Righteous`;
-  const W=860,lh=fs*1.25,ws=trozos(s),lines=[[]];let lw=0;
-  for(const [w,am] of ws){const ww=x.measureText(w).width;if(lw+ww>W&&!/^\s+$/.test(w)&&lines[lines.length-1].length){lines.push([]);lw=0}
-    if(/^\s+$/.test(w)&&lw===0)continue;lines[lines.length-1].push([w,am,ww]);lw+=ww}
-  const H=lines.length*lh+90,bx=60,by=980-H,bw=960;
-  x.save();x.globalAlpha=sal;x.translate(540,980);x.scale(.85+.15*ap,.85+.15*ap);x.translate(-540,-980);
-  // caja pixel
-  x.fillStyle='rgba(7,2,26,.88)';x.fillRect(bx,by,bw,H);
-  x.fillStyle=CIAN;x.fillRect(bx,by-8,bw,8);x.fillRect(bx,by+H,bw,8);x.fillRect(bx-8,by,8,H);x.fillRect(bx+bw,by,8,H);
-  x.fillStyle=ROSA;x.fillRect(bx+4,by+H+8,bw,6);x.fillRect(bx+bw+8,by+4,6,H+10);
-  // pico hacia el Trollaco
-  x.fillStyle=CIAN;for(let k=0;k<5;k++){const w=(5-k)*16;x.fillRect(540-w/2,by+H+8+k*10,w,10)}
-  // texto
-  let cnt=0;x.textBaseline='top';
-  lines.forEach((ln,i)=>{const w=ln.reduce((s,q)=>s+q[2],0);let px=540-w/2;const py=by+45+i*lh;
-    for(const [w,am,ww] of ln){for(const ch of w){if(cnt>=n)break;x.fillStyle=am?AMA:'#fff';if(am){x.shadowColor=ROSA;x.shadowBlur=18}else x.shadowBlur=0;
-      x.fillText(ch,px,py);px+=x.measureText(ch).width;cnt++}}});
+const FS=62,LH=80,GAP=34,W=860,BX=70,BY=170,BW=940,BH=870;
+let MAQ=null;
+function maqueta(){x.font=`${FS}px Righteous`;MAQ=L.map(([a,b,s])=>{const lines=[[]];let lw=0;
+  for(const [w,am] of trozos(s)){const ww=x.measureText(w).width;const sp=/^\s+$/.test(w);
+    if(!sp&&lw+ww>W&&lines[lines.length-1].length){lines.push([]);lw=0}
+    if(sp&&lw===0)continue;lines[lines.length-1].push([w,am,ww]);lw+=ww}
+  return lines});}
+function caja(t){
+  if(!MAQ)maqueta();
+  const ap=ease(lin(t,1.2,2.0));if(!ap)return;
+  x.save();x.globalAlpha=ap*(1-lin(t,FIN_TXT-.2,FIN_TXT+.6));const AP2=1-lin(t,FIN_TXT-.2,FIN_TXT+.6);
+  x.fillStyle='rgba(7,2,26,.86)';x.fillRect(BX,BY,BW,BH);
+  x.fillStyle=CIAN;x.fillRect(BX,BY-8,BW,8);x.fillRect(BX,BY+BH,BW,8);x.fillRect(BX-8,BY,8,BH);x.fillRect(BX+BW,BY,8,BH);
+  x.fillStyle=ROSA;x.fillRect(BX+6,BY+BH+8,BW,6);x.fillRect(BX+BW+8,BY+6,6,BH+8);
+  x.fillStyle=CIAN;for(let k=0;k<5;k++){const w=(5-k)*16;x.fillRect(540-w/2,BY+BH+8+k*10,w,10)}
+  // posiciones acumuladas y desplazamiento
+  const ys=[];let y=0;MAQ.forEach(l=>{ys.push(y);y+=l.length*LH+GAP});
+  let act=-1;L.forEach((l,i)=>{if(t>=l[0])act=i});
+  let off=0;if(act>=0){const fondoAct=ys[act]+MAQ[act].length*LH;const lim=BH-110;
+    const prev=act>0?Math.max(0,ys[act-1]+MAQ[act-1].length*LH-lim):0,obj=Math.max(0,fondoAct-lim);
+    off=prev+(obj-prev)*ease(lin(t,L[act][0]-.1,L[act][0]+.7))}
+  x.beginPath();x.rect(BX,BY+10,BW,BH-20);x.clip();x.textBaseline='top';x.font=`${FS}px Righteous`;
+  for(let i=0;i<=act;i++){const [a]=L[i],tot=TXT[i].replace(/\*/g,'').length;
+    const n=Math.floor(tot*lin(t,a,a+tot*VEL));const viejo=i<act?1:0;let cnt=0;
+    MAQ[i].forEach((ln,j)=>{const w=ln.reduce((s,q)=>s+q[2],0);let px=540-w/2;const py=BY+55+ys[i]+j*LH-off;
+      const fy=cl((py-BY)/120,0,1);
+      for(const [w2,am] of ln){for(const ch of w2){if(cnt>=n)break;x.globalAlpha=AP2*ap*fy*(viejo?.5:1);
+        x.fillStyle=am?AMA:'#fff';x.shadowColor=ROSA;x.shadowBlur=am&&!viejo?18:0;x.fillText(ch,px,py);px+=x.measureText(ch).width;cnt++}}})}
   x.restore();
 }
 function trollaco(t){
-  const im=(t>=34&&t<37.4)?T2:T1,S=10,w=im.naturalWidth*S,h=im.naturalHeight*S;
+  const im=(t>=L[8][0]&&t<L[9][0])?T2:T1,S=10,w=im.naturalWidth*S,h=im.naturalHeight*S;
   const ent=ease(lin(t,0,1.2)),bob=Math.round(Math.sin(t*3.2)*1.5)*S;
-  const y=1560-h+bob+(1-ent)*700;
-  x.imageSmoothingEnabled=false;x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(540,1572,w*.42,24,0,0,7);x.fill();
+  const y=1600-h+bob+(1-ent)*700;
+  x.imageSmoothingEnabled=false;x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(540,1612,w*.42,24,0,0,7);x.fill();
   x.drawImage(im,540-w/2,y,w,h);
 }
 function cabecera(t){x.font='54px VT323';x.textAlign='center';x.textBaseline='top';x.fillStyle=CIAN;x.globalAlpha=.9*lin(t,.3,1.2);
   x.fillText('☾  EL TROLLACO TE DA LAS BUENAS NOCHES  ☾',540,70);x.globalAlpha=1;x.textAlign='left'}
-function cierre(t){const a=lin(t,40.2,41.2);if(!a)return;x.fillStyle=`rgba(5,1,26,${a*.85})`;x.fillRect(0,0,1080,1920);
+function cierre(t){const a=lin(t,FIN_TXT+.7,FIN_TXT+1.7);if(!a)return;x.fillStyle=`rgba(5,1,26,${a*.85})`;x.fillRect(0,0,1080,1920);
   x.globalAlpha=a;x.textAlign='center';x.textBaseline='middle';x.font='120px Righteous';x.fillStyle=ROSA;x.shadowColor=ROSA;x.shadowBlur=30;
   x.fillText('TROLLACOS',540,880);x.shadowBlur=0;x.font='64px VT323';x.fillStyle=CIAN;x.fillText('TROLLACOS.COM',540,990);
   x.font='48px VT323';x.fillStyle='#fff';x.fillText('Mañana, otra partida 🎮',540,1080);x.globalAlpha=1;x.textAlign='left'}
-function pinta(t){x.shadowBlur=0;fondo(t);cabecera(t);trollaco(t);bocadillo(t);cierre(t);x.fillStyle=`rgba(0,0,0,${1-lin(t,0,.5)})`;x.fillRect(0,0,1080,1920)}
+function pinta(t){x.shadowBlur=0;fondo(t);cabecera(t);trollaco(t);caja(t);cierre(t);x.fillStyle=`rgba(0,0,0,${1-lin(t,0,.5)})`;x.fillRect(0,0,1080,1920)}
 function frame(t){pinta(t);return c.toDataURL('image/jpeg',.9)}
 </script>
