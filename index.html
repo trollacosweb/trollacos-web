@@ -217,6 +217,13 @@
   }
   .btn:hover{background:var(--pink);color:#000;text-shadow:none}
   .btn.alt{border-color:var(--cyan);box-shadow:0 0 10px var(--cyan),inset 0 0 10px var(--cyan);text-shadow:0 0 6px var(--cyan);background:rgba(31,242,255,.06)}
+  .btn-mas{display:none}
+  @media(max-width:640px){
+    .btn-mas{display:inline-block;border-color:#1ff2ff;color:#1ff2ff;background:rgba(7,2,26,.75);cursor:pointer}
+    .hero{min-height:auto;padding:56px 16px 200px}
+    .menu-esp .menu-esp-l{left:50%;transform:translateX(-50%)}
+    .cta:not(.abierto) .sec{display:none}
+  }
   .menu-esp{position:relative;display:inline-block}
   .cta:has(.menu-esp[open]){z-index:50}
   .menu-esp>summary{list-style:none;cursor:pointer}.menu-esp>summary::-webkit-details-marker{display:none}
@@ -439,10 +446,11 @@
     <a class="btn" href="/gta-6/">▶ GUÍA GTA VI</a>
     <a class="btn alt" href="/arcade/" style="border-color:#ff2bd6;color:#fff;background:rgba(255,43,214,.25);box-shadow:0 0 14px rgba(255,43,214,.6)">🕹️ JUEGA: TROLLACO RUN</a>
     <a class="btn alt" href="/porra/" style="border-color:#ffd23f;color:#ffd23f;background:rgba(255,210,63,.12);box-shadow:0 0 14px rgba(255,210,63,.5)">⚽ LA PORRA</a>
-    <a class="btn alt" href="#misterio" style="border-color:#7cffb2;color:#7cffb2;box-shadow:0 0 12px rgba(124,255,178,.45)">👽 ARCHIVOS SECRETOS</a>
-    <a class="btn alt" href="/merch/" style="border-color:#ff2bd6;color:#fff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,43,214,.45)">👕 MERCH</a>
-    <a class="btn alt" href="/cine/" style="border-color:#ffb347;color:#ffb347;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,179,71,.45)">🎬 CINE</a>
-    <details class="menu-esp"><summary class="btn alt" style="border-color:#1ff2ff;color:#1ff2ff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(31,242,255,.45)">📚 ESPECIALES ▾</summary>
+    <button class="btn alt btn-mas" type="button" aria-expanded="false" onclick="var c=this.parentNode;c.classList.toggle('abierto');this.setAttribute('aria-expanded',c.classList.contains('abierto'));this.textContent=c.classList.contains('abierto')?'✕ CERRAR':'☰ MÁS SECCIONES'">☰ MÁS SECCIONES</button>
+    <a class="sec btn alt" href="#misterio" style="border-color:#7cffb2;color:#7cffb2;box-shadow:0 0 12px rgba(124,255,178,.45)">👽 ARCHIVOS SECRETOS</a>
+    <a class="sec btn alt" href="/merch/" style="border-color:#ff2bd6;color:#fff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,43,214,.45)">👕 MERCH</a>
+    <a class="sec btn alt" href="/cine/" style="border-color:#ffb347;color:#ffb347;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,179,71,.45)">🎬 CINE</a>
+    <details class="menu-esp sec"><summary class="btn alt" style="border-color:#1ff2ff;color:#1ff2ff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(31,242,255,.45)">📚 ESPECIALES ▾</summary>
       <div class="menu-esp-l">
         <a href="/especiales/historia-gta/">🌴 Especial historia de GTA <b style="color:#ffd23f">· NUEVO</b></a>
         <a href="/especiales/juegos-de-futbol/">⚽ Especial videojuegos de fútbol</a>
@@ -450,12 +458,12 @@
         <a href="/especiales/" class="todos">Ver todos los especiales ›</a>
       </div>
     </details>
-    <a class="btn alt btn-navidad" href="#navidad" id="btn-tienda">🎁 TIENDA DE NAVIDAD</a>
-    <a class="btn alt" href="#videojuegos">VIDEOJUEGOS</a>
-    <a class="btn alt" href="#tecnologia">TECNOLOGÍA</a>
-    <a class="btn alt" href="#noticias">NOTICIAS</a>
-    <a class="btn alt" href="#directo">DIRECTO</a>
-    <a class="btn alt" href="/cuenta/">👤 MI CUENTA</a>
+    <a class="sec btn alt btn-navidad" href="#navidad" id="btn-tienda">🎁 TIENDA DE NAVIDAD</a>
+    <a class="sec btn alt" href="#videojuegos">VIDEOJUEGOS</a>
+    <a class="sec btn alt" href="#tecnologia">TECNOLOGÍA</a>
+    <a class="sec btn alt" href="#noticias">NOTICIAS</a>
+    <a class="sec btn alt" href="#directo">DIRECTO</a>
+    <a class="sec btn alt" href="/cuenta/">👤 MI CUENTA</a>
   </div>
 
   <button class="troll-hero" id="trollaco" type="button" aria-label="El Trollaco: pulsa para que diga otra cosa">
@@ -470,7 +478,7 @@
   <div class="nav-cab">
     <img src="/img/trollaco-navidad.png" alt="El Trollaco con gorro de Papá Noel" width="34" height="62">
     <div><h2>🎄 LA NAVIDAD GAMER YA ESTÁ AQUÍ</h2>
-    <p>Regalos para gamers, tecnología para regalar y nuestra merch. Y el <b>27 de noviembre es Black Friday</b>: aquí tienes los atajos.</p>
+    <p>Regalos para gamers, tecnología para regalar y nuestra merch. ¿Aún te falta algo para <b>Reyes</b>? Aquí tienes los atajos.</p>
     <span class="bocadillo">¿Te has portado bien este año? Da igual, pídelo igualmente.</span></div>
   </div>
   <div class="nav-grid">
@@ -479,7 +487,7 @@
     <a class="nav-card" href="/gta-6/que-comprar/"><span class="ic">🌴</span><b>Todo para GTA VI</b><span>Tele, SSD, auriculares… a tope en Leonida</span></a>
     <a class="nav-card" href="/tecnologia/"><span class="ic">🔊</span><b>Tecnología para regalar</b><span>Móviles, altavoces y gadgets con guasa</span></a>
     <a class="nav-card" href="/merch/"><span class="ic">👕</span><b>Merch Trollacos</b><span>Camisetas y sudaderas con el Trollaco</span></a>
-    <a class="nav-card bf" href="https://www.amazon.es/s?k=black+friday+videojuegos&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener"><span class="ic">🛍️</span><b>Black Friday gamer</b><span>Mira las ofertas de videojuegos en Amazon</span></a>
+    <a class="nav-card bf" href="https://www.amazon.es/s?k=ofertas+videojuegos&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener"><span class="ic">🛍️</span><b>Ofertas gamer</b><span>Mira las ofertas de videojuegos en Amazon</span></a>
   </div>
   <p class="nav-aviso">Algunos enlaces son de afiliado de Amazon: si compras, nos llevamos una pequeña comisión y a ti no te cuesta nada más.</p>
 </section>
@@ -699,7 +707,7 @@ document.getElementById('mis-azar').addEventListener('click',function(){location
   <div class="princesa-portada"><img class="px" src="/img/princesa.png" alt="La Princesa Neón" width="64" height="68"><span class="pp-b">¿Qué móvil me pido para Navidad? ¡Ayuda! 👑</span></div>
   <div class="arsenal-grid">
       <a class="arsenal-card" href="/tecnologia/motorola-signature-27-precio-espana/"><img src="/img/tecnologia/motorola-signature-27-precio-espana.webp" alt="" loading="lazy" style="width:100%;height:120px;object-fit:contain;border-radius:8px;background:#14063a;margin-bottom:8px"><h3>Motorola signature 27: 1.899 euros, una cámara de 200 MP, sonido de Bang &amp; Olufsen y refrigeración con diamantes</h3><p>Motorola va con todo: el chip más bestia de Qualcomm, una pantalla de 12.000 nits, cámara premiada por DXOMARK y una batería que dura más que algunos lunes. Lo hemos destripado con la ficha oficial en la mano.</p><span class="ver">LEER ›</span></a>
-      <a class="arsenal-card" href="/tecnologia/que-movil-regalar-navidad-2026/"><img src="/img/tecnologia/que-movil-regalar-navidad-2026.webp" alt="" loading="lazy" style="width:100%;height:120px;object-fit:contain;border-radius:8px;background:#14063a;margin-bottom:8px"><h3>Qué móvil regalar estas Navidades: iPhone, Samsung o Google Pixel</h3><p>Los tres grandes, lo que cuestan de verdad en España y a quién le pega cada uno. Sin tecnicismos y con el Black Friday a la vuelta de la esquina.</p><span class="ver">LEER ›</span></a>
+      <a class="arsenal-card" href="/tecnologia/que-movil-regalar-navidad-2026/"><img src="/img/tecnologia/que-movil-regalar-navidad-2026.webp" alt="" loading="lazy" style="width:100%;height:120px;object-fit:contain;border-radius:8px;background:#14063a;margin-bottom:8px"><h3>Qué móvil regalar estas Navidades: iPhone, Samsung o Google Pixel</h3><p>Los tres grandes, lo que cuestan de verdad en España y a quién le pega cada uno. Sin tecnicismos y a tiempo para Reyes.</p><span class="ver">LEER ›</span></a>
       <a class="arsenal-card" href="/tecnologia/iphone-18-pro-precio-espana/"><img src="/img/tecnologia/iphone-18-pro-precio-espana.webp" alt="" loading="lazy" style="width:100%;height:120px;object-fit:contain;border-radius:8px;background:#14063a;margin-bottom:8px"><h3>iPhone 18 Pro y 18 Pro Max: todo lo que trae, lo que cuesta en España y si merece la pena</h3><p>Cámara con apertura variable, chip de 2 nanómetros, más batería y una Dynamic Island a dieta. Lo hemos destripado entero (con lo que Apple no te cuenta para España).</p><span class="ver">LEER ›</span></a>
       <a class="arsenal-card" href="/tecnologia/samsung-galaxy-s26-cual-comprar/"><img src="/img/tecnologia/samsung-galaxy-s26-cual-comprar.webp" alt="" loading="lazy" style="width:100%;height:120px;object-fit:contain;border-radius:8px;background:#14063a;margin-bottom:8px"><h3>Galaxy S26, S26+, S26 Ultra y S26 FE: todo lo que traen, lo que cuestan en España y cuál comprar</h3><p>Una pantalla que no deja cotillear al de al lado, chips de 2 nanómetros, IA hasta en la sopa, un S Pen para perder en el sofá y un FE color pistacho. Los hemos destripado enteros.</p><span class="ver">LEER ›</span></a>
   </div>

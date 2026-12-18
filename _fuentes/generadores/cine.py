@@ -82,6 +82,7 @@ extra = '''.cn{max-width:860px;margin:0 auto;padding:0 16px}
 .migas{font-family:'VT323',monospace;font-size:18px;color:#bdb3d9}.migas a{color:#bdb3d9}
 @media(max-width:760px){.secs{grid-template-columns:1fr}.ficha-p,.ficha-p.con-cartel{grid-template-columns:1fr}.cartel-p{display:flex;gap:12px;align-items:flex-end}.cartel-p img{width:120px}.cn p,.cn li{font-size:18px}.autor-h{flex-direction:column;text-align:center}}
 </style>'''
+extra = extra.replace('</style>', '.top a{white-space:nowrap}.top img{max-width:62vw}</style>') if '</style>' in extra else extra + '.top a{white-space:nowrap}.top img{max-width:62vw}'
 style2 = style.replace('</style>', extra)
 
 def pagina(titulo, desc, u, cuerpo, jsonld=None, og='https://trollacos.com/img/hector-despacho.webp', volver=('/cine/', '‹ CINE')):
