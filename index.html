@@ -217,10 +217,11 @@
   }
   .btn:hover{background:var(--pink);color:#000;text-shadow:none}
   .btn.alt{border-color:var(--cyan);box-shadow:0 0 10px var(--cyan),inset 0 0 10px var(--cyan);text-shadow:0 0 6px var(--cyan);background:rgba(31,242,255,.06)}
+  .que-es{position:relative;z-index:2;max-width:620px;margin:10px auto 0;font-size:17px;line-height:1.45;color:#e9e4ff;text-shadow:0 0 8px #07021a}
   .btn-mas{display:none}
   @media(max-width:640px){
     .btn-mas{display:inline-block;border-color:#1ff2ff;color:#1ff2ff;background:rgba(7,2,26,.75);cursor:pointer}
-    .hero{min-height:auto;padding:56px 16px 200px}
+    .hero{min-height:auto;padding:56px 16px 250px}
     .menu-esp .menu-esp-l{left:50%;transform:translateX(-50%)}
     .cta:not(.abierto) .sec{display:none}
   }
@@ -441,28 +442,17 @@
   <h1 class="logo-img"><img src="logo.webp" alt="TROLLACOS.COM" width="1600" height="161"></h1>
   <div class="since">&gt; EST. 2012 · RELOADED 2026_</div>
   <p class="tagline">Humor · Videojuegos · Cine</p>
+  <p class="que-es">La web de humor gamer de toda la vida: videojuegos, juegos propios, misterio y cine, contados con guasa. Desde 2012.</p>
 
   <div class="cta">
-    <a class="btn" href="/gta-6/">▶ GUÍA GTA VI</a>
+    <a class="btn" href="/videojuegos/">🎮 VIDEOJUEGOS</a>
     <a class="btn alt" href="/arcade/" style="border-color:#ff2bd6;color:#fff;background:rgba(255,43,214,.25);box-shadow:0 0 14px rgba(255,43,214,.6)">🕹️ JUEGA: TROLLACO RUN</a>
     <a class="btn alt" href="/porra/" style="border-color:#ffd23f;color:#ffd23f;background:rgba(255,210,63,.12);box-shadow:0 0 14px rgba(255,210,63,.5)">⚽ LA PORRA</a>
     <button class="btn alt btn-mas" type="button" aria-expanded="false" onclick="var c=this.parentNode;c.classList.toggle('abierto');this.setAttribute('aria-expanded',c.classList.contains('abierto'));this.textContent=c.classList.contains('abierto')?'✕ CERRAR':'☰ MÁS SECCIONES'">☰ MÁS SECCIONES</button>
-    <a class="sec btn alt" href="#misterio" style="border-color:#7cffb2;color:#7cffb2;box-shadow:0 0 12px rgba(124,255,178,.45)">👽 ARCHIVOS SECRETOS</a>
-    <a class="sec btn alt" href="/merch/" style="border-color:#ff2bd6;color:#fff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,43,214,.45)">👕 MERCH</a>
+    <a class="sec btn alt" href="/misterio/" style="border-color:#7cffb2;color:#7cffb2;box-shadow:0 0 12px rgba(124,255,178,.45)">👽 ARCHIVOS SECRETOS</a>
     <a class="sec btn alt" href="/cine/" style="border-color:#ffb347;color:#ffb347;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,179,71,.45)">🎬 CINE</a>
-    <details class="menu-esp sec"><summary class="btn alt" style="border-color:#1ff2ff;color:#1ff2ff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(31,242,255,.45)">📚 ESPECIALES ▾</summary>
-      <div class="menu-esp-l">
-        <a href="/especiales/historia-gta/">🌴 Especial historia de GTA <b style="color:#ffd23f">· NUEVO</b></a>
-        <a href="/especiales/juegos-de-futbol/">⚽ Especial videojuegos de fútbol</a>
-        <a href="/especiales/aventuras-graficas/">🖱️ Especial aventuras gráficas</a>
-        <a href="/especiales/" class="todos">Ver todos los especiales ›</a>
-      </div>
-    </details>
-    <a class="sec btn alt btn-navidad" href="#navidad" id="btn-tienda">🎁 TIENDA DE NAVIDAD</a>
-    <a class="sec btn alt" href="#videojuegos">VIDEOJUEGOS</a>
-    <a class="sec btn alt" href="#tecnologia">TECNOLOGÍA</a>
-    <a class="sec btn alt" href="#noticias">NOTICIAS</a>
-    <a class="sec btn alt" href="#directo">DIRECTO</a>
+    <a class="sec btn alt" href="/tecnologia/">📱 TECNOLOGÍA</a>
+    <a class="sec btn alt" href="/merch/" style="border-color:#ff2bd6;color:#fff;background:rgba(7,2,26,.75);box-shadow:0 0 12px rgba(255,43,214,.45)">👕 MERCH</a>
     <a class="sec btn alt" href="/cuenta/">👤 MI CUENTA</a>
   </div>
 
@@ -472,26 +462,7 @@
   </button>
 </header>
 
-<!--NAVIDAD:INICIO-->
-<section class="block navidad-tienda xmas" id="navidad">
-  <div class="guirnalda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="nav-cab">
-    <img src="/img/trollaco-navidad.png" alt="El Trollaco con gorro de Papá Noel" width="34" height="62">
-    <div><h2>🎄 LA NAVIDAD GAMER YA ESTÁ AQUÍ</h2>
-    <p>Regalos para gamers, tecnología para regalar y nuestra merch. ¿Aún te falta algo para <b>Reyes</b>? Aquí tienes los atajos.</p>
-    <span class="bocadillo">¿Te has portado bien este año? Da igual, pídelo igualmente.</span></div>
-  </div>
-  <div class="nav-grid">
-    <a class="nav-card" href="#tienda"><span class="ic">🎮</span><b>Consolas y mandos</b><span>PS5, Xbox, Switch 2 y todo para jugar</span></a>
-    <a class="nav-card" href="#tienda-juegos"><span class="ic">💿</span><b>Videojuegos</b><span>El regalo que nunca falla</span></a>
-    <a class="nav-card" href="/gta-6/que-comprar/"><span class="ic">🌴</span><b>Todo para GTA VI</b><span>Tele, SSD, auriculares… a tope en Leonida</span></a>
-    <a class="nav-card" href="/tecnologia/"><span class="ic">🔊</span><b>Tecnología para regalar</b><span>Móviles, altavoces y gadgets con guasa</span></a>
-    <a class="nav-card" href="/merch/"><span class="ic">👕</span><b>Merch Trollacos</b><span>Camisetas y sudaderas con el Trollaco</span></a>
-    <a class="nav-card bf" href="https://www.amazon.es/s?k=ofertas+videojuegos&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener"><span class="ic">🛍️</span><b>Ofertas gamer</b><span>Mira las ofertas de videojuegos en Amazon</span></a>
-  </div>
-  <p class="nav-aviso">Algunos enlaces son de afiliado de Amazon: si compras, nos llevamos una pequeña comisión y a ti no te cuesta nada más.</p>
-</section>
-<!--NAVIDAD:FIN-->
+
 <!--RETOS:INICIO-->
 <section class="block retos" id="retos">
   <a class="reto r-arc" href="/arcade/">
@@ -527,23 +498,15 @@
 </script>
 <!--RETOS:FIN-->
 
-<section class="block gta" id="gta">
+<section class="block gta" id="videojuegos">
   <div class="gta-box">
     <div class="troll-asoma" aria-hidden="true"><img class="px troll" src="img/trollaco-asomado.png" alt=""></div>
-    <div class="gta-title">ESPECIAL GTA VI</div>
-    <p class="gta-sub">&gt; Vuelta a Vice City · 19 de noviembre de 2026 · PS5 y Xbox Series_</p>
-    <div class="countdown" id="cuenta" aria-label="Cuenta atrás para GTA VI">
-      <div class="cd"><b id="cd-d">--</b><span>DÍAS</span></div>
-      <div class="cd"><b id="cd-h">--</b><span>HORAS</span></div>
-      <div class="cd"><b id="cd-m">--</b><span>MIN</span></div>
-      <div class="cd"><b id="cd-s">--</b><span>SEG</span></div>
-    </div>
+    <div class="gta-title">VIDEOJUEGOS</div>
+    <p class="gta-sub">&gt; GTA VI · Especiales · Tienda gamer · Directo_</p>
     <div class="gta-shop">
-      <a class="btn-amz" href="https://www.amazon.es/dp/B0GZH9BJYD?tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">🎮 Reservar para PS5</a>
-      <a class="btn-amz" href="https://www.amazon.es/dp/B0GZVXB4DX?tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">🎮 Reservar para Xbox</a>
+      <a class="btn-amz" href="/gta-6/">📖 GUÍA GTA VI</a>
+      <a class="btn-amz" href="/videojuegos/">🎮 ENTRAR EN VIDEOJUEGOS ›</a>
     </div>
-    <a class="guia-cta" href="/gta-6/"><span>📖 NUEVA · GUÍA COMPLETA</span>Personajes, mapa de Leonida, ediciones y todo lo confirmado ›</a>
-    <p class="afil">Enlaces de afiliado: si reservas desde aquí, Trollacos se lleva una pequeña comisión sin que a ti te cueste nada más. ¡Gracias por apoyar!</p>
 <!--GTA:INICIO-->
     <div class="news-list">
       <article class="news-card"><a href="/gta-6/noticias/gta-6-figuras-oficiales-sideshow-escala-sexta/"><span class="mini mini-especial" aria-hidden="true">🗿</span><div><span class="src">DANNA · 18 DIC</span><h4>GTA VI tendrá figuras oficiales de coleccionista: Sideshow y Rockstar se alían para hacerlas a escala 1:6</h4></div></a></article>
@@ -591,114 +554,6 @@ document.getElementById('mis-azar').addEventListener('click',function(){location
 })();
 </script>
 <!--MIS:FIN-->
-<script>
-(function(){
-  var fin=new Date(2026,10,19,0,0,0); // 19 nov 2026, 00:00 hora local
-  var caja=document.getElementById('cuenta');
-  function dos(n){return (n<10?'0':'')+n}
-  function tic(){
-    var t=Math.floor((fin-new Date())/1000);
-    if(t<=0){caja.outerHTML='<p class="gta-out">¡YA A LA VENTA! Nos vemos en Vice City 🌴</p>';return}
-    document.getElementById('cd-d').textContent=Math.floor(t/86400);
-    document.getElementById('cd-h').textContent=dos(Math.floor(t%86400/3600));
-    document.getElementById('cd-m').textContent=dos(Math.floor(t%3600/60));
-    document.getElementById('cd-s').textContent=dos(t%60);
-    setTimeout(tic,1000);
-  }
-  tic();
-})();
-</script>
-
-<section class="block arsenal" id="tienda">
-  <a class="arcade-banner" href="/merch/" style="margin:0 0 26px">
-    <img class="px troll" src="/img/trollaco.png" alt="" width="34" height="56">
-    <span class="ab-txt"><span class="ab-k">&gt; NUEVO · MERCH OFICIAL_</span><b>LA TIENDA TROLLACOS</b><span class="ab-s">Camisetas, sudaderas y más con el logo. Si te la pones, eres del equipo.</span></span>
-    <span class="ab-btn">▶ VER LA TIENDA</span>
-  </a>
-  <div class="tienda-cab">
-    <img class="px troll" src="img/trollaco-mando.png" alt="El Trollaco con un mando" width="34" height="56">
-    <h2>La tienda del gamer</h2>
-    <span class="bocadillo" id="tienda-bo">¡Este me lo pido para Reyes!</span>
-  </div>
-  <p style="text-align:center;margin:-18px 0 6px" class="xmas"><span class="tienda-xmas">🎄 EDICIÓN NAVIDAD</span></p>
-  <p class="small" style="margin:-14px 0 24px">Lo que necesitas para trollear como es debido.</p>
-  <a class="guia-cta" href="/gta-6/que-comprar/" style="margin:0 auto 22px;border-color:var(--yellow);box-shadow:0 0 16px rgba(255,210,63,.35)"><span style="color:var(--yellow)">🛒 ¿QUÉ NECESITAS PARA GTA VI?</span>Consola, espacio, tele y sonido: la guía de compra sin gastar de más ›</a>
-  <h3 class="sub-tienda">🎮 Consolas y accesorios</h3>
-  <div class="arsenal-grid">
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=PlayStation+5+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🕹️</span><h3>PlayStation 5</h3><p>La consola para estrenar GTA VI el 19 de noviembre.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=Xbox+Series+X+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🟩</span><h3>Xbox Series X</h3><p>La alternativa verde, ideal si vives en Game Pass.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=Nintendo+Switch+2+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🍄</span><h3>Nintendo Switch 2</h3><p>Para jugar en el sofá, en el tren o en la guardia.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=mando+DualSense+PS5&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🎮</span><h3>Mandos extra</h3><p>DualSense, mandos de Xbox y Pro Controller para el pique en casa.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=auriculares+gaming&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🎧</span><h3>Auriculares gaming</h3><p>Para oír a Vice City entera sin despertar a nadie.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=silla+gaming&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">💺</span><h3>Sillas gaming</h3><p>Porque tu espalda también juega maratones.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=SSD+PS5+NVMe+disipador&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">💾</span><h3>Discos SSD para consola</h3><p>GTA VI va a ocupar lo suyo. Haz hueco.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=monitor+gaming+4K+144Hz&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">📺</span><h3>Monitores y teles 4K</h3><p>Si vas a ver atardeceres en Leonida, que sea en grande.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-  </div>
-  <h3 class="sub-tienda" id="tienda-juegos">💿 Videojuegos</h3>
-  <div class="arsenal-grid">
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=juegos+PS5&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">💿</span><h3>Juegos de PS5</h3><p>Exclusivos, sagas de siempre y lo último para tu PlayStation.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=juegos+Xbox+Series+X&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🟢</span><h3>Juegos de Xbox</h3><p>Todo el catálogo de Xbox Series X|S en un clic.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=juegos+Nintendo+Switch&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🍄</span><h3>Juegos de Switch</h3><p>Mario, Zelda, Pokémon y compañía para la portátil de Nintendo.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=videojuegos+retro+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">👾</span><h3>Videojuegos retro</h3><p>Consolas mini, recopilatorios y clásicos para volver a los 80 y 90.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=videojuegos+oferta&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🔥</span><h3>Videojuegos en oferta</h3><p>Rebajas y chollos para llenar la estantería sin vaciar la cartera.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/gp/bestsellers/videogames?tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🏆</span><h3>Los más vendidos</h3><p>Lo que está jugando todo el mundo ahora mismo.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/gp/new-releases/videogames?tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">🚀</span><h3>Próximos lanzamientos</h3><p>Novedades y reservas de lo que está por llegar.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-      <a class="arsenal-card" href="https://www.amazon.es/s?k=edici%C3%B3n+coleccionista+videojuego&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
-        <span class="ico-a">📦</span><h3>Ediciones coleccionista</h3><p>Cajas, figuras y extras para los que lo quieren todo.</p><span class="ver">VER EN AMAZON ›</span>
-      </a>
-  </div>
-</section>
-
-<section class="block arsenal" id="videojuegos">
-  <h2>Videojuegos</h2>
-  <p class="small" style="margin:-14px 0 24px">Guías, noticias y todo lo que se cuece en los videojuegos, contado por nosotros con el toque Trollaco.</p>
-  <a class="guia-cta" href="/gta-6/" style="margin:0 auto 18px"><span>📖 LA GUÍA TROLLACOS DE GTA VI</span>Personajes, mapa de Leonida, jugabilidad, música y todo lo confirmado ›</a>
-  <div class="arsenal-grid">
-      <a class="arsenal-card" href="/gta-6/noticias/">
-        <span class="ico-a">📰</span><h3>Noticias de GTA VI</h3><p>Lo último, contado por Danna con nuestras palabras.</p><span class="ver">LEER ›</span>
-      </a>
-      <a class="arsenal-card" href="/gta-6/#jugabilidad">
-        <span class="ico-a">🕹️</span><h3>Jugabilidad</h3><p>Policía, perfil criminal, Jason y Lucía, el mapa… todo lo que sabemos.</p><span class="ver">LEER ›</span>
-      </a>
-      <a class="arsenal-card" href="/gta-6/musica/">
-        <span class="ico-a">🎧</span><h3>La música de GTA VI</h3><p>Las canciones de los tráilers y la banda sonora de Justice.</p><span class="ver">ESCUCHAR ›</span>
-      </a>
-      <a class="arsenal-card" href="/gta-6/que-comprar/">
-        <span class="ico-a">🛒</span><h3>Qué necesitas para jugarlo</h3><p>Consola, espacio, tele o monitor y sonido, sin tirar el dinero.</p><span class="ver">LEER ›</span>
-      </a>
-  </div>
-  <p class="small" style="margin-top:18px">🚧 Más guías en camino. ¿De qué juego quieres la próxima? Escríbenos a <a href="mailto:info@trollacos.com">info@trollacos.com</a>.</p>
-</section>
 
 <section class="block arsenal" id="tecnologia">
   <h2>Tecnología</h2>
@@ -727,51 +582,13 @@ document.getElementById('mis-azar').addEventListener('click',function(){location
 .cine-cab img{width:72px;height:72px;border-radius:50%;border:2px solid #ffb347;object-fit:cover;flex:none}.cine-cab b{display:block;color:#fff;font-size:17px}.cine-cab small{font-family:'VT323',monospace;font-size:17px;color:#ffb347}</style>
 <!--CINE:FIN-->
 
-
-
-
-<section class="block news-wrap" id="noticias">
-  <div class="troll-colgado" aria-hidden="true"><img class="px troll" src="img/trollaco-colgado.png" alt=""></div>
-  <h2>Lo último</h2>
-  <p class="small" style="margin:-14px 0 18px">Las noticias de la redacción de Trollacos.</p>
-<!--NOTICIAS:INICIO-->
-  <div class="firma-portada"><img src="/img/danna.jpg?v=5" alt="Danna" width="64" height="64"><p><b>Danna</b>, tu reportera del otro lado de la pantalla, te cuenta lo último de GTA VI con nuestras palabras. Sin rodeos y sin mandarte a otras webs. <a href="https://www.instagram.com/dannapixel/" target="_blank" rel="noopener">📸 @dannapixel</a> <a href="/danna/">¿Quién es Danna? ›</a></p></div>
-    <div class="news-list">
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-figuras-oficiales-sideshow-escala-sexta/"><span class="mini mini-especial" aria-hidden="true">🗿</span><div><span class="src">DANNA · 18 DIC</span><h4>GTA VI tendrá figuras oficiales de coleccionista: Sideshow y Rockstar se alían para hacerlas a escala 1:6</h4><p>Sideshow, la marca de figuras de gama alta, ha anunciado que prepara con Rockstar figuras oficiales de GTA VI. De momento no hay personajes, ni precio, ni fecha: solo una lista para apuntarse y enterarse antes que nadie.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-noche-vice-city-miami-heat-record-merchandising/"><span class="mini mini-especial" aria-hidden="true">🏀</span><div><span class="src">DANNA · 17 DIC</span><h4>La «Noche en Vice City» de los Miami Heat batió récords: casi 5 millones de dólares en una sola noche</h4><p>El partido temático de GTA VI que los Miami Heat jugaron la víspera del lanzamiento fue la noche de temporada regular que más dinero le ha dejado al equipo en su historia, y en merchandising batió el récord de la NBA.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-pc-instaladores-falsos-github-malware-huntress/"><span class="mini mini-especial" aria-hidden="true">🦠</span><div><span class="src">DANNA · 16 DIC</span><h4>Ojo con los «GTA VI para PC» de GitHub: una empresa de seguridad destapa tres campañas que te roban las contraseñas</h4><p>No existe GTA VI oficial para ordenador, pero hay quien lo «regala». Huntress ha analizado tres casos de instaladores y emuladores falsos que en realidad son programas para vaciarte navegador, cuentas de juegos y monederos de criptomonedas.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-xbox-suspensiones-logro-palabrota-microsoft-rectifica/"><span class="mini mini-especial" aria-hidden="true">🎮</span><div><span class="src">DANNA · 15 DIC</span><h4>Xbox suspendía cuentas por un logro de GTA VI con palabrota y Microsoft da marcha atrás</h4><p>Desbloquear un logro de la historia bastaba para que a algunos jugadores de Xbox les suspendieran la cuenta. Microsoft ha reconocido el error, dice que ya lo ha arreglado y está quitando las sanciones.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-juego-mas-buscado-google-2026/"><span class="mini mini-especial" aria-hidden="true">🔎</span><div><span class="src">DANNA · 14 DIC</span><h4>GTA VI es el juego que más ha disparado las búsquedas en Google en 2026</h4><p>Google ha publicado su «Year in Search 2026», el resumen de lo que más ha crecido en el buscador este año, y en la lista de videojuegos GTA VI sale el primero, por delante de Pokémon Pokopia y Forza Horizon 6.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-the-album-numero-1-billboard-200-dos-semanas/"><span class="mini mini-especial" aria-hidden="true">💿</span><div><span class="src">DANNA · 14 DIC</span><h4>GTA VI: The Album, número 1 en la lista Billboard 200 dos semanas seguidas: la primera banda sonora de videojuego que lo consigue</h4><p>El disco con las 34 canciones de GTA VI entró directo al número 1 de la lista de álbumes de Estados Unidos y aguantó arriba una segunda semana. Es la primera banda sonora de un videojuego que llega a lo más alto de esa lista.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-banda-sonora-original-justice-ya-disponible-streaming/"><span class="mini mini-especial" aria-hidden="true">🎧</span><div><span class="src">DANNA · 12 DIC</span><h4>Ya puedes escuchar la banda sonora original de GTA VI: más de tres horas de Justice con The Weeknd, Djo y Michael McDonald</h4><p>Desde el 11 de diciembre está en todas las plataformas de streaming la música que suena durante las misiones de GTA VI, compuesta por Justice. Y también sale en CD y vinilo.</p></div></a></article>
-      <article class="news-card"><a href="/gta-6/noticias/gta-6-juego-del-ano-the-game-awards-2026-ocho-premios/"><span class="mini mini-especial" aria-hidden="true">🏆</span><div><span class="src">DANNA · 11 DIC</span><h4>GTA VI arrasa en The Game Awards 2026: Juego del Año y ocho premios en una sola noche</h4><p>La gala de Los Ángeles se rindió a Leonida: Juego del Año, mejor dirección, mejor narrativa, mejor música, mejor sonido, mejor acción y aventura, el premio del público y la mejor interpretación para Lucía. Y para abrir, The Weeknd y Michael McDonald cantando temas del juego.</p></div></a></article>
-    </div>
-  <p style="text-align:center;margin-top:16px"><a class="btn alt" href="/gta-6/noticias/">VER TODAS LAS NOTICIAS</a></p>
-<!--NOTICIAS:FIN-->
-  <p class="small">Noticias escritas por Trollacos con nuestras palabras. Si citamos una fuente, la nombramos.</p>
+<section class="block" id="merch">
+  <a class="arcade-banner" href="/merch/" style="margin:0 0 26px">
+    <img class="px troll" src="/img/trollaco.png" alt="" width="34" height="56">
+    <span class="ab-txt"><span class="ab-k">&gt; NUEVO · MERCH OFICIAL_</span><b>LA TIENDA TROLLACOS</b><span class="ab-s">Camisetas, sudaderas y más con el logo. Si te la pones, eres del equipo.</span></span>
+    <span class="ab-btn">▶ VER LA TIENDA</span>
+  </a>
 </section>
-
-<section class="block tv" id="directo">
-  <h2>TrollacosTV en directo</h2>
-  <p class="small" style="margin:-14px 0 24px">Cuando estamos emitiendo, lo ves aquí mismo.</p>
-  <div class="tv-frame" id="tv-frame">
-    <button class="tv-play" type="button" onclick="cargarTwitch()" aria-label="Cargar el reproductor de Twitch">
-      <img src="banner-twitch.jpg" alt="TrollacosTV" loading="lazy">
-      <span class="tv-boton">▶ VER EL DIRECTO</span>
-      <span class="tv-aviso">Al pulsar se cargará el reproductor de Twitch, que puede usar cookies propias.</span>
-    </button>
-  </div>
-  <script>
-  function cargarTwitch(){
-    var f=document.getElementById('tv-frame');
-    f.innerHTML='<iframe src="https://player.twitch.tv/?channel=trollacostv&parent=trollacos.com&parent=www.trollacos.com&autoplay=true" allowfullscreen title="TrollacosTV en Twitch"></iframe>';
-  }
-  </script>
-  <div class="tv-cta"><a class="btn alt" href="https://www.twitch.tv/trollacostv" target="_blank" rel="noopener">SEGUIR EN TWITCH</a></div>
-</section>
-
-
-
 
 <section class="block">
   <h2>Hemos vuelto</h2>
@@ -783,28 +600,6 @@ document.getElementById('mis-azar').addEventListener('click',function(){location
     C:\TROLLACOS&gt; iniciando nueva temporada<span class="cursor">&nbsp;</span>
   </div>
 </section>
-
-<section class="block">
-  <h2>Lo que se viene</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="ico">[01]</div>
-      <h3>Guías a fondo</h3>
-      <p>Contenido propio, claro y sin paja. Empezamos con la <a href="/gta-6/" style="color:var(--cyan)">guía completa de GTA VI</a>.</p>
-    </div>
-    <div class="card">
-      <div class="ico">[02]</div>
-      <h3>Opinión sin filtro</h3>
-      <p>Lanzamientos, pelis y series comentadas con honestidad y mucha guasa.</p>
-    </div>
-    <div class="card">
-      <div class="ico">[03]</div>
-      <h3>Shorts y vídeos</h3>
-      <p>Vídeos y piezas propias con el sello Trollacos. Muy pronto.</p>
-    </div>
-  </div>
-</section>
-
 
 <footer>
   <div class="social">
@@ -820,8 +615,8 @@ document.getElementById('mis-azar').addEventListener('click',function(){location
 <script>
 (function(){
   var frases=[
-    '¿Ya tienes los regalos? Abajo está la tienda de Navidad 🎁','Querida Princesa Neón: este año he sido bueno. Más o menos.','Este año pido GTA VI. Otra vez.',
-    '¿Te atreves a salvar a la Princesa Neón? Abajo te espero.','¿Mi mando? Lo tengo yo.','¿Sabes más de fútbol que yo? Lo dudo. Demuéstralo en La Porra.','¿Has reservado GTA VI? Yo tres veces.','No es lag, te estoy trolleando.','He escondido tus pilas del mando.',
+    '¿Ya tienes los regalos? La tienda de Navidad está en Videojuegos 🎁','Querida Princesa Neón: este año he sido bueno. Más o menos.','Este año pido GTA VI. Otra vez.',
+    '¿Te atreves a salvar a la Princesa Neón? Abajo te espero.','¿Mi mando? Lo tengo yo.','¿Sabes más de fútbol que yo? Lo dudo. Demuéstralo en La Porra.','¿Ya estás en Vice City? Yo no salgo de allí.','No es lag, te estoy trolleando.','He escondido tus pilas del mando.',
     'Guardar partida: NO. Total, ¿qué puede salir mal?','Pulsa otra vez. Te reto.','Si pierdes, échale la culpa al mando.'
   ];
   var b=document.getElementById('trollaco'),t=document.getElementById('troll-dice'),i=0;

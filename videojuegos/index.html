@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videojuegos: guía de GTA VI, noticias, especiales y tienda gamer | Trollacos</title>
+<meta name="description" content="Todo lo de videojuegos en Trollacos: la guía de GTA VI con sus noticias, especiales, tienda gamer y el directo de TrollacosTV.">
+<link rel="icon" href="/icono.png">
+<link rel="alternate" type="application/rss+xml" title="Trollacos" href="/rss.xml">
+<link rel="canonical" href="https://trollacos.com/videojuegos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trollacos">
+<meta property="og:title" content="Videojuegos en Trollacos">
+<meta property="og:description" content="Arcade con modo historia, La Porra de LaLiga, la guía de GTA VI y los Archivos Secretos. Desde 2012.">
+<meta property="og:url" content="https://trollacos.com/videojuegos/">
+<meta property="og:image" content="https://trollacos.com/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El Trollaco con su mando delante de un sol synthwave">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://trollacos.com/portada.jpg">
+<link rel="apple-touch-icon" href="/icono.png">
+<style>
+@font-face{font-family:'Righteous';src:url(/fuentes/righteous.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'VT323';src:url(/fuentes/vt323.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rajdhani';src:url(/fuentes/rajdhani-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Rajdhani';src:url(/fuentes/rajdhani-700.woff2) format('woff2');font-weight:700;font-display:swap}
+
+  /* ---------- TROLLACO (mascota) ---------- */
+  .px{image-rendering:pixelated;image-rendering:crisp-edges}
+  img.troll{height:auto!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;aspect-ratio:auto!important}
+
+  /* ===== NAVIDAD 2026 (se oculta sola a partir del 8 de enero: ver script al final) ===== */
+  .guirnalda{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;justify-content:space-between;padding:0 10px;height:30px;pointer-events:none;border-top:3px solid #0f5c3a}
+  .guirnalda i{display:block;width:10px;height:15px;margin-top:3px;border-radius:5px 5px 7px 7px;position:relative;animation:bombilla 1.6s steps(1) infinite}
+  .guirnalda i::before{content:'';position:absolute;left:2px;top:-5px;width:6px;height:5px;background:#1c3b2c;border-radius:1px}
+  .guirnalda i:nth-child(4n+1){background:#ff2bd6;color:#ff2bd6}.guirnalda i:nth-child(4n+2){background:#1ff2ff;color:#1ff2ff;animation-delay:.4s}
+  .guirnalda i:nth-child(4n+3){background:#ffd23f;color:#ffd23f;animation-delay:.8s}.guirnalda i:nth-child(4n+4){background:#ff3b4f;color:#ff3b4f;animation-delay:1.2s}
+  .guirnalda i:nth-child(even){margin-top:9px}
+  @keyframes bombilla{0%{box-shadow:0 0 10px 3px currentColor;opacity:1}50%{box-shadow:none;opacity:.45}}
+  .nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .nieve b{position:absolute;top:-10px;width:4px;height:4px;background:#fff;opacity:.75;animation:copo linear infinite}
+  @keyframes copo{to{transform:translate(18px,640px)}}
+  @media (max-width:640px){.guirnalda i:nth-child(n+19){display:none}}
+  @media (prefers-reduced-motion:reduce){.guirnalda i,.nieve b{animation:none}.nieve{display:none}}
+  .btn.btn-navidad{border-color:#ffd23f!important;color:#07021a!important;background:linear-gradient(90deg,#ffd23f,#ff8fd6)!important;box-shadow:0 0 16px rgba(255,210,63,.6)!important;font-weight:700}
+  .navidad-tienda{position:relative;border:3px solid #ffd23f;border-radius:18px;background:radial-gradient(circle at 15% 0,rgba(255,43,214,.22),transparent 55%),radial-gradient(circle at 90% 100%,rgba(31,242,255,.18),transparent 55%),rgba(7,2,26,.85);box-shadow:0 0 26px rgba(255,210,63,.35);padding:44px 22px 26px;overflow:hidden}
+  .navidad-tienda .guirnalda{border-top-color:#0f5c3a}
+  .nav-cab{display:flex;align-items:center;gap:18px;justify-content:center;margin-bottom:18px}
+  .nav-cab img{width:82px;height:auto;flex:none;image-rendering:pixelated;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+  .nav-cab h2{margin:0;color:#ffd23f;text-shadow:0 0 12px rgba(255,210,63,.6)}
+  .nav-cab p{margin:6px 0 0;font-size:18px}
+  .nav-cab .bocadillo{position:static;display:inline-block;margin-top:10px;font-size:17px;box-shadow:3px 3px 0 var(--pink)}
+  .nav-cab .bocadillo::after{display:none}
+  .nav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .nav-card{display:block;text-decoration:none;color:#fff;background:rgba(20,9,74,.85);border:2px solid #1ff2ff;border-radius:14px;padding:14px 12px;text-align:center;transition:transform .15s,box-shadow .15s}
+  .nav-card:hover{transform:translateY(-3px);box-shadow:0 0 16px rgba(31,242,255,.55)}
+  .nav-card .ic{font-size:34px;display:block}.nav-card b{display:block;font-size:19px;margin:6px 0 4px;color:#ffd23f}.nav-card span{font-size:15px;opacity:.9}
+  .nav-card.bf{border-color:#ff2bd6;background:linear-gradient(160deg,rgba(255,43,214,.3),rgba(20,9,74,.9))}
+  .nav-aviso{font-size:13px;opacity:.7;text-align:center;margin:14px 0 0}
+  @media (max-width:640px){.nav-cab{flex-direction:column;text-align:center}}
+  .tienda-xmas{display:inline-block;margin:0 auto 12px;padding:4px 12px;border-radius:20px;background:#ff3b4f;color:#fff;font-weight:700;letter-spacing:1px;font-size:14px;box-shadow:0 0 12px rgba(255,59,79,.6)}
+  html.fin-navidad .xmas{display:none!important}
+  .troll-hero{position:absolute;z-index:3;right:6%;bottom:22px;width:136px;cursor:pointer;background:none;border:0;padding:0}
+  .troll-hero img{width:100%;height:auto;display:block;animation:bote 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+  .troll-hero.salto img{animation:salto .5s ease-out}
+  @keyframes bote{50%{transform:translateY(-6px)}}
+  @keyframes salto{40%{transform:translateY(-34px) rotate(-8deg)}}
+  .bocadillo{position:absolute;right:88%;bottom:190px;width:max-content;max-width:min(230px,58vw);background:#fff;color:#14063a;
+    font-family:'VT323',monospace;font-size:20px;line-height:1.05;padding:8px 11px;border:3px solid #14063a;border-radius:4px;
+    box-shadow:4px 4px 0 var(--pink);text-align:left}
+  .bocadillo::after{content:"";position:absolute;right:-12px;bottom:12px;border:8px solid transparent;border-left-color:#14063a}
+  @media (max-width:640px){.troll-hero{width:88px;right:3%;bottom:12px}.troll-hero .bocadillo{bottom:122px;right:70%;font-size:17px}}
+  .gta-box{position:relative}
+  .guia-cta{display:block;max-width:620px;margin:18px auto 6px;padding:14px 18px;text-align:center;text-decoration:none;color:#fff;font-size:19px;font-weight:700;
+    border:2px solid var(--cyan);border-radius:8px;background:rgba(31,242,255,.08);box-shadow:0 0 16px rgba(31,242,255,.35);transition:.2s}
+  .guia-cta span{display:block;font-family:'VT323',monospace;font-weight:400;font-size:22px;color:var(--cyan);letter-spacing:.08em}
+  .guia-cta:hover{background:rgba(31,242,255,.18);transform:translateY(-2px)}
+  .troll-asoma{position:absolute;left:28px;top:-84px;width:96px;height:84px;overflow:hidden;pointer-events:none}
+  .troll-asoma img{width:96px;display:block;transform:translateY(84px);animation:asoma 9s ease-in-out infinite}
+  @keyframes asoma{0%,55%{transform:translateY(84px)}63%,85%{transform:translateY(0)}93%,100%{transform:translateY(84px)}}
+  section.block.news-wrap{position:relative}
+  .troll-colgado{position:absolute;right:3%;top:-70px;width:64px;pointer-events:none;transform-origin:50% 0;animation:balanceo 3.2s ease-in-out infinite}
+  .troll-colgado::before{content:"";position:absolute;left:50%;top:0;width:2px;height:70px;background:rgba(233,230,255,.6)}
+  .troll-colgado img{width:64px;display:block;margin-top:70px}
+  @keyframes balanceo{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+  @media (max-width:640px){.troll-colgado{width:48px;right:2%}.troll-colgado img{width:48px}}
+  .arcade-banner{display:flex;align-items:center;gap:20px;text-decoration:none;color:#fff;padding:18px 22px;border:3px solid var(--pink);border-radius:14px;
+    background:linear-gradient(135deg,rgba(255,43,214,.18),rgba(31,242,255,.08));box-shadow:0 0 24px rgba(255,43,214,.35);transition:.2s}
+  .arcade-banner:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(255,43,214,.6)}
+  .arcade-banner img{width:64px;height:auto;flex:none}
+  .ab-txt{flex:1}.ab-k{display:block;font-family:'VT323',monospace;font-size:20px;color:var(--cyan)}
+  .ab-txt b{display:block;font-family:'Righteous',sans-serif;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.05;color:var(--yellow);text-shadow:0 0 12px rgba(255,210,63,.6)}
+  .ab-s{display:block;font-size:18px;color:var(--muted)}
+  .ab-btn{font-family:'VT323',monospace;font-size:28px;padding:8px 18px;border:2px solid var(--yellow);border-radius:8px;color:var(--yellow);white-space:nowrap}
+  @media (max-width:640px){.arcade-banner{flex-wrap:wrap;gap:12px;padding:14px}.arcade-banner img{width:48px}.ab-btn{width:100%;text-align:center}}
+  .misterio-banner{border-color:#7cffb2;background:linear-gradient(135deg,rgba(124,255,178,.14),rgba(7,2,26,.6));box-shadow:0 0 24px rgba(124,255,178,.3)}
+  .misterio-banner:hover{box-shadow:0 0 34px rgba(124,255,178,.55)}
+  .misterio-banner .ab-k{color:#7cffb2}.misterio-banner .ab-txt b{color:#eafff3;text-shadow:0 0 12px rgba(124,255,178,.6)}
+  .misterio-banner .ab-btn{border-color:#7cffb2;color:#7cffb2}
+  .misterio-banner img{width:80px}
+  section#misterio{padding-top:0;padding-bottom:20px}
+  section#arcade{padding-top:20px;padding-bottom:20px}
+  .tienda-cab{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px}
+  .tienda-cab h2{margin:0}
+  .tienda-cab img{width:68px;height:auto;flex:none}
+  .tienda-cab .bocadillo{position:static;box-shadow:3px 3px 0 var(--pink);font-size:18px}
+  .tienda-cab .bocadillo::after{display:none}
+  @media (max-width:640px){.tienda-cab{flex-direction:column;gap:6px}}
+
+    text-shadow:0 0 8px #ff7a1a;letter-spacing:.06em}
+  @keyframes vuelo{0%{left:-60px;transform:translateY(0)}25%{transform:translateY(-22px)}50%{transform:translateY(10px)}75%{transform:translateY(-14px)}100%{left:105%;transform:translateY(0)}}
+  @keyframes vela{50%{filter:drop-shadow(0 0 6px rgba(255,140,20,.5))}}
+  @media (prefers-reduced-motion:reduce){.troll-hero img,.troll-asoma img,.troll-colgado{animation:none}.troll-asoma img{transform:none}}
+</style>
+<style>
+  :root{
+    --bg:#07021a;
+    --bg2:#14063a;
+    --pink:#ff2bd6;
+    --cyan:#1ff2ff;
+    --yellow:#ffd23f;
+    --text:#e9e6ff;
+    --muted:#9d95c9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+  a{color:inherit}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:40px 16px 160px;
+    background:linear-gradient(180deg,#07021a 0%,#1a0640 45%,#3b0a5c 62%,#07021a 62.2%);
+    overflow:hidden;
+  }
+  /* sol synthwave */
+  .sun{
+    position:absolute;left:50%;top:62%;width:min(70vw,460px);aspect-ratio:1;
+    transform:translate(-50%,-62%);border-radius:50%;
+    background:linear-gradient(180deg,#ffe45c 0%,#ff9d3c 40%,#ff2bd6 80%);
+    box-shadow:0 0 80px rgba(255,43,214,.55);
+    -webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);
+            mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);
+    opacity:.55;
+  }
+  /* suelo con rejilla */
+  .grid{
+    position:absolute;left:-50%;right:-50%;bottom:0;height:38%;
+    background-image:
+      linear-gradient(var(--pink) 2px,transparent 2px),
+      linear-gradient(90deg,var(--pink) 2px,transparent 2px);
+    background-size:60px 60px;
+    transform:perspective(300px) rotateX(62deg);transform-origin:top;
+    animation:run 1.6s linear infinite;
+    box-shadow:0 0 30px var(--pink) inset;opacity:.75;
+  }
+  @keyframes run{to{background-position:0 60px}}
+  .grid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 40%)}
+
+  /* estrellas */
+  .stars{position:absolute;inset:0;background-image:
+      radial-gradient(1px 1px at 12% 18%,#fff,transparent),
+      radial-gradient(1px 1px at 78% 12%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 40% 30%,#fff,transparent),
+      radial-gradient(1px 1px at 88% 40%,#fff,transparent),
+      radial-gradient(1px 1px at 22% 44%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 62% 8%,#fff,transparent),
+      radial-gradient(1px 1px at 5% 55%,#fff,transparent);
+    opacity:.7;animation:twinkle 4s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.35}to{opacity:.85}}
+
+  /* ---------- LOGO (recreación del original) ---------- */
+  .logo{
+    position:relative;z-index:2;
+    font-family:'Righteous',sans-serif;
+    font-size:clamp(34px,11vw,150px);
+    letter-spacing:.02em;line-height:1;
+    /* negro arriba, franja arcoíris en el centro, azul oscuro abajo */
+    background:linear-gradient(180deg,
+      #050505 0%, #050505 38%,
+      #ff1e1e 40%, #ff1e1e 45%,
+      #ff9a00 45%, #ff9a00 50%,
+      #ffee00 50%, #ffee00 55%,
+      #19d219 55%, #19d219 60%,
+      #1e6bff 60%, #1e6bff 65%,
+      #0a1a5c 65%, #02061c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:2px #e8eaf0;
+    filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px rgba(31,242,255,.8)) drop-shadow(0 0 28px rgba(255,43,214,.6));
+    animation:flicker 6s infinite;
+  }
+  .logo-img{position:relative;width:min(92vw,900px);line-height:0;filter:drop-shadow(0 0 4px rgba(0,0,0,.9)) drop-shadow(0 0 14px rgba(31,242,255,.45))}
+  .logo-img img{width:100%;height:auto;animation:flicker 6s infinite}
+  .logo .dot{font-size:.45em}
+  @media (max-width:520px){.logo .dot{display:block;margin-top:6px;font-size:.5em}}
+  @keyframes flicker{
+    0%,92%,100%{opacity:1}
+    93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}
+  }
+  .since{
+    position:relative;z-index:2;margin-top:18px;
+    font-family:'VT323',monospace;font-size:clamp(20px,5vw,30px);
+    color:var(--cyan);text-shadow:0 0 8px var(--cyan);letter-spacing:.08em
+  }
+  .tagline{
+    position:relative;z-index:2;margin-top:10px;font-size:clamp(18px,4.5vw,24px);
+    font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.2em;
+    text-shadow:0 0 10px var(--pink),0 0 3px #000
+  }
+  .cta{position:relative;z-index:2;margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    font-family:'VT323',monospace;font-size:24px;text-decoration:none;
+    padding:10px 26px;border:2px solid var(--pink);color:#fff;
+    box-shadow:0 0 10px var(--pink),inset 0 0 10px var(--pink);
+    text-shadow:0 0 6px var(--pink);background:rgba(255,43,214,.08);transition:.2s
+  }
+  .btn:hover{background:var(--pink);color:#000;text-shadow:none}
+  .btn.alt{border-color:var(--cyan);box-shadow:0 0 10px var(--cyan),inset 0 0 10px var(--cyan);text-shadow:0 0 6px var(--cyan);background:rgba(31,242,255,.06)}
+  .btn-mas{display:none}
+  @media(max-width:640px){
+    .btn-mas{display:inline-block;border-color:#1ff2ff;color:#1ff2ff;background:rgba(7,2,26,.75);cursor:pointer}
+    .hero{min-height:auto;padding:56px 16px 200px}
+    .menu-esp .menu-esp-l{left:50%;transform:translateX(-50%)}
+    .cta:not(.abierto) .sec{display:none}
+  }
+  .menu-esp{position:relative;display:inline-block}
+  .cta:has(.menu-esp[open]){z-index:50}
+  .menu-esp>summary{list-style:none;cursor:pointer}.menu-esp>summary::-webkit-details-marker{display:none}
+  .menu-esp[open]>summary{background:var(--cyan)!important;color:#000!important}
+  .menu-esp-l{position:absolute;left:0;top:calc(100% + 10px);z-index:60;width:min(320px,calc(100vw - 32px));display:flex;flex-direction:column;gap:6px;padding:10px;border:2px solid var(--cyan);border-radius:14px;background:#0b0430;box-shadow:0 0 22px rgba(31,242,255,.45)}
+  .menu-esp-l a,.menu-esp-l .pronto{display:block;padding:10px 12px;border-radius:10px;font-family:'VT323',monospace;font-size:21px;color:#fff;text-decoration:none;text-align:left;background:rgba(31,242,255,.07)}
+  .menu-esp-l a:hover{background:var(--cyan);color:#000}
+  .menu-esp-l .pronto{color:#9c93c4;background:rgba(255,255,255,.04)}
+  .menu-esp-l .todos{color:var(--yellow);background:none}
+  .btn.alt:hover{background:var(--cyan);color:#000}
+
+  /* scanlines */
+  .scan{pointer-events:none;position:fixed;inset:0;z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+
+  /* ---------- SECCIONES ---------- */
+  section.block{max-width:900px;margin:0 auto;padding:70px 16px}
+  h2{
+    font-family:'Righteous',sans-serif;font-size:clamp(28px,7vw,42px);text-align:center;
+    color:var(--yellow);text-shadow:0 0 12px rgba(255,210,63,.7);margin-bottom:28px
+  }
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card{
+    border:1px solid rgba(31,242,255,.4);background:linear-gradient(180deg,rgba(31,242,255,.07),rgba(255,43,214,.05));
+    padding:24px 20px;border-radius:6px;box-shadow:0 0 18px rgba(31,242,255,.12)
+  }
+  .card .ico{font-family:'VT323',monospace;font-size:34px;color:var(--pink);text-shadow:0 0 8px var(--pink)}
+  .card h3{font-family:'Righteous',sans-serif;font-size:22px;margin:8px 0 6px;color:#fff}
+  .card p{color:var(--muted);font-size:18px;line-height:1.35}
+
+  .terminal{
+    font-family:'VT323',monospace;font-size:clamp(20px,4.8vw,24px);line-height:1.4;
+    background:#000;border:2px solid #19d219;color:#35ff35;padding:22px;border-radius:6px;
+    box-shadow:0 0 20px rgba(25,210,25,.35);text-shadow:0 0 6px #35ff35
+  }
+  .cursor{display:inline-block;width:.6em;background:#35ff35;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  form.news{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  form.news input{
+    flex:1 1 240px;max-width:380px;padding:12px 14px;font-size:20px;font-family:'VT323',monospace;
+    background:#0d0626;border:2px solid var(--cyan);color:#fff;outline:none;
+    box-shadow:0 0 10px rgba(31,242,255,.4)
+  }
+  form.news input::placeholder{color:#6f67a0}
+  form.news button{cursor:pointer;border:2px solid var(--pink)}
+  .small{text-align:center;color:var(--muted);font-size:17px;margin-top:12px}
+
+  footer{
+    border-top:2px solid var(--pink);box-shadow:0 -4px 20px rgba(255,43,214,.3);
+    text-align:center;padding:30px 16px 40px;color:var(--muted);font-size:18px
+  }
+  footer .social{display:flex;gap:18px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+  footer .social a{font-family:'VT323',monospace;font-size:24px;text-decoration:none;color:var(--cyan);text-shadow:0 0 6px var(--cyan)}
+  footer .social a:hover{color:var(--pink);text-shadow:0 0 6px var(--pink)}
+
+
+  /* ---------- NOTICIAS ---------- */
+  section.block.news-wrap{max-width:1340px}
+  .firma-portada{display:flex;gap:14px;align-items:center;max-width:760px;margin:0 auto 20px}.firma-portada img{width:64px;height:64px;border-radius:50%;border:3px solid var(--pink);box-shadow:0 0 14px var(--pink);flex:none;object-fit:cover}.firma-portada p{margin:0}.firma-portada b{color:var(--pink)}
+  #noticias .news-list{max-width:760px;margin:0 auto}
+  .sub-tienda{font-family:'VT323',monospace;font-weight:400;font-size:28px;color:var(--cyan);text-shadow:0 0 8px var(--cyan);margin:6px 0 14px;text-align:center}
+  #tienda-juegos{margin-top:30px}
+  .princesa-portada{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 18px}.princesa-portada img{width:64px;height:auto;image-rendering:pixelated}.pp-b{background:#fff;color:#160828;font-weight:700;font-size:16px;padding:10px 14px;border-radius:14px;box-shadow:4px 4px 0 #ff5ccf;max-width:260px}
+  .news-meta{text-align:center;font-family:'VT323',monospace;font-size:20px;color:var(--cyan);text-shadow:0 0 6px var(--cyan);margin:-14px 0 26px}
+  .news-cols{display:grid;grid-template-columns:1fr;gap:28px}
+  @media (min-width:700px){.news-cols{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1150px){.news-cols{grid-template-columns:repeat(4,1fr);gap:20px}
+    .news-col .news-card a{flex-direction:column}
+    .news-col .news-card img{width:100%;height:130px}
+    .news-col h3{font-size:24px}
+    .news-col .news-card h4{font-size:16px}
+    .news-col .news-card p{display:none}}
+  .news-col h3{font-family:'VT323',monospace;font-size:28px;color:var(--pink);text-shadow:0 0 8px var(--pink);margin-bottom:12px;letter-spacing:.06em}
+  .news-list{display:flex;flex-direction:column;gap:12px}
+  .news-card a{display:flex;gap:12px;text-decoration:none;padding:10px;border:1px solid rgba(31,242,255,.25);border-radius:6px;
+    background:linear-gradient(180deg,rgba(31,242,255,.05),rgba(255,43,214,.04));transition:.2s}
+  .news-card a:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,43,214,.35)}
+  .news-card img{width:104px;height:72px;object-fit:cover;border-radius:4px;flex:none;background:#14063a}
+  .news-card .src{font-family:'VT323',monospace;font-size:17px;color:var(--cyan);letter-spacing:.04em}
+  .news-card h4{font-size:18px;line-height:1.2;color:#fff;margin:2px 0 4px;font-weight:700}
+  .news-card p{font-size:15px;line-height:1.3;color:var(--muted)}
+  .news-empty{color:var(--muted);font-size:18px}
+  @media (max-width:420px){.news-card img{width:84px;height:62px}.news-card p{display:none}}
+
+  /* ---------- ESPECIAL GTA VI ---------- */
+  .gta{max-width:1100px}
+  .gta-box{border:2px solid var(--pink);border-radius:10px;padding:26px 18px;
+    background:linear-gradient(135deg,rgba(255,43,214,.14),rgba(31,242,255,.08) 55%,rgba(255,157,60,.12));
+    box-shadow:0 0 26px rgba(255,43,214,.35),inset 0 0 22px rgba(255,43,214,.12)}
+  .gta-title{font-family:'Righteous',sans-serif;text-align:center;font-size:clamp(34px,9vw,64px);line-height:1;
+    background:linear-gradient(90deg,#ff9d3c,#ff2bd6 50%,#1ff2ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 10px rgba(255,43,214,.55))}
+  .gta-sub{text-align:center;font-family:'VT323',monospace;font-size:clamp(19px,4.6vw,24px);color:var(--yellow);text-shadow:0 0 8px rgba(255,210,63,.6);margin:10px 0 18px}
+  .countdown{display:flex;justify-content:center;gap:clamp(5px,2vw,18px);margin-bottom:26px}
+  .cd{flex:0 1 110px;min-width:0;text-align:center;padding:10px 6px;border:1px solid var(--cyan);border-radius:8px;background:rgba(7,2,26,.75);
+    box-shadow:0 0 12px rgba(31,242,255,.35)}
+  .cd b{display:block;font-family:'VT323',monospace;font-size:clamp(34px,10vw,64px);line-height:1;color:#fff;text-shadow:0 0 10px var(--cyan),0 0 22px var(--cyan)}
+  .cd span{font-family:'VT323',monospace;font-size:clamp(13px,3.6vw,16px);letter-spacing:.12em;color:var(--cyan)}
+  .gta-out{text-align:center;font-family:'Righteous',sans-serif;font-size:clamp(26px,7vw,44px);color:var(--yellow);text-shadow:0 0 14px var(--pink)}
+  .gta .news-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+
+  .gta-shop{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 10px}
+  .btn-amz{font-family:'VT323',monospace;font-size:clamp(20px,5vw,24px);text-decoration:none;color:#1a0b00;
+    padding:10px 20px;border-radius:6px;background:linear-gradient(180deg,#ffe45c,#ff9d3c);
+    box-shadow:0 0 14px rgba(255,157,60,.6);border:2px solid #ffd23f;transition:.2s}
+  .btn-amz:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(255,157,60,.9)}
+  .afil{text-align:center;font-size:13px;color:var(--muted);margin:0 0 22px}
+
+  /* ---------- ARSENAL ---------- */
+  .arsenal{max-width:1100px}
+  .arsenal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:760px){.arsenal-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+  .arsenal-card{display:flex;flex-direction:column;text-decoration:none;padding:18px 16px;border-radius:8px;border:1px solid rgba(255,157,60,.45);
+    background:linear-gradient(160deg,rgba(255,157,60,.10),rgba(255,43,214,.06));transition:.2s}
+  .arsenal-card:hover{border-color:#ffd23f;box-shadow:0 0 18px rgba(255,157,60,.45);transform:translateY(-2px)}
+  .arsenal-card .ico-a{font-size:30px}
+  .arsenal-card h3{font-family:'Righteous',sans-serif;font-size:21px;color:#fff;margin:6px 0 4px}
+  .arsenal-card p{font-size:15px;line-height:1.3;color:var(--muted);margin-bottom:10px}
+  .arsenal-card .ver{margin-top:auto;white-space:nowrap;font-family:'VT323',monospace;font-size:18px;color:var(--yellow);text-shadow:0 0 6px rgba(255,210,63,.6)}
+
+  /* ---------- TWITCH ---------- */
+  .tv{max-width:1000px}
+  .tv-frame{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--cyan);border-radius:10px;overflow:hidden;
+    box-shadow:0 0 24px rgba(31,242,255,.35),0 0 60px rgba(255,43,214,.2);background:#000}
+  .tv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .tv-play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000;color:#fff}
+  .tv-play img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.7)}
+  .tv-boton{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'VT323',monospace;font-size:clamp(22px,5vw,34px);
+    padding:10px 24px;border:2px solid var(--pink);background:rgba(7,2,26,.75);box-shadow:0 0 16px var(--pink);text-shadow:0 0 8px var(--pink);white-space:nowrap}
+  .tv-play:hover .tv-boton{background:var(--pink);color:#000;text-shadow:none}
+  .tv-aviso{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#cfc8ff;padding:0 8px}
+  .tv-cta{text-align:center;margin-top:18px}
+  footer .social{display:flex;gap:18px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+
+  /* miniaturas propias para noticias sin foto */
+  .news-card .mini{flex:none;width:104px;height:72px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:34px;
+    background:linear-gradient(135deg,#3b0a5c,#14063a);box-shadow:inset 0 0 18px rgba(255,43,214,.45);border:1px solid rgba(255,43,214,.5)}
+  .news-card .mini-salseo{background:linear-gradient(135deg,#ff2bd6,#7a2bff);box-shadow:inset 0 0 22px rgba(255,228,92,.45);border-color:#ffd23f}
+  .news-card .mini-futbol{background:linear-gradient(135deg,#0f7a4a,#14063a);box-shadow:inset 0 0 18px rgba(31,242,255,.4);border-color:rgba(31,242,255,.6)}
+  .news-card .mini-cine{background:linear-gradient(135deg,#ff9d3c,#a01fff);border-color:rgba(255,157,60,.6)}
+  @media (max-width:420px){.news-card .mini{width:84px;height:62px;font-size:28px}}
+  @media (max-width:1149px){.news-col .news-list .news-card:nth-child(n+5){display:none}}
+  @media (min-width:1150px){.news-col .news-card .mini{width:100%;height:110px;font-size:48px}}
+  @media (prefers-reduced-motion:reduce){.grid,.logo,.stars,.cursor{animation:none}}
+</style>
+<!--MISCSS:INICIO--><style>
+.mis{padding-top:10px}
+.mis-cab{display:flex;gap:16px;align-items:center;max-width:980px;margin:0 auto 18px}
+.mis-tr{width:72px;flex:none;image-rendering:pixelated;filter:drop-shadow(0 0 10px rgba(124,255,178,.6))}
+.mis-k{font-family:'VT323',monospace;font-size:20px;color:#7cffb2}
+.mis h2{text-align:left;margin:2px 0 6px;color:#eafff3;text-shadow:0 0 14px rgba(124,255,178,.7)}
+.mis-firma{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px;color:#cfe9db}.mis-firma img{width:34px;height:34px;border-radius:50%;border:2px solid #7cffb2;object-fit:cover}.mis-firma a{color:#7cffb2;font-weight:700}
+.mis-int{margin:0;font-size:17px;color:#cfe9db}
+.mis-caso{display:grid;grid-template-columns:1.15fr 1fr;max-width:980px;margin:0 auto;text-decoration:none;border:2px solid #7cffb2;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,rgba(124,255,178,.12),rgba(7,2,26,.85));box-shadow:0 0 26px rgba(124,255,178,.3);transition:box-shadow .2s}
+.mis-caso:hover{box-shadow:0 0 40px rgba(124,255,178,.6)}
+.mis-img{position:relative;background:#05010f}.mis-img img{display:block;width:100%;height:100%;object-fit:cover;min-height:220px}
+.mis-sello{position:absolute;top:12px;left:12px;padding:4px 10px;background:#b8001f;color:#fff;font-family:'VT323',monospace;font-size:19px;letter-spacing:1px;border:2px solid #fff;transform:rotate(-4deg);box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.mis-txt{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
+.mis-meta{font-family:'VT323',monospace;font-size:18px;color:#7cffb2}
+.mis-txt b{font-family:'Righteous',sans-serif;font-weight:400;font-size:26px;line-height:1.15;color:#fff}
+.mis-txt em{font-style:normal;color:#ffd23f;font-weight:700;font-size:17px}
+.mis-lugar{font-size:15px;color:#cfe9db}
+.mis-niv{font-family:'VT323',monospace;font-size:18px;color:#cfe9db}.mi-off{opacity:.2}
+.mis-dice{font-size:15px;color:#e9e6ff;font-style:italic;border-left:3px solid #7cffb2;padding-left:10px}
+.mis-btn{align-self:flex-start;margin-top:4px;padding:8px 14px;border:2px solid #7cffb2;border-radius:8px;color:#7cffb2;font-weight:700;font-size:15px}
+.mis-regs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:980px;margin:14px auto 0}
+.mi-reg{display:flex;flex-direction:column;text-decoration:none;border:1px solid rgba(124,255,178,.45);border-radius:12px;overflow:hidden;background:rgba(124,255,178,.05)}
+.mi-reg:hover{border-color:#7cffb2;box-shadow:0 0 16px rgba(124,255,178,.35)}
+.mi-reg img{width:100%;height:110px;object-fit:cover;display:block;filter:saturate(.9) brightness(.85)}
+.mi-reg span{padding:10px 12px}.mi-reg b{display:block;font-family:'Righteous',sans-serif;font-weight:400;font-size:18px;color:#fff}
+.mi-reg small{font-family:'VT323',monospace;font-size:17px;color:#7cffb2}.mi-reg em{display:block;font-style:normal;font-size:14px;color:#cfe9db;margin-top:4px}
+.mis-pie{max-width:980px;margin:14px auto 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mis-pie a{color:#7cffb2}
+.mis-azar{cursor:pointer;padding:9px 16px;border-radius:10px;border:2px dashed #7cffb2;background:transparent;color:#eafff3;font:700 16px inherit;font-family:inherit}
+.mis-azar:hover{background:rgba(124,255,178,.12)}
+@media(max-width:760px){.mis-caso{grid-template-columns:1fr}.mis-img img{min-height:0;aspect-ratio:600/340}.mis-regs{grid-template-columns:1fr}.mi-reg{flex-direction:row}.mi-reg img{width:110px;height:auto;min-height:100%}.mis-tr{width:56px}.mis-txt b{font-size:23px}}
+</style><!--MISCSS:FIN-->
+<!--RETOSCSS:INICIO--><style>
+.retos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;margin:0 auto;padding-top:26px}
+.reto{display:flex;flex-direction:column;text-decoration:none;color:#fff;border:3px solid var(--pink);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(255,43,214,.18),rgba(7,2,26,.9) 60%);box-shadow:0 0 26px rgba(255,43,214,.35);transition:transform .15s,box-shadow .15s}
+.reto:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(255,43,214,.6)}
+.r-por{border-color:var(--yellow);background:linear-gradient(160deg,rgba(255,210,63,.16),rgba(7,2,26,.9) 60%);box-shadow:0 0 26px rgba(255,210,63,.3)}
+.r-por:hover{box-shadow:0 0 40px rgba(255,210,63,.55)}
+.r-esc{position:relative;display:flex;align-items:flex-end;gap:12px;padding:20px 18px 6px;min-height:140px}
+.r-tr{width:58px;height:auto;image-rendering:pixelated;flex:none;animation:rbote 1.6s ease-in-out infinite}
+.r-pri{width:62px;image-rendering:pixelated;flex:none;margin-left:auto;animation:rbote 1.6s .8s ease-in-out infinite}
+.r-balon{font-size:44px;margin-left:auto;animation:rgira 2.4s linear infinite}
+.r-bo{position:relative;align-self:flex-start;padding:12px 14px;background:#fff;color:#160828;border-radius:14px 14px 14px 2px;font-weight:700;font-size:18px;line-height:1.3;box-shadow:4px 4px 0 var(--pink)}
+.r-por .r-bo{box-shadow:4px 4px 0 var(--yellow)}
+.r-bo b{color:#d4009f}.r-por .r-bo b{color:#b07a00}
+.r-txt{display:flex;flex-direction:column;gap:6px;padding:8px 20px 20px}
+.r-k{font-family:'VT323',monospace;font-size:20px;color:var(--cyan)}
+.r-txt b{font-family:'Righteous',sans-serif;font-weight:400;font-size:32px;line-height:1;color:#fff;text-shadow:0 0 12px rgba(255,43,214,.7)}
+.r-por .r-txt b{text-shadow:0 0 12px rgba(255,210,63,.7)}
+.r-txt em{font-style:normal;font-size:16px;color:#d9d3f5}
+.r-dato{font-family:'VT323',monospace;font-size:20px;color:var(--yellow)}
+.r-btn{align-self:flex-start;margin-top:6px;padding:11px 20px;border-radius:12px;background:linear-gradient(90deg,#ff2bd6,#7a2bff);font-weight:700;font-size:17px;box-shadow:0 0 16px rgba(255,43,214,.5)}
+.r-por .r-btn{background:linear-gradient(90deg,#ffd23f,#ff8a00);color:#160828;box-shadow:0 0 16px rgba(255,210,63,.5)}
+@keyframes rbote{50%{transform:translateY(-7px)}}@keyframes rgira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.r-tr,.r-pri,.r-balon{animation:none}}
+@media(max-width:760px){.retos{grid-template-columns:1fr}.r-esc{min-height:0}.r-txt b{font-size:28px}.r-bo{font-size:17px}}
+</style><!--RETOSCSS:FIN-->
+<style>
+.vj-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:2px solid var(--pink);box-shadow:0 4px 20px rgba(255,43,214,.25);position:relative;z-index:3}
+.vj-logo img{height:28px;width:auto;display:block;max-width:62vw}.vj-volver{font-family:'VT323',monospace;font-size:22px;color:#fff;text-decoration:none;white-space:nowrap;text-shadow:0 0 6px var(--pink)}
+.vj-intro{text-align:center}.vj-h1{font-family:'Righteous',sans-serif;font-size:clamp(34px,7vw,56px);margin:10px 0 6px;color:#fff;text-shadow:0 0 14px var(--pink)}
+.vj-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.vj-nav a{font-family:'VT323',monospace;font-size:22px;color:var(--cyan);text-decoration:none;border:2px solid var(--cyan);border-radius:10px;padding:6px 14px;background:rgba(31,242,255,.06)}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<header class="vj-cab">
+  <a href="/" class="vj-logo"><img src="/logo.webp" alt="TROLLACOS.COM" width="1600" height="161"></a>
+  <a href="/" class="vj-volver">‹ PORTADA</a>
+</header>
+<section class="block vj-intro">
+  <h1 class="vj-h1">🎮 VIDEOJUEGOS</h1>
+  <p class="small">La guía de GTA VI con todas sus noticias, nuestros especiales, la tienda gamer y el directo. Todo lo de videojuegos, en un solo sitio.</p>
+  <nav class="vj-nav"><a href="#gta">🌴 GTA VI</a><a href="#especiales">📚 Especiales</a><a href="#tienda">🛒 Tienda</a><a href="#directo">📺 Directo</a></nav>
+</section>
+<section class="block gta" id="gta">
+  <div class="gta-box">
+    <div class="troll-asoma" aria-hidden="true"><img class="px troll" src="/img/trollaco-asomado.png" alt=""></div>
+    <div class="gta-title">GTA VI</div>
+    <p class="gta-sub">&gt; Ya a la venta · PS5 y Xbox Series_</p>
+    <a class="guia-cta" href="/gta-6/"><span>📖 LA GUÍA TROLLACOS DE GTA VI</span>Personajes, mapa de Leonida, jugabilidad, trucos, música y todo lo confirmado ›</a>
+    <div class="arsenal-grid" style="margin-top:18px">
+      <a class="arsenal-card" href="/gta-6/trucos/"><span class="ico-a">🎯</span><h3>Trucos y sistemas</h3><p>Lo que conviene saber para no hacer el ridículo en Leonida.</p><span class="ver">LEER ›</span></a>
+      <a class="arsenal-card" href="/gta-6/#jugabilidad"><span class="ico-a">🕹️</span><h3>Jugabilidad</h3><p>Policía, perfil criminal, Jason y Lucía, el mapa…</p><span class="ver">LEER ›</span></a>
+      <a class="arsenal-card" href="/gta-6/musica/"><span class="ico-a">🎧</span><h3>La música de GTA VI</h3><p>Las canciones de los tráilers y la banda sonora.</p><span class="ver">ESCUCHAR ›</span></a>
+      <a class="arsenal-card" href="/gta-6/que-comprar/"><span class="ico-a">🛒</span><h3>Qué necesitas para jugarlo</h3><p>Consola, espacio, tele y sonido, sin tirar el dinero.</p><span class="ver">LEER ›</span></a>
+    </div>
+  </div>
+</section>
+<section class="block news-wrap" id="noticias">
+  <div class="troll-colgado" aria-hidden="true"><img class="px troll" src="/img/trollaco-colgado.png" alt=""></div>
+  <h2>Noticias de GTA VI</h2>
+  <p class="small" style="margin:-14px 0 18px">Lo último de GTA VI, contado por Danna con nuestras palabras.</p>
+<!--NOTICIAS:INICIO-->
+  <div class="firma-portada"><img src="/img/danna.jpg?v=5" alt="Danna" width="64" height="64"><p><b>Danna</b>, tu reportera del otro lado de la pantalla, te cuenta lo último de GTA VI con nuestras palabras. Sin rodeos y sin mandarte a otras webs. <a href="https://www.instagram.com/dannapixel/" target="_blank" rel="noopener">📸 @dannapixel</a> <a href="/danna/">¿Quién es Danna? ›</a></p></div>
+    <div class="news-list">
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-figuras-oficiales-sideshow-escala-sexta/"><span class="mini mini-especial" aria-hidden="true">🗿</span><div><span class="src">DANNA · 18 DIC</span><h4>GTA VI tendrá figuras oficiales de coleccionista: Sideshow y Rockstar se alían para hacerlas a escala 1:6</h4><p>Sideshow, la marca de figuras de gama alta, ha anunciado que prepara con Rockstar figuras oficiales de GTA VI. De momento no hay personajes, ni precio, ni fecha: solo una lista para apuntarse y enterarse antes que nadie.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-noche-vice-city-miami-heat-record-merchandising/"><span class="mini mini-especial" aria-hidden="true">🏀</span><div><span class="src">DANNA · 17 DIC</span><h4>La «Noche en Vice City» de los Miami Heat batió récords: casi 5 millones de dólares en una sola noche</h4><p>El partido temático de GTA VI que los Miami Heat jugaron la víspera del lanzamiento fue la noche de temporada regular que más dinero le ha dejado al equipo en su historia, y en merchandising batió el récord de la NBA.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-pc-instaladores-falsos-github-malware-huntress/"><span class="mini mini-especial" aria-hidden="true">🦠</span><div><span class="src">DANNA · 16 DIC</span><h4>Ojo con los «GTA VI para PC» de GitHub: una empresa de seguridad destapa tres campañas que te roban las contraseñas</h4><p>No existe GTA VI oficial para ordenador, pero hay quien lo «regala». Huntress ha analizado tres casos de instaladores y emuladores falsos que en realidad son programas para vaciarte navegador, cuentas de juegos y monederos de criptomonedas.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-xbox-suspensiones-logro-palabrota-microsoft-rectifica/"><span class="mini mini-especial" aria-hidden="true">🎮</span><div><span class="src">DANNA · 15 DIC</span><h4>Xbox suspendía cuentas por un logro de GTA VI con palabrota y Microsoft da marcha atrás</h4><p>Desbloquear un logro de la historia bastaba para que a algunos jugadores de Xbox les suspendieran la cuenta. Microsoft ha reconocido el error, dice que ya lo ha arreglado y está quitando las sanciones.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-juego-mas-buscado-google-2026/"><span class="mini mini-especial" aria-hidden="true">🔎</span><div><span class="src">DANNA · 14 DIC</span><h4>GTA VI es el juego que más ha disparado las búsquedas en Google en 2026</h4><p>Google ha publicado su «Year in Search 2026», el resumen de lo que más ha crecido en el buscador este año, y en la lista de videojuegos GTA VI sale el primero, por delante de Pokémon Pokopia y Forza Horizon 6.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-the-album-numero-1-billboard-200-dos-semanas/"><span class="mini mini-especial" aria-hidden="true">💿</span><div><span class="src">DANNA · 14 DIC</span><h4>GTA VI: The Album, número 1 en la lista Billboard 200 dos semanas seguidas: la primera banda sonora de videojuego que lo consigue</h4><p>El disco con las 34 canciones de GTA VI entró directo al número 1 de la lista de álbumes de Estados Unidos y aguantó arriba una segunda semana. Es la primera banda sonora de un videojuego que llega a lo más alto de esa lista.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-banda-sonora-original-justice-ya-disponible-streaming/"><span class="mini mini-especial" aria-hidden="true">🎧</span><div><span class="src">DANNA · 12 DIC</span><h4>Ya puedes escuchar la banda sonora original de GTA VI: más de tres horas de Justice con The Weeknd, Djo y Michael McDonald</h4><p>Desde el 11 de diciembre está en todas las plataformas de streaming la música que suena durante las misiones de GTA VI, compuesta por Justice. Y también sale en CD y vinilo.</p></div></a></article>
+      <article class="news-card"><a href="/gta-6/noticias/gta-6-juego-del-ano-the-game-awards-2026-ocho-premios/"><span class="mini mini-especial" aria-hidden="true">🏆</span><div><span class="src">DANNA · 11 DIC</span><h4>GTA VI arrasa en The Game Awards 2026: Juego del Año y ocho premios en una sola noche</h4><p>La gala de Los Ángeles se rindió a Leonida: Juego del Año, mejor dirección, mejor narrativa, mejor música, mejor sonido, mejor acción y aventura, el premio del público y la mejor interpretación para Lucía. Y para abrir, The Weeknd y Michael McDonald cantando temas del juego.</p></div></a></article>
+    </div>
+  <p style="text-align:center;margin-top:16px"><a class="btn alt" href="/gta-6/noticias/">VER TODAS LAS NOTICIAS</a></p>
+<!--NOTICIAS:FIN-->
+  <p class="small">Noticias escritas por Trollacos con nuestras palabras. Si citamos una fuente, la nombramos.</p>
+</section>
+<section class="block arsenal" id="especiales">
+  <h2>Especiales</h2>
+  <p class="small" style="margin:-14px 0 24px">Reportajes largos, nostálgicos y con datos para flipar.</p>
+  <div class="arsenal-grid">
+    <a class="arsenal-card" href="/especiales/historia-gta/"><span class="ico-a">🌴</span><h3>Historia de GTA</h3><p>De Liberty City a Leonida: toda la saga, juego a juego.</p><span class="ver">LEER ›</span></a>
+    <a class="arsenal-card" href="/especiales/juegos-de-futbol/"><span class="ico-a">⚽</span><h3>Juegos de fútbol</h3><p>De ISS y PC Fútbol a EA Sports FC, con todas sus leyendas.</p><span class="ver">LEER ›</span></a>
+    <a class="arsenal-card" href="/especiales/aventuras-graficas/"><span class="ico-a">🖱️</span><h3>Aventuras gráficas</h3><p>De Monkey Island a Runaway, con lo mejor de lo hecho en España.</p><span class="ver">LEER ›</span></a>
+  </div>
+  <p style="text-align:center;margin-top:16px"><a class="btn alt" href="/especiales/">TODOS LOS ESPECIALES</a></p>
+</section>
+
+<!--NAVIDAD:INICIO-->
+<section class="block navidad-tienda xmas" id="navidad">
+  <div class="guirnalda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="nav-cab">
+    <img src="/img/trollaco-navidad.png" alt="El Trollaco con gorro de Papá Noel" width="34" height="62">
+    <div><h2>🎄 LA NAVIDAD GAMER YA ESTÁ AQUÍ</h2>
+    <p>Regalos para gamers, tecnología para regalar y nuestra merch. ¿Aún te falta algo para <b>Reyes</b>? Aquí tienes los atajos.</p>
+    <span class="bocadillo">¿Te has portado bien este año? Da igual, pídelo igualmente.</span></div>
+  </div>
+  <div class="nav-grid">
+    <a class="nav-card" href="#tienda"><span class="ic">🎮</span><b>Consolas y mandos</b><span>PS5, Xbox, Switch 2 y todo para jugar</span></a>
+    <a class="nav-card" href="#tienda-juegos"><span class="ic">💿</span><b>Videojuegos</b><span>El regalo que nunca falla</span></a>
+    <a class="nav-card" href="/gta-6/que-comprar/"><span class="ic">🌴</span><b>Todo para GTA VI</b><span>Tele, SSD, auriculares… a tope en Leonida</span></a>
+    <a class="nav-card" href="/tecnologia/"><span class="ic">🔊</span><b>Tecnología para regalar</b><span>Móviles, altavoces y gadgets con guasa</span></a>
+    <a class="nav-card" href="/merch/"><span class="ic">👕</span><b>Merch Trollacos</b><span>Camisetas y sudaderas con el Trollaco</span></a>
+    <a class="nav-card bf" href="https://www.amazon.es/s?k=ofertas+videojuegos&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener"><span class="ic">🛍️</span><b>Ofertas gamer</b><span>Mira las ofertas de videojuegos en Amazon</span></a>
+  </div>
+  <p class="nav-aviso">Algunos enlaces son de afiliado de Amazon: si compras, nos llevamos una pequeña comisión y a ti no te cuesta nada más.</p>
+</section>
+<!--NAVIDAD:FIN-->
+<section class="block arsenal" id="tienda">
+  <div class="tienda-cab">
+    <img class="px troll" src="/img/trollaco-mando.png" alt="El Trollaco con un mando" width="34" height="56">
+    <h2>La tienda del gamer</h2>
+    <span class="bocadillo" id="tienda-bo">¡Este me lo pido para Reyes!</span>
+  </div>
+  <p style="text-align:center;margin:-18px 0 6px" class="xmas"><span class="tienda-xmas">🎄 EDICIÓN NAVIDAD</span></p>
+  <p class="small" style="margin:-14px 0 24px">Lo que necesitas para trollear como es debido.</p>
+  <a class="guia-cta" href="/gta-6/que-comprar/" style="margin:0 auto 22px;border-color:var(--yellow);box-shadow:0 0 16px rgba(255,210,63,.35)"><span style="color:var(--yellow)">🛒 ¿QUÉ NECESITAS PARA GTA VI?</span>Consola, espacio, tele y sonido: la guía de compra sin gastar de más ›</a>
+  <h3 class="sub-tienda">🎮 Consolas y accesorios</h3>
+  <div class="arsenal-grid">
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=PlayStation+5+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🕹️</span><h3>PlayStation 5</h3><p>La consola para estrenar GTA VI el 19 de noviembre.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=Xbox+Series+X+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🟩</span><h3>Xbox Series X</h3><p>La alternativa verde, ideal si vives en Game Pass.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=Nintendo+Switch+2+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🍄</span><h3>Nintendo Switch 2</h3><p>Para jugar en el sofá, en el tren o en la guardia.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=mando+DualSense+PS5&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🎮</span><h3>Mandos extra</h3><p>DualSense, mandos de Xbox y Pro Controller para el pique en casa.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=auriculares+gaming&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🎧</span><h3>Auriculares gaming</h3><p>Para oír a Vice City entera sin despertar a nadie.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=silla+gaming&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">💺</span><h3>Sillas gaming</h3><p>Porque tu espalda también juega maratones.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=SSD+PS5+NVMe+disipador&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">💾</span><h3>Discos SSD para consola</h3><p>GTA VI va a ocupar lo suyo. Haz hueco.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=monitor+gaming+4K+144Hz&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">📺</span><h3>Monitores y teles 4K</h3><p>Si vas a ver atardeceres en Leonida, que sea en grande.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+  </div>
+  <h3 class="sub-tienda" id="tienda-juegos">💿 Videojuegos</h3>
+  <div class="arsenal-grid">
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=juegos+PS5&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">💿</span><h3>Juegos de PS5</h3><p>Exclusivos, sagas de siempre y lo último para tu PlayStation.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=juegos+Xbox+Series+X&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🟢</span><h3>Juegos de Xbox</h3><p>Todo el catálogo de Xbox Series X|S en un clic.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=juegos+Nintendo+Switch&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🍄</span><h3>Juegos de Switch</h3><p>Mario, Zelda, Pokémon y compañía para la portátil de Nintendo.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=videojuegos+retro+consola&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">👾</span><h3>Videojuegos retro</h3><p>Consolas mini, recopilatorios y clásicos para volver a los 80 y 90.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=videojuegos+oferta&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🔥</span><h3>Videojuegos en oferta</h3><p>Rebajas y chollos para llenar la estantería sin vaciar la cartera.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/gp/bestsellers/videogames?tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🏆</span><h3>Los más vendidos</h3><p>Lo que está jugando todo el mundo ahora mismo.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/gp/new-releases/videogames?tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">🚀</span><h3>Próximos lanzamientos</h3><p>Novedades y reservas de lo que está por llegar.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+      <a class="arsenal-card" href="https://www.amazon.es/s?k=edici%C3%B3n+coleccionista+videojuego&amp;tag=trollacos-21" target="_blank" rel="sponsored nofollow noopener">
+        <span class="ico-a">📦</span><h3>Ediciones coleccionista</h3><p>Cajas, figuras y extras para los que lo quieren todo.</p><span class="ver">VER EN AMAZON ›</span>
+      </a>
+  </div>
+</section>
+<section class="block tv" id="directo">
+  <h2>TrollacosTV en directo</h2>
+  <p class="small" style="margin:-14px 0 24px">Cuando estamos emitiendo, lo ves aquí mismo.</p>
+  <div class="tv-frame" id="tv-frame">
+    <button class="tv-play" type="button" onclick="cargarTwitch()" aria-label="Cargar el reproductor de Twitch">
+      <img src="/banner-twitch.jpg" alt="TrollacosTV" loading="lazy">
+      <span class="tv-boton">▶ VER EL DIRECTO</span>
+      <span class="tv-aviso">Al pulsar se cargará el reproductor de Twitch, que puede usar cookies propias.</span>
+    </button>
+  </div>
+  <script>
+  function cargarTwitch(){
+    var f=document.getElementById('tv-frame');
+    f.innerHTML='<iframe src="https://player.twitch.tv/?channel=trollacostv&parent=trollacos.com&parent=www.trollacos.com&autoplay=true" allowfullscreen title="TrollacosTV en Twitch"></iframe>';
+  }
+  </script>
+  <div class="tv-cta"><a class="btn alt" href="https://www.twitch.tv/trollacostv" target="_blank" rel="noopener">SEGUIR EN TWITCH</a></div>
+</section>
+<footer>
+  <div class="social">
+    <a href="https://www.twitch.tv/trollacostv" target="_blank" rel="noopener">TWITCH</a>
+    <a href="https://www.youtube.com/@Trollacos" target="_blank" rel="noopener">YOUTUBE</a>
+    <a href="https://www.instagram.com/trollacostv" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="https://www.tiktok.com/@trollacostv" target="_blank" rel="noopener">TIKTOK</a>
+  </div>
+  © 2012–2026 TROLLACOS · Todos los derechos reservados · Hecho con nostalgia y neón<br>
+  <small>Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</small>
+<br><small><a href="/privacidad/">Privacidad</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="mailto:info@trollacos.com">info@trollacos.com</a></small>
+</footer>
+<script>(function(){var hoy=new Date(),fin=new Date(2027,0,8);if(hoy>=fin){document.documentElement.classList.add('fin-navidad');var t=document.getElementById('troll-img');if(t){t.src='/img/trollaco.png';t.height=56;t.alt='El Trollaco, la mascota de Trollacos'}var b=document.getElementById('btn-tienda');if(b){b.textContent='TIENDA';b.href='#tienda';b.classList.remove('btn-navidad')}var o=document.getElementById('tienda-bo');if(o)o.textContent='¡Este me lo quedo!'}})();</script>
+<script src="/js/fiesta.js" defer></script>
+</body>
+</html>

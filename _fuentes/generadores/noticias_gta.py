@@ -2,6 +2,7 @@
 Datos en _fuentes/generadores/noticias_gta.json (la más nueva primero).
 Uso: python3 _fuentes/generadores/noticias_gta.py   (desde la raíz del repo)
 Sin enlaces a otras webs: la fuente se cita por su nombre."""
+import os
 import json, os, html, urllib.parse
 from datetime import date
 
@@ -166,6 +167,11 @@ ix = ix.replace('<p class="small" style="margin:-14px 0 18px">Lo más fresco del
 if '.firma-portada' not in ix:
     ix = ix.replace('  .news-meta{', '  .firma-portada{display:flex;gap:14px;align-items:center;max-width:760px;margin:0 auto 20px}.firma-portada img{width:64px;height:64px;border-radius:50%;border:3px solid var(--pink);box-shadow:0 0 14px var(--pink);flex:none;object-fit:cover}.firma-portada p{margin:0}.firma-portada b{color:var(--pink)}\n  #noticias .news-list{max-width:760px;margin:0 auto}\n  .news-meta{', 1)
 open('index.html', 'w', encoding='utf-8').write(ix)
+# La página de Videojuegos lleva el bloque largo de noticias (en portada solo va el escaparate GTA)
+if os.path.exists('videojuegos/index.html'):
+    vj = open('videojuegos/index.html', encoding='utf-8').read()
+    vj = re.sub(r'<!--NOTICIAS:INICIO-->.*?<!--NOTICIAS:FIN-->', lambda m: lo, vj, flags=re.S)
+    open('videojuegos/index.html', 'w', encoding='utf-8').write(vj)
 
 # rss.xml con nuestras noticias
 from email.utils import format_datetime
