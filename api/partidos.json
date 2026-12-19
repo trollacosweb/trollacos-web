@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T20:00:51Z",
+ "actualizado": "2026-12-19T20:16:29Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 17,
@@ -537,7 +537,7 @@
    "id": "2506329",
    "j": 17,
    "fecha": "2026-12-19T20:00:00Z",
-   "estado": "TIMED",
+   "estado": "IN_PLAY",
    "local": {
     "n": "Barcelona",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png",
@@ -548,8 +548,8 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/vptvpr1473502986.png",
     "tla": "REA"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 2,
+   "gv": 0,
    "cuotas": {
     "1": 1.4,
     "X": 4.65,
