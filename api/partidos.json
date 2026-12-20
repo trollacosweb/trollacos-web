@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T10:33:08Z",
+ "actualizado": "2026-12-20T16:09:58Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 17,
@@ -68,9 +68,9 @@
    "gl": 2,
    "gv": 1,
    "cuotas": {
-    "1": 1.95,
-    "X": 3.75,
-    "2": 3.7
+    "1": 1.85,
+    "X": 3.85,
+    "2": 4.0
    }
   },
   {
@@ -230,7 +230,7 @@
    "gv": 1,
    "cuotas": {
     "1": 1.35,
-    "X": 4.8,
+    "X": 4.85,
     "2": 9.0
    }
   },
@@ -298,9 +298,9 @@
    "gl": 2,
    "gv": 0,
    "cuotas": {
-    "1": 1.8,
-    "X": 3.9,
-    "2": 4.15
+    "1": 1.9,
+    "X": 3.8,
+    "2": 3.8
    }
   },
   {
@@ -560,7 +560,7 @@
    "id": "2506338",
    "j": 17,
    "fecha": "2026-12-20T13:00:00Z",
-   "estado": "TIMED",
+   "estado": "FINISHED",
    "local": {
     "n": "Rayo Vallecano",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/nzhu941655595465.png",
@@ -571,19 +571,19 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/upqyvr1473502952.png",
     "tla": "MÁL"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 3,
+   "gv": 2,
    "cuotas": {
-    "1": 1.6,
-    "X": 4.2,
-    "2": 5.45
+    "1": 1.5,
+    "X": 4.3,
+    "2": 6.15
    }
   },
   {
    "id": "2506333",
    "j": 17,
    "fecha": "2026-12-20T15:15:00Z",
-   "estado": "TIMED",
+   "estado": "PAUSED",
    "local": {
     "n": "Celta Vigo",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/xfjtku1690436219.png",
@@ -594,8 +594,8 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/0ulh3q1719984315.png",
     "tla": "ATL"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 0,
+   "gv": 1,
    "cuotas": {
     "1": 5.6,
     "X": 4.2,
@@ -712,9 +712,9 @@
    "gl": null,
    "gv": null,
    "cuotas": {
-    "1": 4.55,
-    "X": 4.0,
-    "2": 1.7
+    "1": 4.2,
+    "X": 3.9,
+    "2": 1.8
    }
   },
   {
@@ -850,9 +850,9 @@
    "gl": null,
    "gv": null,
    "cuotas": {
-    "1": 2.95,
-    "X": 3.5,
-    "2": 2.35
+    "1": 3.0,
+    "X": 3.55,
+    "2": 2.3
    }
   },
   {
