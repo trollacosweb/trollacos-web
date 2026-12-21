@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T12:33:03Z",
+ "actualizado": "2026-12-21T20:15:30Z",
  "fuente": "TheSportsDB",
  "temporada": "2026-2027",
  "jornada": 17,
@@ -675,7 +675,7 @@
    "id": "2506330",
    "j": 17,
    "fecha": "2026-12-21T20:00:00Z",
-   "estado": "TIMED",
+   "estado": "IN_PLAY",
    "local": {
     "n": "Athletic Bilbao",
     "c": "https://r2.thesportsdb.com/images/media/team/badge/68w7fe1639408210.png",
@@ -686,8 +686,8 @@
     "c": "https://r2.thesportsdb.com/images/media/team/badge/2oqulv1663245386.png",
     "tla": "REA"
    },
-   "gl": null,
-   "gv": null,
+   "gl": 0,
+   "gv": 1,
    "cuotas": {
     "1": 2.95,
     "X": 3.5,
