@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:R;src:url(../../../fuentes/righteous.woff2)}@font-face{font-family:V;src:url(../../../fuentes/vt323.woff2)}@font-face{font-family:Ra;src:url(../../../fuentes/rajdhani-700.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#05011a 0%,#14042b 55%,#2e0a48 78%,#14042b 100%);position:relative;font-family:Ra,sans-serif;color:#fff}
+.est{position:absolute;width:4px;height:4px;background:#fff}
+.copo{position:absolute;width:8px;height:8px;background:#e9f6ff;opacity:.8}
+.luna{position:absolute;left:820px;top:150px;width:130px;height:130px;border-radius:50%;background:#e9f6ff;box-shadow:0 0 50px #1ff2ff}
+.luna:after{content:"";position:absolute;left:30px;top:-18px;width:130px;height:130px;border-radius:50%;background:#05011a}
+.guir{position:absolute;top:0;left:0;right:0;height:60px}
+.top{position:absolute;top:270px;left:0;right:0;text-align:center;font-family:V;font-size:50px;color:#1ff2ff;letter-spacing:4px;text-shadow:0 0 10px #1ff2ff}
+.caja{position:absolute;left:80px;right:80px;top:360px;padding:48px 46px;background:rgba(7,2,26,.82);border:8px solid #1ff2ff;box-shadow:10px 10px 0 #ff2bd6;text-align:center}
+.caja p{font-size:48px;line-height:1.26;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.caja p+p{margin-top:28px}
+.am{color:#ffd23f;text-shadow:0 0 14px #ff2bd6}
+.firma{margin-top:34px;font-family:V;font-size:44px;color:#ff2bd6}
+.suelo{position:absolute;left:0;right:0;bottom:0;height:330px;background:#14042b;border-top:4px solid #1ff2ff;overflow:hidden}
+.suelo i{position:absolute;bottom:0;width:3px;height:400px;background:#ff2bd6;opacity:.5;transform-origin:bottom}
+.troll{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);image-rendering:pixelated;height:340px}
+.web{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-family:R;font-size:54px;color:#ff2bd6;text-shadow:0 0 18px #ff2bd6}
+</style>
+<body>
+<div class="luna"></div>
+<div class="top">☾ NOCHEBUENA ☾</div>
+<div class="caja">
+ <p>Esta noche, un abrazo pixelado para quienes la pasan en un hospital, cuidando de alguien o <span class="am">luchando contra una enfermedad.</span></p>
+ <p>Para quienes echan de menos a alguien que <span class="am">ya no está</span> en la mesa.</p>
+ <p>Y para quienes hoy no tienen ganas de celebrar: <span class="am">no pasa nada. No estás solo.</span></p>
+ <p class="firma">Mucha fuerza ❤️ · El Trollaco y toda la familia Trollacos</p>
+</div>
+<div class="suelo" id="s"></div>
+<img class="troll" src="../../../img/trollaco-navidad.png">
+<div class="web">TROLLACOS.COM</div>
+<script>
+function r(n){let x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)}
+for(let i=0;i<110;i++){const d=document.createElement('div');d.className=r(i)>.75?'copo':'est';d.style.left=r(i+1)*1080+'px';d.style.top=r(i+7)*1600+'px';d.style.opacity=.3+.7*r(i+3);document.body.prepend(d)}
+const s=document.getElementById('s');for(let k=-10;k<=10;k++){const l=document.createElement('i');l.style.left=(540+k*40)+'px';l.style.transform=`rotate(${k*12}deg)`;s.appendChild(l)}
+for(let k=1;k<7;k++){const l=document.createElement('div');l.style.cssText=`position:absolute;left:0;right:0;top:${k*k*9}px;height:3px;background:#ff2bd6;opacity:.5`;s.appendChild(l)}
+// guirnalda
+const cols=['#ff2bd6','#1ff2ff','#ffd23f','#7cffb2'];for(let i=0;i<18;i++){const b=document.createElement('div');b.style.cssText=`position:absolute;top:${30+Math.sin(i*.9)*14}px;left:${20+i*60}px;width:18px;height:24px;border-radius:9px;background:${cols[i%4]};box-shadow:0 0 16px ${cols[i%4]}`;document.body.appendChild(b)}
+</script>
