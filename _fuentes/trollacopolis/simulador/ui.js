@@ -31,8 +31,8 @@ $('b1').onclick=()=>avanzar(1);$('b7').onclick=()=>avanzar(7);$('b30').onclick=(
 for(const k of CTRL)$(k).addEventListener('input',etiquetas);
 $('ley').innerHTML=M.map(([,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
 const ro=new ResizeObserver(()=>C&&grafica());ro.observe($('graf'));
-let play=false,vel=1,acc=0,ult=0;
-const RELOJ=$('reloj'),VELS=[[1,'normal'],[3,'rápida'],[8,'a tope']];let iv=0;
+let play=false,vel=.25,acc=0,ult=0;
+const RELOJ=$('reloj'),VELS=[[.25,'tranquila'],[1,'normal'],[4,'rápida']];let iv=0;
 function reloj(){RELOJ.textContent=`Día ${C.dia} · ${String(C.hora).padStart(2,'0')}:00`}
 function bucle(ts){const dt=Math.min(100,ts-(ult||ts));ult=ts;
   if(play){acc+=dt*vel;while(acc>500){acc-=500;const d=C.dia;turno(C);if(C.dia!==d)pintar();reloj()}window._frac=acc/500}else window._frac=0;
