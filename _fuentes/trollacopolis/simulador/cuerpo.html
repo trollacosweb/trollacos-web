@@ -1,4 +1,6 @@
 <style>
+.mapa canvas{width:100%;height:auto;display:block;border-radius:10px;image-rendering:pixelated;background:#0b0326}
+.mapa-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.mapa-cab span{font-family:VT323;font-size:24px;color:var(--ama)}
 .marc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.marc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .m{background:var(--panel);border:2px solid #3a1d73;border-radius:14px;padding:12px;text-align:center}
@@ -16,7 +18,11 @@ svg{width:100%;height:260px;display:block}
 .diario{max-height:420px;overflow:auto}
 .pob{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim)}.pob b{color:var(--ink)}
 </style>
-<div class="marc" id="marc"></div>
+<div class="panel mapa"><div class="mapa-cab"><h2>🏙️ Trollacópolis en directo</h2><span id="reloj">Día 1 · 08:00</span></div>
+<canvas id="mapa" width="1000" height="640" aria-label="Mapa de la ciudad con los vecinos moviéndose"></canvas>
+<div class="botones"><button class="prim" id="bplay">▶ Ver en directo</button><button id="bvel">Velocidad: normal</button></div>
+<p class="nota">Cada vecino es un muñequito: azul policía, rojo bomberos, blanco sanitarios, naranja mantenimiento, morado secuaces de Glitch. De noche se encienden las luces.</p></div>
+<div class="marc" id="marc" style="margin-top:14px"></div>
 <div class="dia"><span>Día <b id="dia">1</b></span><span>Caja del ayuntamiento: <b id="caja"></b></span><span>Barrio de Glitch: <b id="barrio"></b></span></div>
 <div class="panel"><h2>Así va la ciudad</h2><svg id="graf" role="img" aria-label="Evolución de los cinco marcadores por día"></svg><div class="ley" id="ley"></div></div>
 <div class="dos">

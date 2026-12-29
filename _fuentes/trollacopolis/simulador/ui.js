@@ -6,7 +6,7 @@ const cfg=()=>Object.fromEntries(CTRL.map(k=>[k,+$(k).value]));
 let C;
 function reiniciar(){C=nuevaCiudad(cfg());simularDias(C,1);pintar()}
 function etiquetas(){for(const k of CTRL)$('v-'+k).textContent=$(k).value+(k==='semilla'?'':'%')}
-function pintar(){
+var pintar=function(){
   $('marc').innerHTML=M.map(([k,n,c])=>{const v=Math.round(C.m[k]);return `<div class="m"><span>${n}</span><b style="color:${c}">${v}</b><i><em style="width:${v}%;background:${c}"></em></i></div>`}).join('');
   $('dia').textContent=C.dia-1;$('caja').textContent=Math.round(C.caja).toLocaleString('es-ES')+' 🪙';
   $('barrio').textContent=C.barrioCaos>70?'muy chungo':C.barrioCaos>50?'chungo':'más tranquilo';
@@ -31,5 +31,15 @@ $('b1').onclick=()=>avanzar(1);$('b7').onclick=()=>avanzar(7);$('b30').onclick=(
 for(const k of CTRL)$(k).addEventListener('input',etiquetas);
 $('ley').innerHTML=M.map(([,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
 const ro=new ResizeObserver(()=>C&&grafica());ro.observe($('graf'));
-etiquetas();reiniciar();
+let play=false,vel=1,acc=0,ult=0;
+const RELOJ=$('reloj'),VELS=[[1,'normal'],[3,'rápida'],[8,'a tope']];let iv=0;
+function reloj(){RELOJ.textContent=`Día ${C.dia} · ${String(C.hora).padStart(2,'0')}:00`}
+function bucle(ts){const dt=Math.min(100,ts-(ult||ts));ult=ts;
+  if(play){acc+=dt*vel;while(acc>500){acc-=500;const d=C.dia;turno(C);if(C.dia!==d)pintar();reloj()}window._frac=acc/500}else window._frac=0;
+  pintaMapa(C,ts/1000);requestAnimationFrame(bucle)}
+$('bplay').onclick=()=>{play=!play;$('bplay').textContent=play?'⏸ Pausa':'▶ Ver en directo'};
+$('bvel').onclick=()=>{iv=(iv+1)%VELS.length;vel=VELS[iv][0];$('bvel').textContent='Velocidad: '+VELS[iv][1]};
+const _p=pintar;pintar=function(){_p();reloj()};
+window.ciudad=()=>C;
+etiquetas();reiniciar();Object.assign(C.cfg,cfg());C.hora=8;requestAnimationFrame(bucle);
 }

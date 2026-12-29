@@ -5,12 +5,14 @@ const SERV={policia:'Policía',mant:'Mantenimiento',bomberos:'Bomberos',sanidad:
 const NEG={bar:'Bar del Néctar de Grog',rest:'Restaurante',gym:'Gimnasio',tienda:'Tiendas'};
 const OFICIOS=[['policia',4],['mant',3],['bomberos',3],['sanidad',3],['bar',2],['rest',2],['gym',1],['tienda',3],['oficina',6],['granja',5],['parado',4]];
 const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const SITIO={policia:'comisaria',mant:'mant',bomberos:'bomberos',sanidad:'salud',bar:'bar',rest:'rest',gym:'gym',tienda:'tienda',oficina:'oficinas',granja:'granja'};
 
 function nuevaCiudad(cfg){
   const r=crearRng(cfg.semilla||1),V=[];let n=0;
   const reparto=()=>{const x=r()*100;return x<cfg.limpio?'limpio':x<cfg.limpio+cfg.glitch?'glitch':'libre'};
   for(const [of,c] of OFICIOS)for(let i=0;i<c;i++){const v=vecino(NOMBRES[n++%NOMBRES.length],of,reparto(),r,false);if(SERV[of])v.ini=[8,16,0][i%3];V.push(v)}
   for(let i=0;i<6;i++)V.push(vecino('Secuaz '+(i+1),'secuaz','glitch',r,true)); // el barrio chungo ya empieza chungo
+  V.forEach((v,i)=>{v.id=i;v.casa=v.secuaz?-1:i%34;v.lugar='casa'});
   return {r,cfg,dia:1,hora:8,V,caja:6000,suciedad:30,contam:45,barrioCaos:80,
     m:{orden:50,caos:50,prosp:50,feli:50,contam:45},hist:[],diario:[],edif:[],
     racha:{caos:0,orden:0},hoy:nuevoDia()}
@@ -36,38 +38,40 @@ function turno(C){
     if(v._trab)C.hoy.pres[v.oficio]=(C.hoy.pres[v.oficio]||0)+1}
   for(const s in SERV)C.hoy.cob[s]=(C.hoy.cob[s]||0)+cobertura(C,s)/24;
   for(const v of C.V){
-    if(v.carcel>0){v.carcel--;if(!v.carcel&&C.r()<.15)noticia(C,`${v.nombre} sale de la cárcel con la mitad de monedas y cara de pocos amigos.`);continue}
+    if(v.carcel>0){v.lugar='carcel';v.carcel--;if(!v.carcel&&C.r()<.15)noticia(C,`${v.nombre} sale de la cárcel con la mitad de monedas y cara de pocos amigos.`);continue}
     v.hambre=cl(v.hambre+4);v.diversion=cl(v.diversion-1.6);v.amigos=cl(v.amigos-.8);
-    if(v.enfermo>0){v.enfermo-=cobertura(C,'sanidad')>.6?2:1;v.salud=cl(v.salud-.5);if(v.enfermo<=0){v.salud=80;C.hoy.curados++}continue}
-    if(v._duerme){v.energia=cl(v.energia+11);continue}
+    if(v.enfermo>0){v.lugar='salud';v.enfermo-=cobertura(C,'sanidad')>.6?2:1;v.salud=cl(v.salud-.5);if(v.enfermo<=0){v.salud=80;C.hoy.curados++}continue}
+    if(v._duerme){v.lugar=v.secuaz?'barrio':'casa';v.energia=cl(v.energia+11);continue}
     const curro=v._curro;
     v.energia=cl(v.energia-3.5);
     // ¿trabaja?
-    if(v._trab){const sueldo=SERV[v.oficio]?11:v.oficio==='oficina'?13:9;v.dinero+=sueldo;C.hoy.ingresos+=sueldo;continue}
+    if(v._trab){v.lugar=SITIO[v.oficio];const sueldo=SERV[v.oficio]?11:v.oficio==='oficina'?13:9;v.dinero+=sueldo;C.hoy.ingresos+=sueldo;continue}
     // chanchullo
     const factor={limpio:.12,libre:1,glitch:3.2}[v.orden]*(v.dinero<25?2:1)*(v.oficio==='parado'?1.6:1)*(C.barrioCaos/80);
     if(r()<.012*(1-v.honradez)*factor){
-      C.hoy.delitos++;C.suciedad=cl(C.suciedad+1.5);
+      v.lugar='barrio';C.hoy.delitos++;C.suciedad=cl(C.suciedad+1.5);
       if(r()<.12+.45*cobertura(C,'policia')){v.carcel=48;v.dinero=Math.floor(v.dinero/2);v.honradez=cl(v.honradez+.06,0,1);C.hoy.pillados++;
         if(r()<.3)noticia(C,`La policía pilla a ${v.nombre} ${['con un tubo de Glitchina','hackeando un cajero','en una carrera ilegal','con piezas de robot robadas'][Math.floor(r()*4)]}. 48 horas a la sombra.`)}
       else{v.dinero+=30;v.honradez=cl(v.honradez-.03,0,1)}
       continue}
     // tiempo libre: atender la necesidad más urgente
-    if(curro&&v.oficio!=='parado'&&v.oficio!=='secuaz'){v.diversion=cl(v.diversion+2);continue} // escaqueado
-    if(v.hambre>55){if(v.dinero>12&&r()<.6){v.dinero-=12;C.hoy.ingresos+=12;C.hoy.trabajo.rest=(C.hoy.trabajo.rest||0)+1}v.hambre=cl(v.hambre-45)}
+    if(curro&&v.oficio!=='parado'&&v.oficio!=='secuaz'){v.lugar='plaza';v.diversion=cl(v.diversion+2);continue} // escaqueado
+    v.lugar=v.secuaz?'barrio':r()<.5?'plaza':'playa';
+    if(v.hambre>55){v.lugar='casa';if(v.dinero>12&&r()<.6){v.lugar='rest';v.dinero-=12;C.hoy.ingresos+=12;C.hoy.trabajo.rest=(C.hoy.trabajo.rest||0)+1}v.hambre=cl(v.hambre-45)}
     else if(v.diversion<45){const opc=v.social>.5?'bar':r()<.5?'gym':'tienda';
-      if(opc==='bar'&&v.dinero>6){v.dinero-=6;v.diversion+=28;v.amigos=cl(v.amigos+12);C.suciedad=cl(C.suciedad+.15);C.hoy.ingresos+=6}
-      else if(opc==='gym'&&v.dinero>4){v.dinero-=4;v.diversion+=20;v.salud=cl(v.salud+3);C.hoy.ingresos+=4}
-      else if(v.dinero>15){v.dinero-=15;v.diversion+=22;C.hoy.ingresos+=15}
+      if(opc==='bar'&&v.dinero>6){v.lugar='bar';v.dinero-=6;v.diversion+=28;v.amigos=cl(v.amigos+12);C.suciedad=cl(C.suciedad+.15);C.hoy.ingresos+=6}
+      else if(opc==='gym'&&v.dinero>4){v.lugar='gym';v.dinero-=4;v.diversion+=20;v.salud=cl(v.salud+3);C.hoy.ingresos+=4}
+      else if(v.dinero>15){v.lugar='tienda';v.dinero-=15;v.diversion+=22;C.hoy.ingresos+=15}
       else{v.diversion+=10;v.amigos=cl(v.amigos+6)}
       v.diversion=cl(v.diversion)}
-    else if(v.amigos<45){v.amigos=cl(v.amigos+15)}
+    else if(v.amigos<45){v.lugar='plaza';v.amigos=cl(v.amigos+15)}
     if(r()<.0015*(1+C.contam/45)){v.enfermo=24;C.hoy.enfermos++}
   }
   // ciudad
   const mant=cobertura(C,'mant');C.suciedad=cl(C.suciedad-.55*mant+.18);
   C.contam=cl(C.contam+.05*(C.barrioCaos/80)-.035*mant-(C.edif.some(e=>e.id==='depu')?.05:0));
-  if(r()<.0028*(1+C.m.caos/45)*(1.6-mant)){C.hoy.incendios++;
+  if(C.fuego&&--C.fuego.t<=0)C.fuego=null;
+  if(r()<.0028*(1+C.m.caos/45)*(1.6-mant)){C.hoy.incendios++;C.fuego={sitio:['bar','tienda','oficinas','rest','garito','casa'][Math.floor(r()*6)],casa:Math.floor(r()*34),t:4};
     if(r()<.25+.7*cobertura(C,'bomberos')){C.hoy.apagados++;if(r()<.4)noticia(C,'Los bomberos apagan un fuego en el barrio antes de que fuera a más. ¡Aplausos!')}
     else{C.caja-=350;noticia(C,'Incendio sin control: arde un local y la caja del ayuntamiento pierde 350 monedas.')}}
   C.hora++;if(C.hora===24){C.hora=0;finDia(C)}
