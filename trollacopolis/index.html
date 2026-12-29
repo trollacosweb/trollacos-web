@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trollacópolis · la ciudad que vive sola | Trollacos</title>
+<meta name="description" content="Trollacópolis: una ciudad viva donde los vecinos trabajan, se divierten y se meten en líos aunque nadie juegue. Beta.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icono.png">
+<style>
+@font-face{font-family:'Righteous';src:url(/fuentes/righteous.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'VT323';src:url(/fuentes/vt323.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Rajdhani';src:url(/fuentes/rajdhani-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--rosa:#ff2bd6;--cian:#1ff2ff;--ama:#ffd23f;--fondo:#07021a;--panel:rgba(18,6,52,.88)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--fondo);color:#f1ecff;font:16px/1.4 Rajdhani,system-ui,sans-serif;overflow:hidden}
+#juego{position:fixed;inset:0;touch-action:none;cursor:grab;display:block;width:100%;height:100%}
+#juego.arrastra{cursor:grabbing}
+.hud{position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;
+ background:var(--panel);border:2px solid var(--rosa);box-shadow:0 0 14px rgba(255,43,214,.5),inset 0 0 10px rgba(31,242,255,.2);border-radius:12px;padding:6px 12px;max-width:calc(100% - 16px)}
+.met{display:flex;flex-direction:column;min-width:74px}.met b{font-size:12px;letter-spacing:.5px;color:#d8cff5}.met i{display:block;height:6px;border-radius:3px;background:#2a1560;overflow:hidden;margin-top:2px}.met em{display:block;height:100%}
+.reloj{font-family:VT323,monospace;font-size:24px;color:var(--cian);white-space:nowrap;border-left:1px solid #4a2a8a;padding-left:10px}
+.caja{font-size:13px;color:var(--ama);white-space:nowrap}
+.btn{font:700 15px Rajdhani,sans-serif;color:#fff;background:#1b0a46;border:2px solid var(--cian);border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;box-shadow:0 0 8px rgba(31,242,255,.35)}
+.btn:focus-visible{outline:3px solid var(--ama);outline-offset:2px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.esq{position:fixed;right:10px;top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+.volver{position:fixed;left:10px;top:max(8px,env(safe-area-inset-top));font-family:VT323,monospace;font-size:20px;color:#fff;text-decoration:none;background:var(--panel);border:2px solid var(--cian);border-radius:9px;padding:4px 10px}
+.ficha{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:min(340px,calc(100% - 20px));background:var(--panel);border:2px solid var(--cian);border-radius:12px;padding:12px;box-shadow:0 0 16px rgba(31,242,255,.35)}
+.ficha h3{margin:0 0 2px;font:22px Righteous,sans-serif}.ficha .hace{color:var(--ama);font-size:15px;margin-bottom:6px}
+.barra{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px;align-items:center;font-size:14px;margin:3px 0}.barra i{display:block;height:8px;border-radius:4px;background:#2a1560;overflow:hidden}.barra em{display:block;height:100%}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acc .btn{flex:1 1 auto;font-size:14px;padding:6px 8px}
+.cerrar{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
+.diario{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:min(360px,calc(100% - 20px));background:#efe4c8;color:#2a1d10;border-radius:6px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.5);font:15px/1.3 Georgia,serif}
+.diario b{display:block;font:700 13px Georgia,serif;letter-spacing:1px;border-bottom:1px solid #8a7550;margin-bottom:4px}
+.ficha:not([hidden])~.diario{display:none}
+@media(min-width:760px){.ficha:not([hidden])~.diario{display:block}}
+.alc{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,1,20,.7);z-index:5}
+.alc>div{background:#120634;border:2px solid var(--rosa);border-radius:14px;padding:18px;width:min(420px,calc(100% - 24px));max-height:90vh;overflow:auto}
+.alc h3{margin:0 0 8px;font:24px Righteous,sans-serif;color:var(--cian)}
+.alc label{display:block;margin:8px 0 0;font-size:15px}.alc label b{float:right;color:var(--ama)}.alc input{width:100%;accent-color:var(--rosa);height:30px}
+.aviso{font-size:14px;color:#cfc3ef}
+.carga{position:fixed;inset:0;display:grid;place-items:center;font:28px Righteous,sans-serif;color:#fff;text-shadow:0 0 12px var(--rosa);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:639px){.hud{top:calc(max(8px,env(safe-area-inset-top)) + 50px);gap:6px;padding:5px 8px;flex-wrap:nowrap}.met{min-width:0;width:13vw}.met b{font-size:12px;white-space:nowrap}.reloj{font-size:17px;padding-left:6px}.caja{display:none}.esq{top:calc(max(8px,env(safe-area-inset-top)) + 104px)}}
+</style></head><body>
+<canvas id="juego" aria-label="Mapa de Trollacópolis. Arrastra para moverte, pellizca o usa los botones para acercar."></canvas>
+<div class="carga" id="carga">Cargando Trollacópolis…</div>
+<a class="volver" href="/">‹ TROLLACOS</a>
+<div class="hud" id="hud"></div>
+<div class="esq"><button class="btn" id="zmas" aria-label="Acercar">＋</button><button class="btn" id="zmenos" aria-label="Alejar">－</button><button class="btn" id="balc" hidden>🏛️ Alcalde</button></div>
+<div class="ficha" id="ficha" hidden></div>
+<div class="diario" id="diario"><b>EL TROLLACO DIARIO</b><span id="titular">Cargando noticias…</span></div>
+<div class="alc" id="alc" hidden><div>
+ <h3>🏛️ Despacho del alcalde</h3>
+ <p class="aviso">Tus decisiones se aplican al momento y salen en El Trollaco Diario.</p>
+ <label for="impuestos">Impuestos <b id="v-impuestos"></b></label><input type="range" id="impuestos" min="5" max="35">
+ <label for="p_policia">Presupuesto de policía <b id="v-p_policia"></b></label><input type="range" id="p_policia" min="40" max="160" step="10">
+ <label for="p_mant">Presupuesto de mantenimiento <b id="v-p_mant"></b></label><input type="range" id="p_mant" min="40" max="160" step="10">
+ <label for="p_bomberos">Presupuesto de bomberos <b id="v-p_bomberos"></b></label><input type="range" id="p_bomberos" min="40" max="160" step="10">
+ <label for="p_sanidad">Presupuesto de sanitarios <b id="v-p_sanidad"></b></label><input type="range" id="p_sanidad" min="40" max="160" step="10">
+ <p class="aviso" id="alc-msg"></p>
+ <div class="acc"><button class="btn" id="alc-ok" style="border-color:var(--rosa)">Firmar decreto</button><button class="btn" id="alc-no">Cerrar</button></div>
+</div></div>
+<script src="juego.js"></script>
+</body></html>
