@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trollacópolis · simulador de equilibrio</title>
+<meta name="claude:search" content="Simulador de prueba de una ciudad viva estilo Sims: decenas de vecinos bot trabajan, se divierten, se meten en chanchullos y van a la cárcel mientras la ciudad mueve cinco marcadores (orden, caos, prosperidad, felicidad y contaminación). Se ajustan los impuestos y presupuestos del alcalde y las órdenes de los jugadores, y se simulan días con gráficas y un periódico de sucesos. Estética synthwave rosa y cian.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rajdhani:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07021a;--panel:#120634;--ink:#f1ecff;--dim:#b9add9;--rosa:#ff2bd6;--cian:#1ff2ff;--ama:#ffd23f;--verde:#7cffb2;--rojo:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Righteous,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cab{padding:28px 16px 18px;text-align:center;background:linear-gradient(#05011a,#2e0a48);border-bottom:3px solid var(--rosa)}
+.cab h1{font-size:clamp(32px,6vw,50px);color:#fff;text-shadow:0 0 16px var(--rosa)}
+.cab p{max-width:680px;margin:8px auto 0;color:var(--dim)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}main{order:-1}}
+.panel{background:var(--panel);border:2px solid #3a1d73;border-radius:14px;padding:16px}
+.panel h2{font-size:22px;margin-bottom:10px;color:var(--cian)}
+label{display:block;margin:10px 0 2px;color:var(--dim);font-size:16px}
+label b{color:var(--ink);float:right}
+input[type=range]{width:100%;accent-color:var(--rosa);height:32px}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.botones button{flex:1 1 auto;min-height:44px;border-radius:10px;border:2px solid var(--cian);background:#0b0326;color:var(--cian);font-weight:700;cursor:pointer;padding:6px 12px}
+.botones button.prim{border-color:var(--rosa);background:var(--rosa);color:#07021a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ama);outline-offset:2px}
+.nota{font-size:14px;color:var(--dim);margin-top:10px}
+</style>
+<header class="cab"><h1>Trollacópolis · simulador</h1>
+<p>Vecinos bot viviendo solos. Tú eres el alcalde: mueve impuestos, presupuestos y las órdenes de los jugadores, simula días y mira hacia dónde se tuerce la ciudad. Empieza en equilibrio… salvo el barrio de Glitch.</p></header>
+<div class="wrap">
+<aside>
+ <div class="panel">
+  <h2>🏛️ El alcalde (tú)</h2>
+  <label for="impuestos">Impuestos <b id="v-impuestos"></b></label><input type="range" id="impuestos" min="5" max="35" value="15">
+  <label for="p_policia">Presupuesto de policía <b id="v-p_policia"></b></label><input type="range" id="p_policia" min="40" max="160" step="10" value="100">
+  <label for="p_mant">Presupuesto de mantenimiento <b id="v-p_mant"></b></label><input type="range" id="p_mant" min="40" max="160" step="10" value="100">
+  <label for="p_bomberos">Presupuesto de bomberos <b id="v-p_bomberos"></b></label><input type="range" id="p_bomberos" min="40" max="160" step="10" value="100">
+  <label for="p_sanidad">Presupuesto de sanitarios <b id="v-p_sanidad"></b></label><input type="range" id="p_sanidad" min="40" max="160" step="10" value="100">
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h2>🎮 Órdenes de los jugadores</h2>
+  <label for="limpio">«Juega limpio» <b id="v-limpio"></b></label><input type="range" id="limpio" min="0" max="90" step="5" value="40">
+  <label for="glitch">«Métete en lo de Glitch» <b id="v-glitch"></b></label><input type="range" id="glitch" min="0" max="80" step="5" value="15">
+  <p class="nota">El resto: «lo que te pida el cuerpo». Las órdenes y la semilla se aplican al reiniciar; lo del alcalde, al momento.</p>
+  <label for="semilla">Semilla (otra ciudad distinta) <b id="v-semilla"></b></label><input type="range" id="semilla" min="1" max="99" value="1">
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <div class="botones"><button class="prim" id="b1">▶ 1 día</button><button id="b7">⏩ 7 días</button><button id="b30">⏭ 30 días</button><button id="breset">↺ Reiniciar</button></div>
+  <p class="nota">1 hora real = 1 día en la ciudad. Prueba de equilibrio: sin gráficos todavía.</p>
+ </div>
+</aside>
+<main>
+<style>
+.marc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.marc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{background:var(--panel);border:2px solid #3a1d73;border-radius:14px;padding:12px;text-align:center}
+.m span{display:block;color:var(--dim);font-size:15px}.m b{font-family:Righteous;font-size:40px;line-height:1.1}
+.m i{display:block;height:6px;border-radius:3px;background:#24104f;margin-top:6px;overflow:hidden}.m i em{display:block;height:100%}
+.dia{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0 8px;color:var(--dim)}
+.dia b{color:var(--ama);font-family:Righteous;font-size:24px}
+svg{width:100%;height:260px;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;color:var(--dim);margin-top:6px}.ley i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:700px){.dos{grid-template-columns:minmax(0,1fr)}}
+.serv #serv>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.serv u{display:block;height:10px;border-radius:5px;background:#24104f;overflow:hidden;text-decoration:none}.serv u em{display:block;height:100%;background:var(--cian)}
+.lista{margin:0;padding:0;list-style:none;font-size:16px}.lista li{padding:6px 0;border-bottom:1px dashed #3a1d73}.lista small{color:var(--ama);font-family:VT323;font-size:18px;margin-right:6px}
+.diario{max-height:420px;overflow:auto}
+.pob{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim)}.pob b{color:var(--ink)}
+</style>
+<div class="marc" id="marc"></div>
+<div class="dia"><span>Día <b id="dia">1</b></span><span>Caja del ayuntamiento: <b id="caja"></b></span><span>Barrio de Glitch: <b id="barrio"></b></span></div>
+<div class="panel"><h2>Así va la ciudad</h2><svg id="graf" role="img" aria-label="Evolución de los cinco marcadores por día"></svg><div class="ley" id="ley"></div></div>
+<div class="dos">
+ <div class="panel serv"><h2>Servicios (cobertura del día)</h2><div id="serv"></div>
+  <h2 style="margin-top:14px">Vecinos</h2><div class="pob" id="pob"></div></div>
+ <div class="panel"><h2>📰 El Trollaco Diario</h2><ul class="lista diario" id="diario"></ul></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>🏗️ Obras del ayuntamiento</h2><ul class="lista" id="obras"></ul></div>
+</main></div>
+<script>
+// Trollacópolis · motor de simulación (1 turno = 1 hora de la ciudad)
+function crearRng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const NOMBRES=['Paco','Lola','Nacho','Marta','Rober','Inés','Toni','Sara','Kike','Nuria','Javi','Elena','Dani','Rocío','Fer','Laura','Rubén','Alba','Sergio','Clara','Iker','Paula','Hugo','Irene','Mario','Lucía','Óscar','Noa','Adri','Vega','Luis','Carla','Pablo','Eva','Jorge','Ana','Raúl','Bea','Gonzalo','Tere','Manu','Celia','Álex','Olga','Quique','Pili'];
+const SERV={policia:'Policía',mant:'Mantenimiento',bomberos:'Bomberos',sanidad:'Sanitarios'};
+const NEG={bar:'Bar del Néctar de Grog',rest:'Restaurante',gym:'Gimnasio',tienda:'Tiendas'};
+const OFICIOS=[['policia',4],['mant',3],['bomberos',3],['sanidad',3],['bar',2],['rest',2],['gym',1],['tienda',3],['oficina',6],['granja',5],['parado',4]];
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+
+function nuevaCiudad(cfg){
+  const r=crearRng(cfg.semilla||1),V=[];let n=0;
+  const reparto=()=>{const x=r()*100;return x<cfg.limpio?'limpio':x<cfg.limpio+cfg.glitch?'glitch':'libre'};
+  for(const [of,c] of OFICIOS)for(let i=0;i<c;i++){const v=vecino(NOMBRES[n++%NOMBRES.length],of,reparto(),r,false);if(SERV[of])v.ini=[8,16,0][i%3];V.push(v)}
+  for(let i=0;i<6;i++)V.push(vecino('Secuaz '+(i+1),'secuaz','glitch',r,true)); // el barrio chungo ya empieza chungo
+  return {r,cfg,dia:1,hora:8,V,caja:6000,suciedad:30,contam:45,barrioCaos:80,
+    m:{orden:50,caos:50,prosp:50,feli:50,contam:45},hist:[],diario:[],edif:[],
+    racha:{caos:0,orden:0},hoy:nuevoDia()}
+}
+function vecino(nombre,oficio,orden,r,secuaz){
+  return {nombre,oficio,orden,secuaz,honradez:secuaz?.1:.35+r()*.6,curro:.3+r()*.7,social:r(),
+    hambre:30*r(),energia:60+40*r(),diversion:50+30*r(),amigos:40+40*r(),dinero:40+60*r(),salud:90,
+    carcel:0,enfermo:0,ini:8}
+}
+function nuevoDia(){return {delitos:0,pillados:0,incendios:0,apagados:0,enfermos:0,curados:0,ingresos:0,trabajo:{},pres:{},cob:{}}}
+function noticia(C,t){C.diario.unshift({dia:C.dia,t});if(C.diario.length>60)C.diario.pop()}
+
+function cobertura(C,serv){ // personal trabajando ahora / necesario, por el presupuesto del alcalde
+  const pres=C.hoy.pres[serv]||0, nec=Math.max(1,Math.round(C.V.length/40)), extra=C.edif.filter(e=>e.serv===serv).length*.35;
+  return cl(pres/nec*(C.cfg['p_'+serv]/100)+extra,0,1.5)
+}
+function turno(C){
+  const r=C.r,h=C.hora;
+  C.hoy.pres={};
+  // primero quién está trabajando esta hora (turnos de 8 h; los servicios cubren las 24 h)
+  for(const v of C.V){const t=(h-v.ini+24)%24;v._curro=t<8;v._duerme=t>=16;
+    v._trab=v._curro&&!v.carcel&&!(v.enfermo>0)&&!['parado','secuaz'].includes(v.oficio)&&r()<(.62+.33*v.curro+(v.orden==='limpio'?.08:0)-(v.energia<20?.3:0));
+    if(v._trab)C.hoy.pres[v.oficio]=(C.hoy.pres[v.oficio]||0)+1}
+  for(const s in SERV)C.hoy.cob[s]=(C.hoy.cob[s]||0)+cobertura(C,s)/24;
+  for(const v of C.V){
+    if(v.carcel>0){v.carcel--;if(!v.carcel&&C.r()<.15)noticia(C,`${v.nombre} sale de la cárcel con la mitad de monedas y cara de pocos amigos.`);continue}
+    v.hambre=cl(v.hambre+4);v.diversion=cl(v.diversion-1.6);v.amigos=cl(v.amigos-.8);
+    if(v.enfermo>0){v.enfermo-=cobertura(C,'sanidad')>.6?2:1;v.salud=cl(v.salud-.5);if(v.enfermo<=0){v.salud=80;C.hoy.curados++}continue}
+    if(v._duerme){v.energia=cl(v.energia+11);continue}
+    const curro=v._curro;
+    v.energia=cl(v.energia-3.5);
+    // ¿trabaja?
+    if(v._trab){const sueldo=SERV[v.oficio]?11:v.oficio==='oficina'?13:9;v.dinero+=sueldo;C.hoy.ingresos+=sueldo;continue}
+    // chanchullo
+    const factor={limpio:.12,libre:1,glitch:3.2}[v.orden]*(v.dinero<25?2:1)*(v.oficio==='parado'?1.6:1)*(C.barrioCaos/80);
+    if(r()<.012*(1-v.honradez)*factor){
+      C.hoy.delitos++;C.suciedad=cl(C.suciedad+1.5);
+      if(r()<.12+.45*cobertura(C,'policia')){v.carcel=48;v.dinero=Math.floor(v.dinero/2);v.honradez=cl(v.honradez+.06,0,1);C.hoy.pillados++;
+        if(r()<.3)noticia(C,`La policía pilla a ${v.nombre} ${['con un tubo de Glitchina','hackeando un cajero','en una carrera ilegal','con piezas de robot robadas'][Math.floor(r()*4)]}. 48 horas a la sombra.`)}
+      else{v.dinero+=30;v.honradez=cl(v.honradez-.03,0,1)}
+      continue}
+    // tiempo libre: atender la necesidad más urgente
+    if(curro&&v.oficio!=='parado'&&v.oficio!=='secuaz'){v.diversion=cl(v.diversion+2);continue} // escaqueado
+    if(v.hambre>55){if(v.dinero>12&&r()<.6){v.dinero-=12;C.hoy.ingresos+=12;C.hoy.trabajo.rest=(C.hoy.trabajo.rest||0)+1}v.hambre=cl(v.hambre-45)}
+    else if(v.diversion<45){const opc=v.social>.5?'bar':r()<.5?'gym':'tienda';
+      if(opc==='bar'&&v.dinero>6){v.dinero-=6;v.diversion+=28;v.amigos=cl(v.amigos+12);C.suciedad=cl(C.suciedad+.15);C.hoy.ingresos+=6}
+      else if(opc==='gym'&&v.dinero>4){v.dinero-=4;v.diversion+=20;v.salud=cl(v.salud+3);C.hoy.ingresos+=4}
+      else if(v.dinero>15){v.dinero-=15;v.diversion+=22;C.hoy.ingresos+=15}
+      else{v.diversion+=10;v.amigos=cl(v.amigos+6)}
+      v.diversion=cl(v.diversion)}
+    else if(v.amigos<45){v.amigos=cl(v.amigos+15)}
+    if(r()<.0015*(1+C.contam/45)){v.enfermo=24;C.hoy.enfermos++}
+  }
+  // ciudad
+  const mant=cobertura(C,'mant');C.suciedad=cl(C.suciedad-.55*mant+.18);
+  C.contam=cl(C.contam+.05*(C.barrioCaos/80)-.035*mant-(C.edif.some(e=>e.id==='depu')?.05:0));
+  if(r()<.0028*(1+C.m.caos/45)*(1.6-mant)){C.hoy.incendios++;
+    if(r()<.25+.7*cobertura(C,'bomberos')){C.hoy.apagados++;if(r()<.4)noticia(C,'Los bomberos apagan un fuego en el barrio antes de que fuera a más. ¡Aplausos!')}
+    else{C.caja-=350;noticia(C,'Incendio sin control: arde un local y la caja del ayuntamiento pierde 350 monedas.')}}
+  C.hora++;if(C.hora===24){C.hora=0;finDia(C)}
+}
+var finDia=function(C){
+  const H=C.hoy,cfg=C.cfg,pob=C.V.length,libres=C.V.filter(v=>!v.carcel);
+  // impuestos y gastos
+  const imp=Math.round(H.ingresos*cfg.impuestos/100);C.caja+=imp;
+  let gasto=0;for(const s in SERV)gasto+=C.V.filter(v=>v.oficio===s).length*22*cfg['p_'+s]/100;C.caja-=Math.round(gasto);
+  for(const v of C.V)v.dinero-=v.dinero*cfg.impuestos/100*.15; // tasas del día
+  // marcadores
+  const pol=H.cob.policia||0,deli=H.delitos/pob*100;
+  const sat=libres.reduce((s,v)=>s+(100-v.hambre)*.2+v.energia*.15+v.diversion*.3+v.amigos*.2+Math.min(v.dinero,100)*.15,0)/Math.max(1,libres.length);
+  const raw={orden:cl(40+28*Math.min(pol,1.2)-deli*1.5-(C.suciedad-30)*.4),
+    caos:cl(18+deli*2.2+(H.incendios-H.apagados)*12+C.barrioCaos*.1+(H.pillados<H.delitos/2?6:0)),
+    prosp:cl(50+(C.caja-6000)/120),feli:cl(sat-(C.suciedad-30)*.25-(C.contam-45)*.2-cfg.impuestos*.3+4),contam:C.contam};
+  for(const k in C.m){C.m[k]=C.m[k]*.7+raw[k]*.3;C.m[k]+= (50-C.m[k])*.03}
+  C.m.contam=C.contam;
+  C.barrioCaos=cl(C.barrioCaos+(C.m.caos-50)*.05-(pol-.8)*1.2,30,100);
+  // obras del ayuntamiento
+  const obras=[['comis','Comisaría ampliada','policia',C.m.orden<45,1500],['parque','Parque nuevo',null,C.m.feli<48,1200],
+    ['depu','Depuradora del lago',null,C.contam>58,2000],['parque2','Plaza con fuente',null,C.m.feli<52&&C.caja>7000,1000],
+    ['negocio','Negocio nuevo (+empleo)',null,C.m.prosp>60,1800],['bomb','Parque de bomberos ampliado','bomberos',H.incendios-H.apagados>0,1400],
+    ['salud','Centro de salud ampliado','sanidad',H.enfermos>2,1400],['limpia','Camiones de limpieza','mant',C.suciedad>50,1100]];
+  for(const [id,nom,serv,cond,coste] of obras){
+    if(cond&&C.caja>coste+1500&&!C.edif.some(e=>e.id===id&&e.dia>C.dia-10)){C.caja-=coste;C.edif.push({id,nom,serv,dia:C.dia});
+      if(id==='parque'||id==='parque2')C.V.forEach(v=>v.diversion=cl(v.diversion+8));
+      if(id==='negocio'){const p=C.V.find(v=>v.oficio==='parado');if(p){p.oficio='tienda';noticia(C,`Abre un negocio nuevo y ${p.nombre} deja el paro.`)}}
+      noticia(C,`El ayuntamiento inaugura: ${nom} (−${coste} monedas).`);break}}
+  if(C.caja<0)noticia(C,'La caja del ayuntamiento está en números rojos. El alcalde tendrá que subir impuestos o recortar.');
+  // el barrio de Glitch crece o cae
+  C.racha.caos=C.m.caos>62?C.racha.caos+1:0;C.racha.orden=C.m.orden>66?C.racha.orden+1:0;
+  if(C.racha.caos>=3){const p=C.V.find(v=>v.oficio==='parado'&&v.orden!=='glitch');if(p){p.orden='glitch';p.honradez*=.6;noticia(C,`Glitch capta a ${p.nombre}: el barrio chungo gana un vecino.`)}C.racha.caos=0}
+  if(C.racha.orden>=3){let n=0;for(const v of C.V)if(v.secuaz&&!v.carcel&&n<2){v.carcel=72;v.dinero=Math.floor(v.dinero/2);n++}C.barrioCaos=cl(C.barrioCaos-8,30,100);if(n)noticia(C,`Redada en el barrio de Glitch: ${n} secuaces al calabozo.`);C.racha.orden=0}
+  if(H.delitos>8&&C.diario[0]?.dia!==C.dia)noticia(C,`Día movidito: ${H.delitos} chanchullos y solo ${H.pillados} detenidos.`);
+  C.hist.push({dia:C.dia,...Object.fromEntries(Object.entries(C.m).map(([k,v])=>[k,Math.round(v)])),caja:Math.round(C.caja),delitos:H.delitos});
+  C.dia++;C.hoy=nuevoDia();
+}
+;function simularDias(C,d){for(let i=0;i<d*24;i++)turno(C)}
+
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const M=[['orden','🚓 Orden','#1ff2ff'],['caos','😈 Caos','#ff5a5a'],['prosp','💰 Prosperidad','#ffd23f'],['feli','😄 Felicidad','#7cffb2'],['contam','🏭 Contaminación','#c08bff']];
+const CTRL=['impuestos','p_policia','p_mant','p_bomberos','p_sanidad','limpio','glitch','semilla'];
+const cfg=()=>Object.fromEntries(CTRL.map(k=>[k,+$(k).value]));
+let C;
+function reiniciar(){C=nuevaCiudad(cfg());simularDias(C,1);pintar()}
+function etiquetas(){for(const k of CTRL)$('v-'+k).textContent=$(k).value+(k==='semilla'?'':'%')}
+function pintar(){
+  $('marc').innerHTML=M.map(([k,n,c])=>{const v=Math.round(C.m[k]);return `<div class="m"><span>${n}</span><b style="color:${c}">${v}</b><i><em style="width:${v}%;background:${c}"></em></i></div>`}).join('');
+  $('dia').textContent=C.dia-1;$('caja').textContent=Math.round(C.caja).toLocaleString('es-ES')+' 🪙';
+  $('barrio').textContent=C.barrioCaos>70?'muy chungo':C.barrioCaos>50?'chungo':'más tranquilo';
+  const H=C.hist[C.hist.length-1]||{};
+  $('serv').innerHTML=Object.entries(SERV).map(([k,n])=>{const v=Math.round(Math.min(1.5,C._ultCob?.[k]||0)/1.5*100);return `<div><span>${n}</span><u><em style="width:${v}%"></em></u><span>${Math.round((C._ultCob?.[k]||0)*100)}%</span></div>`}).join('');
+  const V=C.V;$('pob').innerHTML=[['Vecinos',V.length],['En la cárcel',V.filter(v=>v.carcel).length],['Enfermos',V.filter(v=>v.enfermo>0).length],['En el paro',V.filter(v=>v.oficio==='parado').length],['Con Glitch',V.filter(v=>v.orden==='glitch').length],['Chanchullos ayer',H.delitos??0]].map(([a,b])=>`<span>${a}: <b>${b}</b></span>`).join('');
+  $('diario').innerHTML=C.diario.length?C.diario.slice(0,30).map(d=>`<li><small>Día ${d.dia}</small>${d.t}</li>`).join(''):'<li>Todo tranquilo… de momento.</li>';
+  $('obras').innerHTML=C.edif.length?C.edif.map(e=>`<li><small>Día ${e.dia}</small>${e.nom}</li>`).join(''):'<li>Aún no hay obras.</li>';
+  grafica();
+}
+function grafica(){
+  const s=$('graf'),W=s.clientWidth||600,Hh=260,p=28,h=C.hist,n=Math.max(h.length,2);
+  const x=i=>p+(W-p-8)*i/(n-1),y=v=>Hh-p-(Hh-p-10)*v/100;
+  let g=`<line x1="${p}" x2="${W-8}" y1="${y(50)}" y2="${y(50)}" stroke="#3a1d73" stroke-dasharray="4 4"/><text x="2" y="${y(50)+5}" fill="#b9add9" font-size="13">50</text><text x="2" y="${y(100)+10}" fill="#b9add9" font-size="13">100</text><text x="6" y="${y(0)}" fill="#b9add9" font-size="13">0</text>`;
+  for(const [k,,c] of M)g+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${h.map((d,i)=>x(i)+','+y(d[k])).join(' ')}"/>`;
+  g+=`<text x="${W-8}" y="${Hh-6}" fill="#b9add9" font-size="13" text-anchor="end">día ${h.length}</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);s.innerHTML=g;
+}
+const _fin=finDia;finDia=function(C){C._ultCob={...C.hoy.cob};_fin(C)};
+function avanzar(d){Object.assign(C.cfg,cfg());simularDias(C,d);pintar()}
+$('b1').onclick=()=>avanzar(1);$('b7').onclick=()=>avanzar(7);$('b30').onclick=()=>avanzar(30);$('breset').onclick=reiniciar;
+for(const k of CTRL)$(k).addEventListener('input',etiquetas);
+$('ley').innerHTML=M.map(([,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+const ro=new ResizeObserver(()=>C&&grafica());ro.observe($('graf'));
+etiquetas();reiniciar();
+}
+
+</script>
+</body></html>

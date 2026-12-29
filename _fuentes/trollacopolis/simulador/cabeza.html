@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trollacópolis · simulador de equilibrio</title>
+<meta name="claude:search" content="Simulador de prueba de una ciudad viva estilo Sims: decenas de vecinos bot trabajan, se divierten, se meten en chanchullos y van a la cárcel mientras la ciudad mueve cinco marcadores (orden, caos, prosperidad, felicidad y contaminación). Se ajustan los impuestos y presupuestos del alcalde y las órdenes de los jugadores, y se simulan días con gráficas y un periódico de sucesos. Estética synthwave rosa y cian.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rajdhani:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07021a;--panel:#120634;--ink:#f1ecff;--dim:#b9add9;--rosa:#ff2bd6;--cian:#1ff2ff;--ama:#ffd23f;--verde:#7cffb2;--rojo:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Righteous,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cab{padding:28px 16px 18px;text-align:center;background:linear-gradient(#05011a,#2e0a48);border-bottom:3px solid var(--rosa)}
+.cab h1{font-size:clamp(32px,6vw,50px);color:#fff;text-shadow:0 0 16px var(--rosa)}
+.cab p{max-width:680px;margin:8px auto 0;color:var(--dim)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}main{order:-1}}
+.panel{background:var(--panel);border:2px solid #3a1d73;border-radius:14px;padding:16px}
+.panel h2{font-size:22px;margin-bottom:10px;color:var(--cian)}
+label{display:block;margin:10px 0 2px;color:var(--dim);font-size:16px}
+label b{color:var(--ink);float:right}
+input[type=range]{width:100%;accent-color:var(--rosa);height:32px}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.botones button{flex:1 1 auto;min-height:44px;border-radius:10px;border:2px solid var(--cian);background:#0b0326;color:var(--cian);font-weight:700;cursor:pointer;padding:6px 12px}
+.botones button.prim{border-color:var(--rosa);background:var(--rosa);color:#07021a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ama);outline-offset:2px}
+.nota{font-size:14px;color:var(--dim);margin-top:10px}
+</style>
+<header class="cab"><h1>Trollacópolis · simulador</h1>
+<p>Vecinos bot viviendo solos. Tú eres el alcalde: mueve impuestos, presupuestos y las órdenes de los jugadores, simula días y mira hacia dónde se tuerce la ciudad. Empieza en equilibrio… salvo el barrio de Glitch.</p></header>
+<div class="wrap">
+<aside>
+ <div class="panel">
+  <h2>🏛️ El alcalde (tú)</h2>
+  <label for="impuestos">Impuestos <b id="v-impuestos"></b></label><input type="range" id="impuestos" min="5" max="35" value="15">
+  <label for="p_policia">Presupuesto de policía <b id="v-p_policia"></b></label><input type="range" id="p_policia" min="40" max="160" step="10" value="100">
+  <label for="p_mant">Presupuesto de mantenimiento <b id="v-p_mant"></b></label><input type="range" id="p_mant" min="40" max="160" step="10" value="100">
+  <label for="p_bomberos">Presupuesto de bomberos <b id="v-p_bomberos"></b></label><input type="range" id="p_bomberos" min="40" max="160" step="10" value="100">
+  <label for="p_sanidad">Presupuesto de sanitarios <b id="v-p_sanidad"></b></label><input type="range" id="p_sanidad" min="40" max="160" step="10" value="100">
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h2>🎮 Órdenes de los jugadores</h2>
+  <label for="limpio">«Juega limpio» <b id="v-limpio"></b></label><input type="range" id="limpio" min="0" max="90" step="5" value="40">
+  <label for="glitch">«Métete en lo de Glitch» <b id="v-glitch"></b></label><input type="range" id="glitch" min="0" max="80" step="5" value="15">
+  <p class="nota">El resto: «lo que te pida el cuerpo». Las órdenes y la semilla se aplican al reiniciar; lo del alcalde, al momento.</p>
+  <label for="semilla">Semilla (otra ciudad distinta) <b id="v-semilla"></b></label><input type="range" id="semilla" min="1" max="99" value="1">
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <div class="botones"><button class="prim" id="b1">▶ 1 día</button><button id="b7">⏩ 7 días</button><button id="b30">⏭ 30 días</button><button id="breset">↺ Reiniciar</button></div>
+  <p class="nota">1 hora real = 1 día en la ciudad. Prueba de equilibrio: sin gráficos todavía.</p>
+ </div>
+</aside>
+<main>

@@ -1,0 +1,28 @@
+<style>
+.marc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.marc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{background:var(--panel);border:2px solid #3a1d73;border-radius:14px;padding:12px;text-align:center}
+.m span{display:block;color:var(--dim);font-size:15px}.m b{font-family:Righteous;font-size:40px;line-height:1.1}
+.m i{display:block;height:6px;border-radius:3px;background:#24104f;margin-top:6px;overflow:hidden}.m i em{display:block;height:100%}
+.dia{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0 8px;color:var(--dim)}
+.dia b{color:var(--ama);font-family:Righteous;font-size:24px}
+svg{width:100%;height:260px;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;color:var(--dim);margin-top:6px}.ley i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:700px){.dos{grid-template-columns:minmax(0,1fr)}}
+.serv #serv>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0;font-size:16px}
+.serv u{display:block;height:10px;border-radius:5px;background:#24104f;overflow:hidden;text-decoration:none}.serv u em{display:block;height:100%;background:var(--cian)}
+.lista{margin:0;padding:0;list-style:none;font-size:16px}.lista li{padding:6px 0;border-bottom:1px dashed #3a1d73}.lista small{color:var(--ama);font-family:VT323;font-size:18px;margin-right:6px}
+.diario{max-height:420px;overflow:auto}
+.pob{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim)}.pob b{color:var(--ink)}
+</style>
+<div class="marc" id="marc"></div>
+<div class="dia"><span>Día <b id="dia">1</b></span><span>Caja del ayuntamiento: <b id="caja"></b></span><span>Barrio de Glitch: <b id="barrio"></b></span></div>
+<div class="panel"><h2>Así va la ciudad</h2><svg id="graf" role="img" aria-label="Evolución de los cinco marcadores por día"></svg><div class="ley" id="ley"></div></div>
+<div class="dos">
+ <div class="panel serv"><h2>Servicios (cobertura del día)</h2><div id="serv"></div>
+  <h2 style="margin-top:14px">Vecinos</h2><div class="pob" id="pob"></div></div>
+ <div class="panel"><h2>📰 El Trollaco Diario</h2><ul class="lista diario" id="diario"></ul></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>🏗️ Obras del ayuntamiento</h2><ul class="lista" id="obras"></ul></div>
+</main></div>
