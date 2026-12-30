@@ -83,3 +83,10 @@ Cada expediente completo se parte además en 4-5 vídeos de 1-2 min para Instagr
 - Al final de las partes 1-4, cartela de 3,5 s sobre el último fotograma difuminado: «CONTINUARÁ… / PARTE N+1 / en mi perfil / Sígueme para no perdértela», con un zumbido grave.
 - Linares: cortes en 0-71,2 · 62,7-171 · 168,4-236,5 · 242,6-348,3 · 348,3-fin (s del vídeo completo).
 - Publicar una parte al día.
+
+## Expediente 02 · Manises en 3 partes (30 dic)
+- Guion: `guiones/02-manises-3-partes.md` (trozos en `caso02/trozos.json`). Parte 1 con la entrada completa sobre la sintonía; partes 2 y 3 abren con 9,6 s de sintonía y «Archivos Secretos. El incidente de Manises… Parte N».
+- Cada parte acaba en gancho y cartela «CONTINUARÁ… PARTE N+1 · En mi perfil»; la 3 cierra con la despedida, la frase del enlace y la pantalla final de siempre. Píldora «PARTE N/3» abajo y rótulo amarillo de capítulo.
+- **Portada de cada parte** (0,4 s al principio del vídeo y en JPG aparte): imagen del momento, «ARCHIVOS SECRETOS · EXPEDIENTE 02», sello «CASO REAL», píldora «PARTE N/3» y el drama de la parte.
+- 10 escenas generadas en Higgsfield (seedream, 9:16, sin logos reales). Coste total ≈ 50 créditos de voz + ≈ 20 de imágenes.
+- Montaje y render en el sandbox de Higgsfield (`/home/user/manises`: `mezcla.py`, `datos.py`, `video.html`, `portada.html`, `rr.js`, `hacer.sh N`). Las fuentes se bajan con `npm pack @fontsource/righteous @fontsource/vt323`.
