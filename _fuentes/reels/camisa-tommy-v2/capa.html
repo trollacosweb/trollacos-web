@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PS;src:url(ps2p.woff2)}@font-face{font-family:Righteous;src:url(righteous.woff2)}@font-face{font-family:VT;src:url(vt323.woff2)}
+html,body{margin:0;background:transparent}</style></head><body><canvas id="c" width="720" height="1280"></canvas>
+<img id="tr" src="trollaco.png" style="display:none"><img id="tt" src="trollaco-tommy.png" style="display:none">
+<script>
+// Capa Trollacos encima del vídeo de Guillermo (no toca sus imágenes): marco, logo, Trollaco con bocadillos y tarjeta final
+const W=720,H=1280,c=document.getElementById('c'),x=c.getContext('2d');
+const TR=document.getElementById('tr'),TT=document.getElementById('tt');
+const ROSA='#ff2bd6',CIAN='#1ff2ff';
+const DUR=106.94;
+const BOC=[[2,'¿La camisa de Tommy? ¡Vamos!'],[12,'Ni atajos ni trampas, ¿eh?'],[29,'Más largo que un día sin pan.'],[47,'¡Es un truco del Vice City!'],[80,'Ahí empieza lo bueno.'],[89,'¡De vuelta a los 80!'],[95,'A mí me queda mejor.'],[103,'Yo llevo cinco. ¿Y tú?']];
+function ease(a){a=Math.max(0,Math.min(1,a));return 1-Math.pow(1-a,3)}
+function txt(s,px,py,size,col,font,al){x.font=`${size}px ${font}`;x.textAlign=al||'center';x.textBaseline='middle';x.fillStyle=col;x.fillText(s,px,py)}
+function frame(t,fin){
+  x.clearRect(0,0,W,H);
+  if(fin){// tarjeta final (t = segundos desde el final)
+    x.fillStyle='#07021a';x.fillRect(0,0,W,H);
+    for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,.5)';const s=Math.sin(i*127.1)*43758.5;x.fillRect(Math.floor((s-Math.floor(s))*W),Math.floor(((s*7)%1+1)%1*H*.6),2,2)}
+    const a=ease(t/.5);x.globalAlpha=a;x.imageSmoothingEnabled=false;
+    x.drawImage(TT,W/2-80,330+(Math.floor(t*2)%2)*4,160,270);
+    x.font='80px Righteous';x.textAlign='center';x.fillStyle=CIAN;x.fillText('TROLLACOS',W/2+4,744);x.fillStyle=ROSA;x.fillText('TROLLACOS',W/2,740);
+    txt('Más GTA VI en',W/2,830,40,'#e0d8ff','VT');txt('trollacos.com',W/2,880,52,'#ffd23f','VT');
+    x.globalAlpha=1;borde(t);return c.toDataURL('image/png')}
+  borde(t);
+  // logo arriba a la derecha
+  x.globalAlpha=.9;x.font='26px Righteous';x.textAlign='right';x.textBaseline='middle';x.fillStyle=CIAN;x.fillText('TROLLACOS',W-20,32);x.fillStyle=ROSA;x.fillText('TROLLACOS',W-22,30);x.globalAlpha=1;
+  // Trollaco y bocadillo
+  const b=BOC.filter(([t0])=>t>=t0&&t<t0+3.4).pop();
+  const vis=b?ease((t-b[0])/.25)*Math.min(1,(b[0]+3.4-t)/.25):0;
+  if(vis>0){const tt=t>=93?TT:TR;const sal=Math.floor(t*3)%2*3;const off=(1-vis)*120;
+    x.imageSmoothingEnabled=false;x.drawImage(tt,18-off,1070-sal,88,148);
+    x.globalAlpha=vis;x.font='17px PS';const tw=x.measureText(b[1]).width+36,bx=122,by=1120;
+    x.fillStyle='#fff';x.fillRect(bx,by-30,tw,60);x.fillStyle='#000';x.fillRect(bx,by-30,tw,4);x.fillRect(bx,by+26,tw,4);x.fillRect(bx,by-30,4,60);x.fillRect(bx+tw-4,by-30,4,60);
+    x.fillStyle='#fff';x.fillRect(bx-16,by+2,20,14);x.fillStyle='#000';x.fillRect(bx-16,by+12,20,4);
+    txt(b[1],bx+tw/2,by+1,17,'#1a0638','PS');x.globalAlpha=1}
+  return c.toDataURL('image/png')}
+function borde(t){const g=x.createLinearGradient(0,0,W,H);const k=(t*.2)%1;g.addColorStop(0,ROSA);g.addColorStop(.5,CIAN);g.addColorStop(1,ROSA);x.strokeStyle=g;x.lineWidth=8;x.strokeRect(4,4,W-8,H-8)}
+</script></body></html>
